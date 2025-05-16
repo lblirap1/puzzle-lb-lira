@@ -9,7 +9,7 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "start": "node index.js"
+    "start": "node index.tsx"
   },
   "dependencies": {
     "@capacitor/core": "^7.1.0",
