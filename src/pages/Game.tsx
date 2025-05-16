@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Play, RotateCcw, ArrowLeft, Check } from 'lucide-react';
@@ -80,20 +79,23 @@ const GamePage = () => {
     navigate('/');
   };
 
-  console.log("Game state:", { 
-    currentPuzzle: currentPuzzle?.name, 
-    gameActive, 
-    gameCompleted, 
-    difficulty,
-    puzzlePiecesExist: !!currentPuzzle
-  });
+  useEffect(() => {
+    console.log("Game state:", { 
+      currentPuzzle: currentPuzzle?.name, 
+      gameActive, 
+      gameCompleted, 
+      difficulty,
+      puzzlePiecesExist: !!currentPuzzle
+    });
+  }, [currentPuzzle, gameActive, gameCompleted, difficulty]);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-950 page-transition">
-      <Navbar />
+      
+     {!gameActive && !gameCompleted && ( <Navbar /> )}
       
       <div className="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="flex items-center justify-between mb-8">
+        {/* <div className="flex items-center justify-between mb-8">
           <button
             className="flex items-center space-x-2 text-primary hover:font-bold"
             onClick={() => navigate('/')}
@@ -103,7 +105,7 @@ const GamePage = () => {
           </button>
           
           {gameActive && <Timer className="animate-fade-in" />}
-        </div>
+        </div> */}
         
         {/* Show puzzle info only when game is not active */}
         {!gameActive && !gameCompleted && (
@@ -228,7 +230,7 @@ const GamePage = () => {
         </div>
       </div>
       
-      <Dialog open={showCompletionDialog} onOpenChange={setShowCompletionDialog}>
+      {/* <Dialog open={showCompletionDialog} onOpenChange={setShowCompletionDialog}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-center text-2xl">
@@ -255,7 +257,7 @@ const GamePage = () => {
             </Button>
           </DialogFooter>
         </DialogContent>
-      </Dialog>
+      </Dialog> */}
     </div>
   );
 };

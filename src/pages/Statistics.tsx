@@ -4,6 +4,7 @@ import { ArrowLeft, Award, Clock, PieChart, BarChart } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import { GameProvider, useGame } from '@/context/GameContext';
 import { cn } from '@/lib/utils';
+import { playTouchSound } from '@/utils/audioUtils';
 
 const StatisticsPage = () => {
   const navigate = useNavigate();
@@ -33,10 +34,11 @@ const StatisticsPage = () => {
         <div className="flex items-center mb-8">
           <button
             className="flex items-center space-x-2 text-primary hover:font-bold"
-            onClick={() => navigate('/settings')}
+            onClick={() => { playTouchSound();
+                              navigate('/');}}
           >
             <ArrowLeft size={20} />
-            <span>{language === 'en' ? 'Back to Settings' : 'العودة إلى الإعدادات'}</span>
+            <span>{language === 'en' ? 'Back to Home' : 'العودة إلى الرئيسية'}</span>
           </button>
         </div>
         

@@ -164,6 +164,7 @@ const PuzzleGrid = ({ size }: PuzzleGridProps) => {
   if (gameCompleted && currentPuzzle) {
     return (
       <div className="w-full h-full rounded-xl overflow-hidden shadow-lg animate-scale-in">
+        {showConfetti && <Confetti duration={5000} />}
         <div className="relative w-full h-full">
           <img 
             src={currentPuzzle.imageUrl} 
@@ -178,7 +179,7 @@ const PuzzleGrid = ({ size }: PuzzleGridProps) => {
             />
           </div>
         </div>
-        {showConfetti && <Confetti duration={5000} />}
+        
       </div>
     );
   }
@@ -222,7 +223,7 @@ const PuzzleGrid = ({ size }: PuzzleGridProps) => {
         })}
       </div>
       
-      {!gameCompleted && (
+      {gameActive && !gameCompleted && (
         <div className="absolute bottom-4 right-4">
           <HoverCard>
             <HoverCardTrigger asChild>
@@ -281,7 +282,7 @@ const PuzzlePiece = ({ piece, index, gridSize, isBlank, isHint, isMovable, onCli
         "puzzle-piece aspect-square",
         "transition-all duration-300",
         isBlank ? "bg-gray-200/50 dark:bg-gray-800/50" : "hover:shadow-lg",
-        isMovable && !isBlank && "ring-2 ring-blue-300 dark:ring-blue-600 ring-opacity-50",
+        isMovable && !isBlank && "ring-2 ring-yellow-500 dark:ring-yellow-600 ring-opacity-50",
         isHint && "ring-4 ring-amber-400 dark:ring-amber-500 animate-pulse",
         "transform hover:scale-[1.02] active:scale-[0.98]",
         gameActive && !isBlank ? "cursor-pointer" : "cursor-default",

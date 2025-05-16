@@ -9,6 +9,7 @@ import {
   DialogFooter 
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { useGame } from '@/context/GameContext';
 
 interface TutorialDialogProps {
   open: boolean;
@@ -16,13 +17,26 @@ interface TutorialDialogProps {
 }
 
 const TutorialDialog = ({ open, onOpenChange }: TutorialDialogProps) => {
+  const { 
+      language
+    } = useGame();
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md md:max-w-lg">
-        <DialogHeader>
-          <DialogTitle>How to Play</DialogTitle>
+      <DialogContent className="sm:max-w-md md:max-w-lg ">
+        <DialogHeader className="flex flex-col items-center text-center">
+          <DialogTitle>
+            <span>
+              {language === 'en' 
+                ? 'How to Play' 
+                : 'كيفية اللعب'}
+            </span>
+          </DialogTitle>
           <DialogDescription>
-            Learn how to play the Lebanese Lira Puzzle game.
+            <span>
+              {language === 'en' 
+                ? 'Learn how to play the Lebanese Lira Puzzle game.' 
+                : 'تعرّف على كيفية لعب لعبة أحجية الليرة اللبنانية.'}
+            </span>
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col items-center space-y-4">
@@ -41,13 +55,32 @@ const TutorialDialog = ({ open, onOpenChange }: TutorialDialogProps) => {
             </video>
           </div>
           <div className="text-sm text-gray-600 dark:text-gray-300 text-center px-4">
-            <p className="mb-2">1. Select a puzzle from our collection of Lebanese lira notes.</p>
-            <p className="mb-2">2. Slide the tiles to rearrange them into the correct order.</p>
-            <p className="mb-2">3. Complete the puzzle as quickly as possible to earn a higher score!</p>
+            <span>{language === 'en'
+              ? (
+                  <>
+                    <div>1. Select a puzzle from our collection of Lebanese lira notes</div>
+                    <div>2. Slide the tiles to rearrange them into the correct order</div>
+                    <div>3. Complete the puzzle as quickly as possible to earn a higher score!</div>
+                  </>
+                )
+              : (
+                  <>
+                    <div>١. اختر لغزًا من مجموعتنا من أوراق الليرة اللبنانية</div>
+                    <div>٢. حرّك القطع لإعادة ترتيبها بالترتيب الصحيح</div>
+                    <div>٣. أكمل اللغز بأسرع وقت ممكن لتحصل على نتيجة أعلى</div>
+                  </>
+                )
+            }</span>
           </div>
         </div>
         <DialogFooter>
-          <Button onClick={() => onOpenChange(false)}>Start Playing</Button>
+          <div className="w-full flex justify-center ">
+            <Button className="primary-button hover:text-gold hover:bg-black "
+            onClick={() => onOpenChange(false)}><span>
+            {language === 'en' 
+              ? 'Start Playing' 
+              : 'ابدأ اللعب'}</span></Button>
+          </div>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -55,3 +88,5 @@ const TutorialDialog = ({ open, onOpenChange }: TutorialDialogProps) => {
 };
 
 export default TutorialDialog;
+
+

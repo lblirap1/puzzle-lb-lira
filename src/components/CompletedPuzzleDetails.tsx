@@ -3,6 +3,9 @@ import { CheckCircle, Award, Clock } from 'lucide-react';
 import { PuzzleInfo } from '@/context/GameContext';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { Button } from '@/components/ui/button';
+import { useGame } from '@/context/GameContext';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 interface CompletedPuzzleDetailsProps {
   puzzle: PuzzleInfo;
@@ -10,9 +13,16 @@ interface CompletedPuzzleDetailsProps {
   className?: string;
 }
 
+
 const CompletedPuzzleDetails = ({ puzzle, timeElapsed, className }: CompletedPuzzleDetailsProps) => {
   const isMobile = useIsMobile();
   
+const { 
+    language
+  } = useGame();
+
+ const navigate = useNavigate();
+
   // Format time elapsed in minutes and seconds
   const formatTime = (time: number) => {
     const minutes = Math.floor(time / 60);
@@ -26,33 +36,40 @@ const CompletedPuzzleDetails = ({ puzzle, timeElapsed, className }: CompletedPuz
       isMobile ? "max-w-xs" : "max-w-md",
       className
     )}>
-      <div className="flex items-center justify-center mb-4">
-        <div className="bg-green-100 dark:bg-green-900/30 p-3 rounded-full">
-          <CheckCircle className={cn("text-green-600 dark:text-green-400", isMobile ? "h-8 w-8" : "h-10 w-10")} />
+      <div className="flex items-center justify-around mb-4">
+      <div className="bg-green-100 dark:bg-green-900/30 p-2 rounded-full">
+          <CheckCircle className={cn("text-green-600 dark:text-green-400", isMobile ? "h-6 w-6" : "h-7 w-7")} />
         </div>
+        </div>
+      <div className="flex items-center justify-between mb-4">
+        
+        <div className="flex items-center justify-center mb-4 text-amber-600 dark:text-amber-400">
+        <Award className="h-5 w-5 mr-2" />
+        <span className="font-medium">Puzzle Completed!</span>
+      </div>
+      <div className="flex items-center justify-center mb-6 text-blue-600 dark:text-blue-400">
+        <Clock className="h-5 w-5 mr-2" />
+        <span>Time: {formatTime(timeElapsed)}</span>
+      </div>
+      
+       
       </div>
       
       <h3 className={cn("font-bold mb-2 text-center", isMobile ? "text-xl" : "text-2xl")}>
         {puzzle.name} ({puzzle.year})
       </h3>
       
-      <div className="flex items-center justify-center mb-4 text-amber-600 dark:text-amber-400">
-        <Award className="h-5 w-5 mr-2" />
-        <span className="font-medium">Puzzle Completed!</span>
-      </div>
       
-      {puzzle.description && (
+      
+      {/* {puzzle.description && (
         <p className="text-gray-700 dark:text-gray-300 mb-4 text-center text-sm sm:text-base">
           {puzzle.description}
         </p>
-      )}
+      )} */}
       
-      <div className="flex items-center justify-center mb-6 text-blue-600 dark:text-blue-400">
-        <Clock className="h-5 w-5 mr-2" />
-        <span>Time: {formatTime(timeElapsed)}</span>
-      </div>
+     
       
-      <div className="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+      <div className="grid grid-cols-2 gap-4 text-xs sm:text-sm">
         {puzzle.weight && (
           <div>
             <span className="font-medium">Weight:</span> {puzzle.weight}
@@ -71,9 +88,9 @@ const CompletedPuzzleDetails = ({ puzzle, timeElapsed, className }: CompletedPuz
           </div>
         )}
         
-        {puzzle.size && (
+        {puzzle.diameter && (
           <div>
-            <span className="font-medium">Size:</span> {puzzle.size}
+            <span className="font-medium">Diameter:</span> {puzzle.diameter}
           </div>
         )}
         
@@ -88,6 +105,21 @@ const CompletedPuzzleDetails = ({ puzzle, timeElapsed, className }: CompletedPuz
             <span className="font-medium">Material:</span> {puzzle.material}
           </div>
         )}
+        {puzzle.description && (
+          <div>
+            <span className="font-medium">Description:</span> {puzzle.description}
+          </div>
+        )}
+
+      </div>
+      <div className="flex justify-center mt-6">
+        <Button
+          variant="default"
+          className="flex items-center rounded-ml bg-primary text-white hover:bg-white hover:text-black hover:font-heavy"
+          onClick={() => navigate('/')}
+        >
+          <span>{language === 'en' ? 'Back to Home' : 'العودة إلى الرئيسية'}</span>
+        </Button>
       </div>
     </div>
   );
