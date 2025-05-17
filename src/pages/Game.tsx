@@ -11,7 +11,7 @@ import { GameProvider, useGame, PuzzleInfo } from '@/context/GameContext';
 import Confetti from '@/components/Confetti';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { playTouchSound } from '@/utils/audioUtils';
-
+// import showHintPiece from '@/components/PuzzleGrid';
 
 const placeholderPuzzle: PuzzleInfo = {
   id: '1',
@@ -27,6 +27,8 @@ const placeholderPuzzle: PuzzleInfo = {
 const GamePage = () => {
   const location = useLocation();
   const puzzleFromNav = location.state?.puzzle;
+
+
 
   const navigate = useNavigate();
   const { 
@@ -127,19 +129,29 @@ const GamePage = () => {
               </AspectRatio>
             </div>
             
-            <div className="mt-6 flex justify-center gap-4">
-              
-              {gameActive && !gameCompleted && (
-                <Button 
-                  variant="outline"
-                  className="flex items-center space-x-2"
-                  onClick={handleResetGame}
-                >
-                  <RotateCcw size={18} />
-                  <span>{language === 'en' ? 'Reset Puzzle' : 'إعادة ضبط اللغز'}</span>
-                </Button>
-              )}
-            </div>
+        <div className="mt-6 flex justify-center gap-4">
+          {gameActive && !gameCompleted && (
+            <>
+      <Button 
+        variant="outline"
+        className="flex items-center space-x-2"
+        onClick={handleResetGame}
+      >
+        <RotateCcw size={18} />
+        <span>{language === 'en' ? 'Reset Puzzle' : 'إعادة ضبط اللغز'}</span>
+      </Button>
+
+      {/* <Button
+        variant="outline"
+        className="flex items-center space-x-2"
+        onClick={showHintPiece}
+      >
+        <span role="img" aria-label="Hint">💡</span>
+        <span>{language === 'en' ? 'Show Hint' : 'إظهار تلميح'}</span>
+      </Button> */}
+    </>
+          )}
+        </div>
           </div>
           
           {/* Only show difficulty selector and currency details when game is not active */}

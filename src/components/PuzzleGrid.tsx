@@ -232,7 +232,7 @@ const PuzzleGrid = ({ size }: PuzzleGridProps) => {
         })}
       </div>
       
-      {gameActive && !gameCompleted && (
+      {/* {gameActive && !gameCompleted && (
         <div className="absolute bottom-4 right-4">
           <HoverCard>
             <HoverCardTrigger asChild>
@@ -252,7 +252,7 @@ const PuzzleGrid = ({ size }: PuzzleGridProps) => {
             </HoverCardContent>
           </HoverCard>
         </div>
-      )}
+      )} */}
     </div>
   );
 };
