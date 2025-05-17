@@ -288,7 +288,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     console.log("Is adjacent:", isAdjacent);
     
     if (isAdjacent) {
-      playTouchSound();
+      // playTouchSound();
       const newPieces = [...puzzlePieces];
       
       // Store current positions

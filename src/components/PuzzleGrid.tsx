@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useRef } from 'react';
 import { useGame } from '@/context/GameContext';
 import type { PuzzlePiece as PuzzlePieceType } from '@/context/GameContext';
@@ -8,6 +7,8 @@ import { Button } from '@/components/ui/button';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
 import CompletedPuzzleDetails from './CompletedPuzzleDetails';
 import Confetti from './Confetti';
+import { padImageToSquare } from '@/utils/imageToSquareUtils'; // import the utility
+import bgTexture from "public/images/IMG_bg.jpg"; // adjust path as needed
 
 interface PuzzleGridProps {
   size: number;
@@ -30,6 +31,7 @@ const PuzzleGrid = ({ size }: PuzzleGridProps) => {
   const [showConfetti, setShowConfetti] = useState<boolean>(false);
   const [hintPiece, setHintPiece] = useState<number | null>(null);
   const [showHint, setShowHint] = useState<boolean>(false);
+  const [squareImageUrl, setSquareImageUrl] = useState<string | null>(null);
   const lastMovedPiece = useRef<number | null>(null);
 
   useEffect(() => {
@@ -59,6 +61,12 @@ const PuzzleGrid = ({ size }: PuzzleGridProps) => {
       }
     }
   }, [puzzlePieces, gameActive, gameCompleted, setGameCompleted]);
+
+  useEffect(() => {
+    if (currentPuzzle?.imageUrl) {
+      padImageToSquare(currentPuzzle.imageUrl, "#fff", currentPuzzle.name, "public/images/IMG_bg.jpg").then(setSquareImageUrl);
+    }
+  }, [currentPuzzle]);
 
   const getBlankPieceIndex = () => {
     return puzzlePieces.findIndex(piece => piece.id === size - 1);
@@ -218,6 +226,7 @@ const PuzzleGrid = ({ size }: PuzzleGridProps) => {
               onClick={() => handlePieceClick(index)}
               isHint={showHint && index === hintPiece}
               isMovable={isAdjacent(index, blankPosition) && gameActive}
+              squareImageUrl={squareImageUrl} // <-- add this
             />
           );
         })}
@@ -256,9 +265,10 @@ interface PuzzlePieceProps {
   isHint?: boolean;
   isMovable?: boolean;
   onClick: () => void;
+  squareImageUrl?: string; // <-- add this
 }
 
-const PuzzlePiece = ({ piece, index, gridSize, isBlank, isHint, isMovable, onClick }: PuzzlePieceProps) => {
+const PuzzlePiece = ({ piece, index, gridSize, isBlank, isHint, isMovable, onClick, squareImageUrl }: PuzzlePieceProps) => {
   const { currentPuzzle, gameActive } = useGame();
   
   if (!currentPuzzle) return null;
@@ -268,13 +278,13 @@ const PuzzlePiece = ({ piece, index, gridSize, isBlank, isHint, isMovable, onCli
   const row = Math.floor(id / gridSize);
   const col = id % gridSize;
   
-  const bgStyle = isBlank ? 
-    {} : 
-    {
-      backgroundImage: `url(${currentPuzzle.imageUrl})`,
-      backgroundSize: `${gridSize * 100}%`,
-      backgroundPosition: `${col * 100 / (gridSize - 1)}% ${row * 100 / (gridSize - 1)}%`,
-    };
+  const bgStyle = isBlank || !squareImageUrl
+    ? {}
+    : {
+        backgroundImage: `url(${squareImageUrl})`,
+        backgroundSize: `${gridSize * 100}%`,
+        backgroundPosition: `${col * 100 / (gridSize - 1)}% ${row * 100 / (gridSize - 1)}%`,
+      };
 
   return (
     <div
