@@ -11,7 +11,7 @@ import { GameProvider, useGame, PuzzleInfo } from '@/context/GameContext';
 import Confetti from '@/components/Confetti';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { playTouchSound } from '@/utils/audioUtils';
-// import showHintPiece from '@/components/PuzzleGrid';
+
 
 const placeholderPuzzle: PuzzleInfo = {
   id: '1',
