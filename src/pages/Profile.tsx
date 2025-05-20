@@ -19,10 +19,22 @@ const Profile = () => {
     return (
       <div className="container mx-auto my-8 px-4 ">
         <Card className="w-full max-w-md mx-auto flex flex-col items-center justify-center">
-          <CardHeader className="w-full flex items-center justify-center text-center">
-            <CardTitle>Sign In</CardTitle>
-            <CardDescription>Sign in to save your game progress</CardDescription>
-          </CardHeader>
+              
+            <CardHeader className="w-full flex items-center justify-between text-center">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="self-start"
+              onClick={() => navigate('/settings')}
+              aria-label="Close"
+            >
+              <ArrowLeft size={20} />
+            </Button>
+            <div className="flex-1">
+              <CardTitle>Sign In</CardTitle>
+              <CardDescription>Sign in to save your game progress</CardDescription>
+            </div>
+            </CardHeader>
           <CardContent className="w-full flex items-center justify-center">
             <Button onClick={signInWithGoogle} className="w-full max-w-xs hover:text-gold hover:bg-black">
               Sign In with Google
