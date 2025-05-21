@@ -107,11 +107,11 @@ const Auth = () => {
           className="flex items-center gap-2"
           onClick={() => {
             playTouchSound();
-            navigate('/');
+            navigate('/settings');
           }}
         >
           <ArrowLeft size={20} />
-          <span>Back to Home</span>
+          <span>Back</span>
         </Button>
       </div>
       
@@ -161,8 +161,8 @@ const Auth = () => {
         </Card>
       ) : (
         <Card className="w-full max-w-md shadow-lg">
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-2">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full ">
+            <TabsList className="grid w-full grid-cols-2 ">
               <TabsTrigger value="signin" onClick={() => playTouchSound()}>Sign In</TabsTrigger>
               <TabsTrigger value="signup" onClick={() => playTouchSound()}>Sign Up</TabsTrigger>
             </TabsList>
@@ -231,7 +231,7 @@ const Auth = () => {
                     </div>
                   </div>
                   
-                  <Button type="submit" className="w-full" disabled={loading}>
+                  <Button type="submit" className="primary-button w-full  hover:text-gold hover:bg-black" disabled={loading}>
                     {loading ? 'Signing In...' : 'Sign In'}
                   </Button>
                   
@@ -244,25 +244,27 @@ const Auth = () => {
                     </div>
                   </div>
                   
-                  <div className="grid grid-cols-2 gap-4">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      onClick={handleSignInWithGoogle}
-                      className="flex items-center justify-center gap-2"
-                    >
-                      <FcGoogle size={20} />
-                      Google
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      onClick={handleSignInWithFacebook}
-                      className="flex items-center justify-center gap-2"
-                    >
-                      <Facebook size={20} className="text-blue-600" />
-                      Facebook
-                    </Button>
+                  <div className="flex justify-center">
+                    <div className="grid grid-cols-1 gap-2 w-full">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={handleSignInWithGoogle}
+                        className="flex items-center justify-center gap-4 w-full hover:border-gold hover:bg-black hover:text-gold"
+                      >
+                        <FcGoogle size={20} />
+                        Google
+                      </Button>
+                      {/* <Button
+                        type="button"
+                        variant="outline"
+                        onClick={handleSignInWithFacebook}
+                        className="flex items-center justify-center gap-2"
+                      >
+                        <Facebook size={20} className="text-blue-600" />
+                        Facebook
+                      </Button> */}
+                    </div>
                   </div>
                 </CardContent>
               </form>
@@ -340,7 +342,7 @@ const Auth = () => {
                   
                   <Button 
                     type="submit" 
-                    className="w-full" 
+                    className="primary-button w-full  hover:text-gold hover:bg-black" 
                     disabled={loading || (password !== confirmPassword && !!confirmPassword)}
                   >
                     {loading ? 'Signing Up...' : 'Sign Up'}
@@ -355,26 +357,29 @@ const Auth = () => {
                     </div>
                   </div>
                   
-                  <div className="grid grid-cols-2 gap-4">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      onClick={handleSignInWithGoogle}
-                      className="flex items-center justify-center gap-2"
-                    >
-                      <FcGoogle size={20} />
-                      Google
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      onClick={handleSignInWithFacebook}
-                      className="flex items-center justify-center gap-2"
-                    >
-                      <Facebook size={20} className="text-blue-600" />
-                      Facebook
-                    </Button>
-                  </div>
+                    <div className="flex justify-center">
+                      <div className="grid grid-cols-1 gap-2 w-full">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={handleSignInWithGoogle}
+                          className="flex items-center justify-center gap-4 w-full hover:border-gold hover:bg-black hover:text-gold"
+                          style={{ minWidth: 0 }}
+                        >
+                          <FcGoogle size={28} />
+                          Google
+                        </Button>
+                        {/* <Button
+                          type="button"
+                          variant="outline"
+                          onClick={handleSignInWithFacebook}
+                          className="flex items-center justify-center gap-2"
+                        >
+                          <Facebook size={20} className="text-blue-600" />
+                          Facebook
+                        </Button> */}
+                      </div>
+                    </div>
                 </CardContent>
               </form>
             </TabsContent>

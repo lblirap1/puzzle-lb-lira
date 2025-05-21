@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { getUserStats, getAllGameProgress, deleteGameProgress } from "@/services/userProgress";
 import { useNavigate } from "react-router-dom";
@@ -9,59 +9,37 @@ import { Separator } from "@/components/ui/separator";
 import { formatDistanceToNow } from "date-fns";
 import { ArrowLeft } from "lucide-react";
 import { GameProvider, useGame } from '@/context/GameContext';
+import Auth from "./Auth";
 
 const Profile = () => {
   const { user, signInWithGoogle, logOut } = useAuth();
   const navigate = useNavigate();
   const { language } = useGame();
 
-  if (!user) {
-    return (
-      <div className="container mx-auto my-8 px-4 ">
-        <Card className="w-full max-w-md mx-auto flex flex-col items-center justify-center">
-              
-            <CardHeader className="w-full flex items-center justify-between text-center">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="self-start"
-              onClick={() => navigate('/settings')}
-              aria-label="Close"
-            >
-              <ArrowLeft size={20} />
-            </Button>
-            <div className="flex-1">
-              <CardTitle>Sign In</CardTitle>
-              <CardDescription>Sign in to save your game progress</CardDescription>
-            </div>
-            </CardHeader>
-          <CardContent className="w-full flex items-center justify-center">
-            <Button onClick={signInWithGoogle} className="w-full max-w-xs hover:text-gold hover:bg-black">
-              Sign In with Google
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
-  
+
+  useEffect(() => {
+    if (!user) {
+      navigate("/auth"); // or "/login" or your auth route
+    }
+  }, [user, navigate]);
+
   const stats = getUserStats();
   const savedGames = getAllGameProgress();
-  
+
   const handleContinueGame = (gameId: string) => {
     navigate(`/game?id=${gameId}`);
   };
-  
+
   const handleDeleteGame = (gameId: string) => {
     if (window.confirm("Are you sure you want to delete this saved game?")) {
       deleteGameProgress(gameId);
       navigate(0);
     }
   };
-  
+
   return (
-    <div className="container mx-auto my-8 px-4">
-      
+    <div className="container mx-auto my-8 px-4 relative">
+      {/* Profile content always rendered */}
       <Card className="w-full max-w-3xl mx-auto mb-8 flex flex-col">
         <CardContent><div >
           <button
@@ -79,7 +57,7 @@ const Profile = () => {
         </CardHeader>
         <CardContent>
           <div className="flex items-center space-x-4 mb-6">
-            {/* {user.photoURL && (
+            {/* {user?.photoURL && (
               <img 
                 src={user.photoURL} 
                 alt={user.displayName || "User"} 
@@ -87,15 +65,15 @@ const Profile = () => {
               />
             )} */}
             <div>
-                <h2 className="text-2xl font-bold">
-                  {user.displayName
+              <h2 className="text-2xl font-bold">
+                {user?.displayName
                   ? user.displayName
-                    .split(' ')
-                    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-                    .join(' ')
+                      .split(' ')
+                      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                      .join(' ')
                   : ""}
-                </h2>
-              <p className="text-gray-500">{user.email}</p>
+              </h2>
+              <p className="text-gray-500">{user?.email || ""}</p>
             </div>
           </div>
           
@@ -193,6 +171,7 @@ const Profile = () => {
           </Card>
         </TabsContent>
       </Tabs>
+
     </div>
   );
 };
