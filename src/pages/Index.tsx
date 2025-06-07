@@ -18,6 +18,10 @@ import { CoinsCData } from '@/data/categories/coinsC';
 import { MedalsData } from '@/data/categories/medals';
 import { BanknotesData } from '@/data/categories/banknotes';
 import { BanknotesCData } from '@/data/categories/banknotesC';
+import { useAuth } from '@/context/AuthContext';
+import { doc, getDoc } from 'firebase/firestore';
+import { db } from '@/config/firebase';
+import AdBanner from "@/components/AdBanner";
 
 // Define categories with sample images for each
 const categories = [
@@ -80,8 +84,10 @@ const categories = [
 const HomePage = () => {
   const navigate = useNavigate();
   const { language, loadPuzzle } = useGame();
+  const { user } = useAuth();
   const [isLoading, setIsLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+
 
   useEffect(() => {
     // Simulate loading data
@@ -90,6 +96,8 @@ const HomePage = () => {
     }, 1000);
     return () => clearTimeout(timer);
   }, []);
+
+ 
 
   const handleCategorySelect = (categoryId: string) => {
     playTouchSound();
@@ -148,9 +156,10 @@ const puzzles = selectedCategoryData ? selectedCategoryData.getData().puzzles : 
   {puzzles.map((puzzle, index) => (
     <div 
       key={puzzle.id}
-      className={`animate-slide-up opacity-0`}
+      className={`relative animate-slide-up opacity-0`}
       style={{ animationDelay: `${index * 0.15}s`, animationFillMode: 'forwards' }}
     >
+      {/* Puzzle Card (clickable) */}
       <div 
         className="cursor-pointer transition-all duration-300 transform hover:translate-y-[-8px]"
         onClick={() => navigate('/game', { state: { puzzle } })}
@@ -165,6 +174,7 @@ const puzzles = selectedCategoryData ? selectedCategoryData.getData().puzzles : 
           isCategory={false}
         />
       </div>
+      {/* No continue button here */}
     </div>
   ))}
 </div>
@@ -210,6 +220,7 @@ const puzzles = selectedCategoryData ? selectedCategoryData.getData().puzzles : 
             </>
           )}
         </div>
+        <AdBanner />
       </div>
     </div>
   );

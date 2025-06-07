@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { useGame } from '@/context/GameContext';
 import { Timer as TimerIcon } from 'lucide-react';

@@ -1,3 +1,4 @@
+import React, { useEffect, useState } from "react";
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Award, Clock, PieChart, BarChart } from 'lucide-react';
 import Navbar from '@/components/Navbar';
@@ -5,6 +6,14 @@ import { GameProvider, useGame } from '@/context/GameContext';
 import { useAuth } from '@/context/AuthContext';
 import { cn } from '@/lib/utils';
 import { playTouchSound } from '@/utils/audioUtils';
+import { fetchUserStatistics, saveUserStatistics } from "@/services/statisticsService";
+import { OthersData } from '@/data/categories/others';
+import { CoinsData } from '@/data/categories/coins';
+import { BanknotesData } from "@/data/categories/banknotes";
+import { MedalsData } from "@/data/categories/medals";
+import { CoinsCData } from '@/data/categories/coinsC';
+import { BanknotesCData } from '@/data/categories/banknotesC';
+
 
 const defaultStatistics = {
   totalPuzzlesPlayed: 0,
@@ -13,15 +22,49 @@ const defaultStatistics = {
   puzzlesIncomplete: 0,
   maxTimeSpent: 0,
   minTimeSpent: 0,
+  completedPuzzleIds: [], // <-- add this line
 };
 
 const StatisticsPage = () => {
   const navigate = useNavigate();
-  const { statistics, language } = useGame();
-  const { user } = useAuth();
+  const { statistics, language, setStatistics } = useGame();
+  const { user, loading } = useAuth();
 
-  // Use default stats if no user
-  const stats = user ? statistics : defaultStatistics;
+  // const [stats, setStats] = useState(defaultStatistics);
+  // const [loadingStats, setLoadingStats] = useState(false);
+
+  // useEffect(() => {
+  //   const getStats = async () => {
+  //     if (user) {
+  //       setLoadingStats(true);
+  //       const userStats = await fetchUserStatistics(user.uid);
+  //       setStats(userStats || defaultStatistics);
+  //       setLoadingStats(false);
+  //     } else {
+  //       setStats(defaultStatistics);
+  //     }
+  //   };
+  //   getStats();
+  // }, [user]);
+
+  useEffect(() => {
+    if (loading) return;
+
+    const getStats = async () => {
+      if (user) {
+        const userStats = await fetchUserStatistics(user.uid);
+        setStatistics({
+          ...defaultStatistics,
+          ...userStats,
+          completedPuzzleIds: Array.isArray(userStats?.completedPuzzleIds) ? userStats.completedPuzzleIds : [],
+        });
+      }
+    };
+    getStats();
+  }, [user, loading, setStatistics]);
+
+  // Add this line to debug statistics from context
+  console.log("GameContext statistics:", statistics);
 
   // Format time as mm:ss
   const formatTime = (totalSeconds: number) => {
@@ -32,9 +75,47 @@ const StatisticsPage = () => {
   };
 
   // Calculate completion percentage
-  const completionPercentage = stats.totalPuzzlesPlayed > 0 
-    ? Math.round((stats.puzzlesCompleted / stats.totalPuzzlesPlayed) * 100) 
+  const completionPercentage = statistics.totalPuzzlesPlayed > 0 
+    ? Math.round((statistics.puzzlesCompleted / statistics.totalPuzzlesPlayed) * 100) 
     : 0;
+
+  const allPuzzles = [
+     ...CoinsData.puzzles.map(p => ({ ...p, category: 'Coins' })),
+   ...CoinsCData.puzzles.map(p => ({ ...p, category: 'Coins Commemoratives' })),
+    ...BanknotesData.puzzles.map(p => ({ ...p, category: 'Banknotes' })),
+    ...BanknotesCData.puzzles.map(p => ({ ...p, category: 'Banknotes Commemoratives' })),
+     ...MedalsData.puzzles.map(p => ({ ...p, category: 'Medals' })),
+    ...OthersData.puzzles.map(p => ({ ...p, category: 'Others' })),
+
+  ];
+
+  const puzzlesByCategory: Record<string, typeof allPuzzles> = {};
+  allPuzzles.forEach(puzzle => {
+    const cat = puzzle.category || 'Uncategorized';
+    if (!puzzlesByCategory[cat]) puzzlesByCategory[cat] = [];
+    puzzlesByCategory[cat].push(puzzle);
+  });
+
+  const categoryCounts = Object.entries(puzzlesByCategory).map(([category, puzzlesArr]) => ({
+    category,
+    count: puzzlesArr.length,
+  }));
+
+  const totalPuzzles = allPuzzles.length;
+
+  // Helper: Get completed puzzle IDs as a Set for fast lookup
+  const completedIds = new Set(statistics.completedPuzzleIds || []);
+
+  // Calculate remaining puzzles per category
+  const remainingByCategory = Object.entries(puzzlesByCategory).map(([category, puzzlesArr]) => {
+    const remaining = puzzlesArr.filter(p => !completedIds.has(p.id)).length;
+    return {
+      category,
+      remaining,
+      total: puzzlesArr.length,
+      percent: puzzlesArr.length > 0 ? (remaining / puzzlesArr.length) * 100 : 0,
+    };
+  });
 
   return (
     <div 
@@ -63,7 +144,7 @@ const StatisticsPage = () => {
           <StatCard
             icon={<PieChart size={24} className="text-gold" />}
             title={language === 'en' ? 'Puzzles Played' : 'الألغاز التي لعبتها'}
-            value={stats.totalPuzzlesPlayed.toString()}
+            value={statistics.totalPuzzlesPlayed.toString()}
           />
           
           <StatCard
@@ -75,13 +156,13 @@ const StatisticsPage = () => {
           <StatCard
             icon={<Clock size={24} className="text-gold" />}
             title={language === 'en' ? 'Best Time' : 'أفضل وقت'}
-            value={formatTime(stats.minTimeSpent)}
+            value={formatTime(statistics.minTimeSpent)}
           />
           
           <StatCard
             icon={<Clock size={24} className="text-gold" />}
             title={language === 'en' ? 'Longest Time' : 'أطول وقت'}
-            value={formatTime(stats.maxTimeSpent)}
+            value={formatTime(statistics.maxTimeSpent)}
           />
         </div>
         
@@ -97,11 +178,11 @@ const StatisticsPage = () => {
                 <span className="text-gray-900">
                   {language === 'en' ? 'Completed' : 'مكتمل'}
                 </span>
-                <span className="text-xl font-m">{stats.puzzlesCompleted}</span>
+                <span className="text-xl font-m">{statistics.puzzlesCompleted}</span>
               </div>
               <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
                 <div 
-                  className="h-full bg-gold"
+                  className="h-full bg-yellow-300"
                   style={{ width: `${completionPercentage}%` }}
                 ></div>
               </div>
@@ -112,27 +193,92 @@ const StatisticsPage = () => {
                 <span className="text-gray-900">
                   {language === 'en' ? 'In Progress' : 'قيد التقدم'}
                 </span>
-                <span className="text-xl font-medium">{stats.puzzlesIncomplete}</span>
+                <span className="text-xl font-medium">{statistics.puzzlesIncomplete}</span>
               </div>
               <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
                 <div 
-                  className="h-full bg-blue-500"
-                  style={{ width: `${stats.totalPuzzlesPlayed > 0 ? (stats.puzzlesIncomplete / stats.totalPuzzlesPlayed) * 100 : 0}%` }}
+                  className="h-full bg-yellow-300"
+                  style={{ width: `${statistics.totalPuzzlesPlayed > 0 ? (statistics.puzzlesIncomplete / statistics.totalPuzzlesPlayed) * 100 : 0}%` }}
                 ></div>
               </div>
             </div>
-            
-            <div>
+            {/* Total remaining bar */}
+            <div className="mt-6">
+              <div className="flex justify-between items-center text-m mb-1">
+                <span className="text-gray-900 ">
+                  {language === 'en' ? 'Remaining' : ' المتبقي'}
+                </span>
+                <span className="text-xl font-medium">
+                  {remainingByCategory.reduce((sum, c) => sum + c.remaining, 0)} 
+                </span>
+              </div>
+              <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-yellow-300"
+                  style={{
+                    width: `${totalPuzzles > 0
+                      ? (remainingByCategory.reduce((sum, c) => sum + c.remaining, 0) / totalPuzzles) * 100
+                      : 0}%`
+                  }}
+                ></div>
+              </div>
+              </div>
+            {/* <div>
               <div className="flex justify-between text-m mb-2">
                 <span className="text-gray-900">
                   {language === 'en' ? 'Remaining' : 'متبقي'}
                 </span>
-                <span className="text-xl font-medium">{stats.puzzlesRemaining}</span>
+                <span className="text-xl font-medium">{statistics.puzzlesRemaining}</span>
               </div>
               <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
                 <div 
                   className="h-full bg-gray-400"
-                  style={{ width: `${stats.totalPuzzlesPlayed + stats.puzzlesRemaining > 0 ? (stats.puzzlesRemaining / (stats.totalPuzzlesPlayed + stats.puzzlesRemaining)) * 100 : 0}%` }}
+                  style={{ width: `${statistics.totalPuzzlesPlayed + statistics.puzzlesRemaining > 0 ? (statistics.puzzlesRemaining / (statistics.totalPuzzlesPlayed + statistics.puzzlesRemaining)) * 100 : 0}%` }}
+                ></div>
+              </div>
+            </div> */}
+          </div>
+        </div>
+
+        {/* Add this block below "Remaining" */}
+        <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800 mt-8">
+          <h2 className="text-xl font-semibold mb-6 flex items-center">
+            <PieChart size={24} className="text-primary mr-2" />
+            {language === 'en' ? 'Remaining by Category' : 'المتبقي حسب الفئة'}
+          </h2>
+          <div className="space-y-4">
+            {remainingByCategory.map(({ category, remaining, total, percent }) => (
+              <div key={category} className="mb-2">
+                <div className="flex justify-between items-center text-m mb-1">
+                  <span className="text-gray-900">{category}</span>
+                  <span className="text-xl font-medium">{remaining} / {total}</span>
+                </div>
+                <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-yellow-300"
+                    style={{ width: `${percent}%` }}
+                  ></div>
+                </div>
+              </div>
+            ))}
+            {/* Total remaining bar */}
+            <div className="mt-6">
+              <div className="flex justify-between items-center text-m mb-1">
+                <span className="text-gray-900 font-semibold">
+                  {language === 'en' ? 'Total Remaining' : 'إجمالي المتبقي'}
+                </span>
+                <span className="text-xl font-medium">
+                  {remainingByCategory.reduce((sum, c) => sum + c.remaining, 0)} / {totalPuzzles}
+                </span>
+              </div>
+              <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-yellow-300"
+                  style={{
+                    width: `${totalPuzzles > 0
+                      ? (remainingByCategory.reduce((sum, c) => sum + c.remaining, 0) / totalPuzzles) * 100
+                      : 0}%`
+                  }}
                 ></div>
               </div>
             </div>

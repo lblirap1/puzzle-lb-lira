@@ -1,6 +1,6 @@
-
 import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider, FacebookAuthProvider } from "firebase/auth";
+import { getFirestore } from "firebase/firestore"; // <-- Add this import
 
 // Replace with your Firebase project configuration
 const firebaseConfig = {
@@ -18,5 +18,6 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 const facebookProvider = new FacebookAuthProvider();
+const db = getFirestore(app); // <-- Initialize Firestore
 
-export { auth, googleProvider, facebookProvider };
+export { auth, googleProvider, facebookProvider, db }; // <-- Export db

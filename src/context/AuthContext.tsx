@@ -10,9 +10,10 @@ import {
   GoogleAuthProvider,
   FacebookAuthProvider
 } from 'firebase/auth';
-import { auth, googleProvider, facebookProvider } from '@/config/firebase';
+import { auth, googleProvider, facebookProvider, db } from '@/config/firebase';
 import { useNavigate } from 'react-router-dom';
 import { toast } from '@/components/ui/use-toast';
+import { doc, setDoc } from 'firebase/firestore';
 
 type AuthContextType = {
   user: User | null;
@@ -61,7 +62,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const signUp = async (email: string, password: string) => {
     try {
-      await createUserWithEmailAndPassword(auth, email, password);
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+
+      // Create Firestore document with default statistics
+      await setDoc(doc(db, "users", user.uid), {
+        statistics: {
+          totalPuzzlesPlayed: 0,
+          puzzlesRemaining: 0,
+          puzzlesCompleted: 0,
+          puzzlesIncomplete: 0,
+          maxTimeSpent: 0,
+          minTimeSpent: 0,
+        }
+      });
+
       toast({
         title: "Account created!",
         description: "Your account has been successfully created.",

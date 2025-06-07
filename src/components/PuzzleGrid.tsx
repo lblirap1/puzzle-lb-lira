@@ -64,7 +64,7 @@ const PuzzleGrid = ({ size }: PuzzleGridProps) => {
 
   useEffect(() => {
     if (currentPuzzle?.imageUrl) {
-      padImageToSquare(currentPuzzle.imageUrl, "#fff", currentPuzzle.name, "public/images/IMG_bg.jpg").then(setSquareImageUrl);
+      padImageToSquare(currentPuzzle.imageUrl, "#fff", currentPuzzle.name, "/images/IMG_bg.jpg").then(setSquareImageUrl);
     }
   }, [currentPuzzle]);
 
@@ -90,7 +90,7 @@ const PuzzleGrid = ({ size }: PuzzleGridProps) => {
   };
 
   const handlePieceClick = (index: number) => {
-    if (!gameActive || gameCompleted || animating) return;
+    if (!gameActive || gameCompleted || animating) return; // <-- removed paused
     
     // Find the piece at this position
     const clickedPiece = puzzlePieces.find(piece => piece.currentPosition === index);
@@ -226,7 +226,7 @@ const PuzzleGrid = ({ size }: PuzzleGridProps) => {
               onClick={() => handlePieceClick(index)}
               isHint={showHint && index === hintPiece}
               isMovable={isAdjacent(index, blankPosition) && gameActive}
-              squareImageUrl={squareImageUrl} // <-- add this
+              squareImageUrl={squareImageUrl}
             />
           );
         })}

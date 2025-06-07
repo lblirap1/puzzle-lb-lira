@@ -31,6 +31,7 @@ export type GameStatistics = {
   puzzlesIncomplete: number;
   maxTimeSpent: number; // in seconds
   minTimeSpent: number; // in seconds
+  completedPuzzleIds?: string[]; // IDs of completed puzzles
 }
 
 type GameContextType = {
@@ -50,9 +51,12 @@ type GameContextType = {
   movePiece: (pieceId: number) => void;
   resetGame: () => void;
   setGameCompleted: (completed: boolean) => void;
+  setStatistics: (stats: GameStatistics) => void;
   toggleSound: () => void;
   toggleMusic: () => void;
   setLanguage: (lang: 'en' | 'ar') => void;
+  setPuzzlePieces: React.Dispatch<React.SetStateAction<PuzzlePiece[]>>;
+  setTimeElapsed: React.Dispatch<React.SetStateAction<number>>;
 };
 
 const defaultStatistics: GameStatistics = {
@@ -70,8 +74,8 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [currentPuzzle, setCurrentPuzzle] = useState<PuzzleInfo>();
   const [puzzlePieces, setPuzzlePieces] = useState<PuzzlePiece[]>([]);
   const [gameActive, setGameActive] = useState(false);
-  const [difficulty, setDifficultyState] = useState(9); // Default to 3x3 grid
-  const [timeElapsed, setTimeElapsed] = useState(0);
+  const [difficulty, setDifficultyState] = useState<number>(3); // Default to 3x3 grid
+  const [timeElapsed, setTimeElapsed] = useState<number>(0);
   const [gameCompleted, setGameCompleted] = useState(false);
   const [timerInterval, setTimerInterval] = useState<NodeJS.Timeout | null>(null);
   const [statistics, setStatistics] = useState<GameStatistics>(() => {
@@ -113,10 +117,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const interval = setInterval(() => {
         setTimeElapsed(prev => prev + 1);
       }, 1000);
-      setTimerInterval(interval);
       return () => clearInterval(interval);
-    } else if (timerInterval) {
-      clearInterval(timerInterval);
     }
   }, [gameActive, gameCompleted]);
 
@@ -371,9 +372,12 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
         movePiece,
         resetGame,
         setGameCompleted,
+        setStatistics,
         toggleSound,
         toggleMusic,
         setLanguage,
+        setPuzzlePieces,
+        setTimeElapsed,
       }}
     >
       {children}

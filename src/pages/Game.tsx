@@ -7,11 +7,14 @@ import DifficultySelector from '@/components/DifficultySelector';
 import Timer from '@/components/Timer';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
-import { GameProvider, useGame, PuzzleInfo } from '@/context/GameContext';
+import { useGame, PuzzleInfo } from '@/context/GameContext';
 import Confetti from '@/components/Confetti';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { playTouchSound } from '@/utils/audioUtils';
-
+import { useAuth } from "@/context/AuthContext";
+import { fetchUserStatistics, saveUserStatistics } from "@/services/statisticsService";
+import { doc, getDoc, setDoc } from "firebase/firestore";
+import { db } from '@/config/firebase';
 
 const placeholderPuzzle: PuzzleInfo = {
   id: '1',
@@ -28,8 +31,6 @@ const GamePage = () => {
   const location = useLocation();
   const puzzleFromNav = location.state?.puzzle;
 
-
-
   const navigate = useNavigate();
   const { 
     currentPuzzle, 
@@ -39,77 +40,105 @@ const GamePage = () => {
     gameCompleted, 
     shufflePuzzle, 
     resetGame,
-    language
+    language,
+    statistics,
+    setStatistics,
+    timeElapsed,
+    puzzlePieces,
+    setPuzzlePieces,
+    setDifficulty,
+    setTimeElapsed,
   } = useGame();
+  const { user } = useAuth();
   
   const [showCompletionDialog, setShowCompletionDialog] = useState(false);
-  
+
+
+  // Utility function to update user statistics in Firestore and context
+  const updateUserStatistics = async (extraUpdates = {}) => {
+    if (!user) return;
+    const currentStats = await fetchUserStatistics(user.uid);
+
+    // Calculate new min/max time
+    const newTime = typeof timeElapsed === "number" ? timeElapsed : 0;
+    const prevMax = currentStats?.maxTimeSpent || 0;
+    const prevMin = currentStats?.minTimeSpent ?? Number.MAX_SAFE_INTEGER;
+
+    const updatedStats = {
+      ...currentStats,
+      totalPuzzlesPlayed: (currentStats?.totalPuzzlesPlayed || 0) + 1,
+      lastPuzzleId: currentPuzzle?.id,
+      difficulty,
+      completedAt: new Date().toISOString(),
+      maxTimeSpent: Math.max(prevMax, newTime),
+      minTimeSpent:
+        (prevMin === 0 || prevMin === Number.MAX_SAFE_INTEGER)
+          ? (newTime > 0 ? newTime : prevMin)
+          : (newTime > 0 ? Math.min(prevMin, newTime) : prevMin),
+      ...extraUpdates,
+    };
+
+    await saveUserStatistics(user.uid, updatedStats);
+    setStatistics(updatedStats);
+  };
+
+  // Remove a saved incomplete puzzle after completion
+  const removeIncompletePuzzle = async (puzzleId) => {
+    if (!user || !puzzleId) return;
+    const userRef = doc(db, "users", user.uid);
+    const userSnap = await getDoc(userRef);
+    const puzzles = userSnap.exists() ? userSnap.data().incompletePuzzles || {} : {};
+    delete puzzles[puzzleId];
+    await setDoc(userRef, { incompletePuzzles: puzzles }, { merge: true });
+  };
+
+  // Update stats when game is completed
   useEffect(() => {
-    if (!puzzleFromNav) {
-      console.log("Loading placeholder puzzle");
-      loadPuzzle(placeholderPuzzle);
-    } else {
-      console.log("Current puzzle already loaded:", puzzleFromNav.name);
+    if (gameCompleted && user) {
+      updateUserStatistics({
+        puzzlesCompleted: (statistics?.puzzlesCompleted || 0) + 1,
+      });
+      // Remove the incomplete puzzle from Firestore when completed
+      removeIncompletePuzzle(currentPuzzle?.id);
+    }
+    // eslint-disable-next-line
+  }, [gameCompleted, user]);
+
+  // Load puzzle on mount or when puzzleFromNav changes
+  useEffect(() => {
+    if (puzzleFromNav) {
       loadPuzzle(puzzleFromNav);
     }
+    // eslint-disable-next-line
   }, [puzzleFromNav]);
-  
-  useEffect(() => {
-    if (gameCompleted) {
-      console.log("Game completed, showing dialog soon");
-      const timer = setTimeout(() => {
-        setShowCompletionDialog(true);
-      }, 1000);
-      return () => clearTimeout(timer);
-    }
-  }, [gameCompleted]);
-  
+
+  // Start game handler (shuffle)
   const handleStartGame = () => {
-    console.log("Starting game, shuffling puzzle");
     playTouchSound();
     shufflePuzzle();
   };
-  
+
+  // Reset game handler
   const handleResetGame = () => {
-    console.log("Resetting game");
     playTouchSound();
     resetGame();
+    updateUserStatistics();
   };
-  
+
   const handleNextPuzzle = () => {
     setShowCompletionDialog(false);
     navigate('/');
   };
 
-  useEffect(() => {
-    console.log("Game state:", { 
-      currentPuzzle: currentPuzzle?.name, 
-      gameActive, 
-      gameCompleted, 
-      difficulty,
-      puzzlePiecesExist: !!currentPuzzle
-    });
-  }, [currentPuzzle, gameActive, gameCompleted, difficulty]);
+  // Show alert when user clicks close
+  const handleClose = () => {
+    navigate('/');
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-950 page-transition">
-      
-     {!gameActive && !gameCompleted && ( <Navbar /> )}
-      
+      {!gameActive && !gameCompleted && <Navbar />}
       <div className="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        {/* <div className="flex items-center justify-between mb-8">
-          <button
-            className="flex items-center space-x-2 text-primary hover:font-bold"
-            onClick={() => navigate('/')}
-          >
-            <ArrowLeft size={20} />
-            <span>{language === 'en' ? 'Back to Home' : 'العودة إلى الرئيسية'}</span>
-          </button>
-          
-          {gameActive && <Timer className="animate-fade-in" />}
-        </div> */}
-        
-        {/* Show puzzle info only when game is not active */}
         {!gameActive && !gameCompleted && (
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold mb-2">
@@ -117,9 +146,7 @@ const GamePage = () => {
             </h1>
           </div>
         )}
-        
         <div className="flex flex-col lg:flex-row gap-8">
-          {/* Make the puzzle grid full width when the game is active */}
           <div className={gameActive ? "w-full" : "lg:w-2/3"}>
             <div className="bg-white dark:bg-gray-900 rounded-xl shadow-lg overflow-hidden border border-gray-200 dark:border-gray-800">
               <AspectRatio ratio={1 / 1}>
@@ -128,41 +155,30 @@ const GamePage = () => {
                 )}
               </AspectRatio>
             </div>
-            
-        <div className="mt-6 flex justify-center gap-4">
-          {gameActive && !gameCompleted && (
-            <>
-      <Button 
-        variant="outline"
-        className="flex items-center space-x-2"
-        onClick={handleResetGame}
-      >
-        <RotateCcw size={18} />
-        <span>{language === 'en' ? 'Reset Puzzle' : 'إعادة ضبط اللغز'}</span>
-      </Button>
-
-      {/* <Button
-        variant="outline"
-        className="flex items-center space-x-2"
-        onClick={showHintPiece}
-      >
-        <span role="img" aria-label="Hint">💡</span>
-        <span>{language === 'en' ? 'Show Hint' : 'إظهار تلميح'}</span>
-      </Button> */}
-    </>
-          )}
-        </div>
+            <div className="mt-6 flex justify-center gap-4">
+              {gameActive && !gameCompleted && (
+                <>
+                  <Button 
+                    variant="outline"
+                    className="flex items-center space-x-2"
+                    onClick={handleResetGame}
+                  >
+                    <RotateCcw size={18} />
+                    <span>{language === 'en' ? 'Reset Puzzle' : 'إعادة ضبط اللغز'}</span>
+                  </Button>
+                  {gameActive && <Timer className="animate-fade-in" />}
+                  
+                </>
+              )}
+            </div>
           </div>
-          
-          {/* Only show difficulty selector and currency details when game is not active */}
           {!gameActive && !gameCompleted && (
             <div className="lg:w-1/3 space-y-6">
               <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800">
-               <DifficultySelector /> 
-               </div>
-               
-                <div className='flex justify-center'>
-                  <Button 
+                <DifficultySelector /> 
+              </div>
+              <div className='flex justify-center'>
+                <Button 
                   variant="default"
                   className="flex items-center space-x-2 bg-primary hover:bg-white hover:text-black hover:font-heavy"
                   onClick={handleStartGame}
@@ -171,12 +187,10 @@ const GamePage = () => {
                   <span>{language === 'en' ? 'Start Puzzle' : 'ابدأ اللغز'}</span>
                 </Button>
               </div>
-              
               <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800 ">
                 <h3 className="text-xl font-semibold mb-4 text-center">
                   {language === 'en' ? 'Currency Details' : 'تفاصيل العملة'}
                 </h3>
-                
                 <div className="space-y-3 text-sm">
                   {currentPuzzle?.material && (
                     <div className="flex justify-between">
@@ -186,7 +200,7 @@ const GamePage = () => {
                       <span className="font-medium">{currentPuzzle.material}</span>
                     </div>
                   )}
-                    {currentPuzzle?.diameter && (
+                  {currentPuzzle?.diameter && (
                     <div className="flex justify-between">
                       <span className="text-gray-500">
                         {language === 'en' ? 'Diameter' : 'القطر'}:
@@ -202,7 +216,6 @@ const GamePage = () => {
                       <span className="font-medium">{currentPuzzle.dimensions}</span>
                     </div>
                   )}
-                  
                   {currentPuzzle?.weight && (
                     <div className="flex justify-between">
                       <span className="text-gray-500">
@@ -227,7 +240,7 @@ const GamePage = () => {
                       <span className="font-medium">{currentPuzzle.shape}</span>
                     </div>
                   )}
-                   {currentPuzzle?.composition && (
+                  {currentPuzzle?.composition && (
                     <div className="flex justify-between">
                       <span className="text-gray-500">
                         {language === 'en' ? 'Composition' : ' التكوين'}:
@@ -241,7 +254,7 @@ const GamePage = () => {
           )}
         </div>
       </div>
-      
+      {/* Completion Dialog (optional) */}
       {/* <Dialog open={showCompletionDialog} onOpenChange={setShowCompletionDialog}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
@@ -274,10 +287,4 @@ const GamePage = () => {
   );
 };
 
-const Game = () => {
-  return (
-      <GamePage />
-  );
-};
-
-export default Game;
+export default GamePage;
