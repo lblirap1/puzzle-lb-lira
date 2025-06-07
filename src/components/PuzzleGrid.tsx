@@ -1,3 +1,4 @@
+import React, { useImperativeHandle, forwardRef } from 'react';
 import { useState, useEffect, useRef } from 'react';
 import { useGame } from '@/context/GameContext';
 import type { PuzzlePiece as PuzzlePieceType } from '@/context/GameContext';
@@ -13,9 +14,10 @@ import { solvePuzzle } from '@/utils/slidePuzzleSolver'; // import the solver
 
 interface PuzzleGridProps {
   size: number;
+  aiHelpRef?: React.RefObject<() => void>;
 }
 
-const PuzzleGrid = ({ size }: PuzzleGridProps) => {
+const PuzzleGrid = forwardRef(({ size, aiHelpRef }: PuzzleGridProps, ref) => {
   const { 
     puzzlePieces, 
     gameActive, 
@@ -33,6 +35,7 @@ const PuzzleGrid = ({ size }: PuzzleGridProps) => {
   const [hintPiece, setHintPiece] = useState<number | null>(null);
   const [showHint, setShowHint] = useState<boolean>(false);
   const [squareImageUrl, setSquareImageUrl] = useState<string | null>(null);
+  const [lastHintedPieceId, setLastHintedPieceId] = useState<number | null>(null);
   const lastMovedPiece = useRef<number | null>(null);
 
   useEffect(() => {
@@ -163,108 +166,88 @@ const PuzzleGrid = ({ size }: PuzzleGridProps) => {
     }, 2000);
   };
 
-         const aiHelp = () => {
-    console.log("aiHelp called");
-    console.log("Current puzzlePieces state:", puzzlePieces);
-
-    // Create the state representation expected by the solver
-    // The solver expects an array where index is the position and value is the piece ID
-    const currentStateForSolver = Array(size).fill(null);
+  const aiHelp = () => {
+    const state = Array(size);
     puzzlePieces.forEach(piece => {
-      currentStateForSolver[piece.currentPosition] = piece.id;
+      state[piece.currentPosition] = piece.id;
     });
-    console.log("State sent to solver:", currentStateForSolver);
+    const solutionPath = solvePuzzle(state, gridSize, 100000);
 
-
-    // Try to find the next correct move using the solver
-    // Pass the correctly formatted state to the solver
-    const solutionPath = solvePuzzle(currentStateForSolver, gridSize);
-    console.log("Solver solutionPath:", solutionPath);
-
+    console.log("Current state for solver:", state);
+    console.log("Solution path:", solutionPath);
     if (solutionPath && solutionPath.length > 1) {
-      // solutionPath[1] is the first move after the current state
-      const nextMove = solutionPath[1];
-      console.log("First suggested move (nextMove):", nextMove);
-      // The movedPieceIndex from the solver is the ID of the piece that moved
-      const movedPieceId = nextMove.movedPieceIndex;
-      console.log("Moved piece ID from solver:", movedPieceId);
-
-
-      // Find the piece object using its ID in the original puzzlePieces array
-      const pieceToMove = puzzlePieces.find(piece => piece.id === movedPieceId);
-      console.log("Piece object found using ID:", pieceToMove);
-
-
-      if (pieceToMove) {
-        console.log("Current position of piece to move:", pieceToMove.currentPosition);
-        // Set the hint piece based on its current position
-        setHintPiece(pieceToMove.currentPosition);
-        setShowHint(true);
-        setTimeout(() => {
-          setShowHint(false);
-          setHintPiece(null);
-        }, 2000);
-      } else {
-        console.error("Could not find piece object for ID:", movedPieceId);
-      }
-
-      // Log blank piece position for context
-      const blankPiece = puzzlePieces.find(piece => piece.id === size - 1);
-      if (blankPiece) {
-        console.log("Current position of blank piece:", blankPiece.currentPosition);
-      }
-
-
-      return;
+      console.log("Full solution path:", solutionPath.map(step => step.movedPieceIndex));
+    } else {
+      console.warn("No solution found by solver.");
     }
 
-    // Fallback: Make the best possible move (only highlight, don't move)
-    console.log("Solver did not return a path, using fallback to suggest a move.");
+    if (solutionPath && solutionPath.length > 1) {
+      const nextMove = solutionPath[1];
+      const movedPieceId = nextMove.movedPieceIndex;
+
+      // Find the blank position in the current state
+      const blankPosition = state.indexOf(size - 1);
+      // Find the position of the piece to move
+      const piecePosition = state.indexOf(movedPieceId);
+
+      // Check if the suggested move is adjacent to the blank
+      if (isAdjacent(piecePosition, blankPosition)) {
+        const pieceToMove = puzzlePieces.find(piece => piece.id === movedPieceId);
+        if (pieceToMove) {
+          setHintPiece(pieceToMove.currentPosition);
+          setShowHint(true);
+          setLastHintedPieceId(movedPieceId);
+          setTimeout(() => {
+            setShowHint(false);
+            setHintPiece(null);
+          }, 2000);
+        }
+        return;
+      } else {
+        // This should never happen if the solver is correct!
+        console.warn("Solver suggested a non-adjacent move! Falling back.");
+      }
+    }
+
+    // Fallback: Best possible move
     const blankIndex = getBlankPieceIndex();
     const movable = puzzlePieces.filter(piece => isAdjacent(piece.currentPosition, blankIndex));
-    let bestMovePosition = null; // Store position for hint
+    let bestMovePosition = null;
     let bestScore = -Infinity;
 
     movable.forEach(piece => {
-      // Simulate move
       const pieceAtBlankPos = puzzlePieces.find(p => p.currentPosition === blankIndex);
       const pieceToMoveSim = piece;
 
       const newPiecesCorrected = puzzlePieces.map(p => {
-          if (p.id === pieceToMoveSim.id) {
-              return { ...p, currentPosition: blankIndex };
-          } else if (pieceAtBlankPos && p.id === pieceAtBlankPos.id) {
-              return { ...p, currentPosition: pieceToMoveSim.currentPosition };
-          } else {
-              return p;
-          }
+        if (p.id === pieceToMoveSim.id) {
+          return { ...p, currentPosition: blankIndex };
+        } else if (pieceAtBlankPos && p.id === pieceAtBlankPos.id) {
+          return { ...p, currentPosition: pieceToMoveSim.currentPosition };
+        } else {
+          return p;
+        }
       });
 
-      // Score: number of pieces in correct position
       const score = newPiecesCorrected.filter(p => p.currentPosition === p.originalPosition).length;
       if (score > bestScore) {
         bestScore = score;
-        bestMovePosition = piece.currentPosition; // Store the position
+        bestMovePosition = piece.currentPosition;
       }
     });
 
-    if (bestMovePosition !== null) {
-      console.log("Fallback suggesting piece at position:", bestMovePosition);
-      // Set hint based on the best move position found by fallback
+    console.log("Fallback best move position:", bestMovePosition);
+
+    if (bestMovePosition !== null && bestMovePosition !== puzzlePieces.find(p => p.id === size - 1)?.currentPosition) {
       setHintPiece(bestMovePosition);
       setShowHint(true);
+      setLastHintedPieceId(null);
       setTimeout(() => {
         setShowHint(false);
         setHintPiece(null);
       }, 2000);
-    } else {
-      console.log("Fallback could not find a move to suggest.");
     }
   };
-
-
-
-
 
   const getGridStyles = () => {
     return {
@@ -272,6 +255,10 @@ const PuzzleGrid = ({ size }: PuzzleGridProps) => {
       gridTemplateRows: `repeat(${gridSize}, 1fr)`,
     };
   };
+
+  useImperativeHandle(ref, () => ({
+    aiHelp,
+  }));
 
   if (gameCompleted && currentPuzzle) {
     return (
@@ -335,7 +322,7 @@ const PuzzleGrid = ({ size }: PuzzleGridProps) => {
           );
         })}
       </div>
-      {gameActive && !gameCompleted && (
+      {/* {gameActive && !gameCompleted && (
   <div className="absolute bottom-4 left-4">
     <Button 
       size="icon" 
@@ -347,7 +334,7 @@ const PuzzleGrid = ({ size }: PuzzleGridProps) => {
       <Lightbulb className="h-5 w-5 text-amber-500" />
     </Button>
   </div>
-)}
+)} */}
       {/* {gameActive && !gameCompleted && (
         <div className="absolute bottom-4 right-4">
           <HoverCard>
@@ -371,7 +358,7 @@ const PuzzleGrid = ({ size }: PuzzleGridProps) => {
       )} */}
     </div>
   );
-};
+});
 
 interface PuzzlePieceProps {
   piece: PuzzlePieceType;

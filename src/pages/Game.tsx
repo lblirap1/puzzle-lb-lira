@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Play, RotateCcw, ArrowLeft, Check } from 'lucide-react';
+import { Play, RotateCcw, ArrowLeft, Check, Lightbulb } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import PuzzleGrid from '@/components/PuzzleGrid';
 import DifficultySelector from '@/components/DifficultySelector';
@@ -15,6 +15,7 @@ import { useAuth } from "@/context/AuthContext";
 import { fetchUserStatistics, saveUserStatistics } from "@/services/statisticsService";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { db } from '@/config/firebase';
+import { solvePuzzle } from '@/utils/slidePuzzleSolver'; // import the solver
 
 const placeholderPuzzle: PuzzleInfo = {
   id: '1',
@@ -52,7 +53,7 @@ const GamePage = () => {
   const { user } = useAuth();
   
   const [showCompletionDialog, setShowCompletionDialog] = useState(false);
-
+  const puzzleGridRef = useRef<{ aiHelp: () => void }>(null);
 
   // Utility function to update user statistics in Firestore and context
   const updateUserStatistics = async (extraUpdates = {}) => {
@@ -151,7 +152,7 @@ const GamePage = () => {
             <div className="bg-white dark:bg-gray-900 rounded-xl shadow-lg overflow-hidden border border-gray-200 dark:border-gray-800">
               <AspectRatio ratio={1 / 1}>
                 {currentPuzzle && (
-                  <PuzzleGrid size={difficulty} />
+                  <PuzzleGrid ref={puzzleGridRef} size={difficulty} />
                 )}
               </AspectRatio>
             </div>
@@ -167,7 +168,15 @@ const GamePage = () => {
                     <span>{language === 'en' ? 'Reset Puzzle' : 'إعادة ضبط اللغز'}</span>
                   </Button>
                   {gameActive && <Timer className="animate-fade-in" />}
-                  
+                  <Button
+                    size="icon"
+                    variant="outline"
+                    className="rounded-full bg-white/70 dark:bg-gray-800/70 hover:bg-white dark:hover:bg-gray-800"
+                    onClick={() => puzzleGridRef.current?.aiHelp()}
+                    title={language === 'en' ? 'AI Help' : 'مساعدة الذكاء الاصطناعي'}
+                  >
+                    <Lightbulb className="h-5 w-5 text-amber-500" />
+                  </Button>
                 </>
               )}
             </div>
