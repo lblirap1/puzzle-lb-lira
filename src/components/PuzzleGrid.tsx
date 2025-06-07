@@ -8,7 +8,7 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/h
 import CompletedPuzzleDetails from './CompletedPuzzleDetails';
 import Confetti from './Confetti';
 import { padImageToSquare } from '@/utils/imageToSquareUtils'; // import the utility
-import bgTexture from "public/images/IMG_bg.jpg"; // adjust path as needed
+
 
 interface PuzzleGridProps {
   size: number;
