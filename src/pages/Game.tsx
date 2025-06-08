@@ -65,6 +65,14 @@ const GamePage = () => {
     const prevMax = currentStats?.maxTimeSpent || 0;
     const prevMin = currentStats?.minTimeSpent ?? Number.MAX_SAFE_INTEGER;
 
+    // --- ADD THIS BLOCK ---
+    let completedIds = currentStats?.completedPuzzleIds || [];
+    const puzzleId = currentPuzzle?.id?.toString();
+    if (puzzleId && !completedIds.includes(puzzleId)) {
+      completedIds = [...completedIds, puzzleId];
+    }
+    // ----------------------
+
     const updatedStats = {
       ...currentStats,
       totalPuzzlesPlayed: (currentStats?.totalPuzzlesPlayed || 0) + 1,
@@ -76,6 +84,7 @@ const GamePage = () => {
         (prevMin === 0 || prevMin === Number.MAX_SAFE_INTEGER)
           ? (newTime > 0 ? newTime : prevMin)
           : (newTime > 0 ? Math.min(prevMin, newTime) : prevMin),
+      completedPuzzleIds: completedIds, // <-- ADD THIS LINE
       ...extraUpdates,
     };
 

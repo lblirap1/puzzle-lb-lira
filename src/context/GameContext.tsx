@@ -1,6 +1,10 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { toast } from '@/components/ui/use-toast';
 import { playTouchSound, toggleBackgroundMusic } from '@/utils/audioUtils';
+import { saveUserStatistics } from "@/services/statisticsService"; // adjust path as needed
+import { useAuth } from '@/context/AuthContext'; // or wherever your auth context is
+import allPuzzles from '@/data/allPuzzles';
+
 
 // Types
 export type PuzzlePiece = {
@@ -31,7 +35,7 @@ export type GameStatistics = {
   puzzlesIncomplete: number;
   maxTimeSpent: number; // in seconds
   minTimeSpent: number; // in seconds
-  completedPuzzleIds?: string[]; // IDs of completed puzzles
+  completedPuzzleIds: string[]; // IDs of completed puzzles
 }
 
 type GameContextType = {
@@ -66,11 +70,14 @@ const defaultStatistics: GameStatistics = {
   puzzlesIncomplete: 0,
   maxTimeSpent: 0,
   minTimeSpent: Number.MAX_SAFE_INTEGER,
+  completedPuzzleIds: [],
 };
 
 const GameContext = createContext<GameContextType | undefined>(undefined);
 
 export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { user } = useAuth(); // Make sure user is available
+
   const [currentPuzzle, setCurrentPuzzle] = useState<PuzzleInfo>();
   const [puzzlePieces, setPuzzlePieces] = useState<PuzzlePiece[]>([]);
   const [gameActive, setGameActive] = useState(false);
@@ -121,22 +128,30 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, [gameActive, gameCompleted]);
 
-  useEffect(() => {
-    if (gameCompleted && currentPuzzle) {
-      updateStatistics();
-    }
-  }, [gameCompleted]);
+  // useEffect(() => {
+  //   if (gameCompleted && currentPuzzle) {
+  //     updateStatistics();
+  //   }
+  // }, [gameCompleted]);
 
   const updateStatistics = () => {
     setStatistics(prev => {
+      // Add the current puzzle ID to completedPuzzleIds
+      let completedIds = prev.completedPuzzleIds || [];
+      if (currentPuzzle && !completedIds.includes(currentPuzzle.id)) {
+        completedIds = [...completedIds, currentPuzzle.id];
+      }
       const newStats = {
+        ...prev,
         totalPuzzlesPlayed: prev.totalPuzzlesPlayed + 1,
         puzzlesCompleted: prev.puzzlesCompleted + 1,
-        puzzlesRemaining: prev.puzzlesRemaining > 0 ? prev.puzzlesRemaining - 1 : 0,
+       puzzlesRemaining: allPuzzles.length - completedIds.length,
         puzzlesIncomplete: prev.puzzlesIncomplete,
         maxTimeSpent: Math.max(prev.maxTimeSpent, timeElapsed),
         minTimeSpent: timeElapsed < prev.minTimeSpent ? timeElapsed : prev.minTimeSpent,
+        completedPuzzleIds: completedIds, // <-- update here
       };
+      console.log('Updated statistics:', newStats);
       return newStats;
     });
   };
@@ -323,8 +338,30 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
           ? "Congratulations! You've solved the puzzle." 
           : "تهانينا! لقد حللت اللغز.",
       });
-      
-      updateStatistics();
+
+      // Update local statistics and Firestore in one place
+      setStatistics(prevStats => {
+        let completedIds = prevStats.completedPuzzleIds || [];
+        // Always use string for IDs for consistency
+        const puzzleId = currentPuzzle?.id?.toString();
+        if (puzzleId && !completedIds.includes(puzzleId)) {
+          completedIds = [...completedIds, puzzleId];
+        }
+        const newStats = {
+          ...prevStats,
+          totalPuzzlesPlayed: prevStats.totalPuzzlesPlayed + 1,
+          puzzlesCompleted: completedIds.length,
+          puzzlesRemaining: allPuzzles.length - completedIds.length, // <-- ADD THIS LINE
+          completedPuzzleIds: completedIds,
+          maxTimeSpent: Math.max(prevStats.maxTimeSpent, timeElapsed),
+          minTimeSpent: timeElapsed < prevStats.minTimeSpent ? timeElapsed : prevStats.minTimeSpent,
+        };
+        if (user && user.uid) {
+          saveUserStatistics(user.uid, newStats);
+          console.log("Saved statistics to Firestore", newStats);
+        }
+        return newStats;
+      });
     }
   };
 

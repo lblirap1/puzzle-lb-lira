@@ -13,7 +13,7 @@ import { BanknotesData } from "@/data/categories/banknotes";
 import { MedalsData } from "@/data/categories/medals";
 import { CoinsCData } from '@/data/categories/coinsC';
 import { BanknotesCData } from '@/data/categories/banknotesC';
-
+import allPuzzles from "@/data/allPuzzles";
 
 const defaultStatistics = {
   totalPuzzlesPlayed: 0,
@@ -65,6 +65,7 @@ const StatisticsPage = () => {
 
   // Add this line to debug statistics from context
   console.log("GameContext statistics:", statistics);
+  console.log("completedPuzzleIds:", statistics.completedPuzzleIds);
 
   // Format time as mm:ss
   const formatTime = (totalSeconds: number) => {
@@ -78,16 +79,18 @@ const StatisticsPage = () => {
   const completionPercentage = statistics.totalPuzzlesPlayed > 0 
     ? Math.round((statistics.puzzlesCompleted / statistics.totalPuzzlesPlayed) * 100) 
     : 0;
+const playedPercentage = allPuzzles.length > 0
+  ? Math.round((statistics.totalPuzzlesPlayed / allPuzzles.length) * 100)
+  : 0;
+  // const allPuzzles = [
+  //    ...CoinsData.puzzles.map(p => ({ ...p, category: 'Coins' })),
+  //  ...CoinsCData.puzzles.map(p => ({ ...p, category: 'Coins Commemoratives' })),
+  //   ...BanknotesData.puzzles.map(p => ({ ...p, category: 'Banknotes' })),
+  //   ...BanknotesCData.puzzles.map(p => ({ ...p, category: 'Banknotes Commemoratives' })),
+  //    ...MedalsData.puzzles.map(p => ({ ...p, category: 'Medals' })),
+  //   ...OthersData.puzzles.map(p => ({ ...p, category: 'Others' })),
 
-  const allPuzzles = [
-     ...CoinsData.puzzles.map(p => ({ ...p, category: 'Coins' })),
-   ...CoinsCData.puzzles.map(p => ({ ...p, category: 'Coins Commemoratives' })),
-    ...BanknotesData.puzzles.map(p => ({ ...p, category: 'Banknotes' })),
-    ...BanknotesCData.puzzles.map(p => ({ ...p, category: 'Banknotes Commemoratives' })),
-     ...MedalsData.puzzles.map(p => ({ ...p, category: 'Medals' })),
-    ...OthersData.puzzles.map(p => ({ ...p, category: 'Others' })),
-
-  ];
+  // ];
 
   const puzzlesByCategory: Record<string, typeof allPuzzles> = {};
   allPuzzles.forEach(puzzle => {
@@ -105,7 +108,7 @@ const StatisticsPage = () => {
 
   // Helper: Get completed puzzle IDs as a Set for fast lookup
   const completedIds = new Set(statistics.completedPuzzleIds || []);
-
+ console.log("Completed IDs:", completedIds);
   // Calculate remaining puzzles per category
   const remainingByCategory = Object.entries(puzzlesByCategory).map(([category, puzzlesArr]) => {
     const remaining = puzzlesArr.filter(p => !completedIds.has(p.id)).length;
@@ -149,10 +152,16 @@ const StatisticsPage = () => {
           
           <StatCard
             icon={<Award size={24} className="text-gold" />}
-            title={language === 'en' ? 'Completion Rate' : 'معدل الإكمال'}
+            title={language === 'en' ? 'Completed vs. Played Ratio' : 'نسبة المُكتمل إلى المُلعَب'}
             value={`${completionPercentage}%`}
           />
           
+          {/* <StatCard
+icon={<Award size={24} className="text-gold" />}
+  title={language === 'en' ? 'Completion Rate' : 'معدل الإكمال'}
+  value={`${playedPercentage}%`}
+/> */}
+
           <StatCard
             icon={<Clock size={24} className="text-gold" />}
             title={language === 'en' ? 'Best Time' : 'أفضل وقت'}
@@ -178,8 +187,9 @@ const StatisticsPage = () => {
                 <span className="text-gray-900">
                   {language === 'en' ? 'Completed' : 'مكتمل'}
                 </span>
-                <span className="text-xl font-m">{statistics.puzzlesCompleted}</span>
-              </div>
+                <span className="text-xl font-m">{completedIds.size}</span>
+              
+              </div> 
               <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
                 <div 
                   className="h-full bg-yellow-300"
@@ -187,22 +197,6 @@ const StatisticsPage = () => {
                 ></div>
               </div>
             </div>
-            
-            <div>
-              <div className="flex justify-between text-m mb-2">
-                <span className="text-gray-900">
-                  {language === 'en' ? 'In Progress' : 'قيد التقدم'}
-                </span>
-                <span className="text-xl font-medium">{statistics.puzzlesIncomplete}</span>
-              </div>
-              <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-                <div 
-                  className="h-full bg-yellow-300"
-                  style={{ width: `${statistics.totalPuzzlesPlayed > 0 ? (statistics.puzzlesIncomplete / statistics.totalPuzzlesPlayed) * 100 : 0}%` }}
-                ></div>
-              </div>
-            </div>
-            {/* Total remaining bar */}
             <div className="mt-6">
               <div className="flex justify-between items-center text-m mb-1">
                 <span className="text-gray-900 ">
@@ -223,6 +217,22 @@ const StatisticsPage = () => {
                 ></div>
               </div>
               </div>
+            <div>
+              <div className="flex justify-between text-m mb-2">
+                <span className="text-gray-900">
+                  {language === 'en' ? 'Completion Rate' : 'معدل الإكمال'}
+                </span>
+                <span className="text-xl font-medium">{`${playedPercentage}%`}</span>
+              </div>
+              <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-yellow-300"
+                  style={{ width: `${playedPercentage}%` }}
+                ></div>
+              </div>
+            </div>
+            {/* Total remaining bar */}
+            
             {/* <div>
               <div className="flex justify-between text-m mb-2">
                 <span className="text-gray-900">
@@ -244,24 +254,24 @@ const StatisticsPage = () => {
         <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800 mt-8">
           <h2 className="text-xl font-semibold mb-6 flex items-center">
             <PieChart size={24} className="text-primary mr-2" />
-            {language === 'en' ? 'Remaining by Category' : 'المتبقي حسب الفئة'}
+            {language === 'en' ? 'Puzzles Completed by Category' : 'الألغاز المكتملة حسب الفئة'}
           </h2>
           <div className="space-y-4">
             {remainingByCategory.map(({ category, remaining, total, percent }) => (
               <div key={category} className="mb-2">
                 <div className="flex justify-between items-center text-m mb-1">
                   <span className="text-gray-900">{category}</span>
-                  <span className="text-xl font-medium">{remaining} / {total}</span>
+                  <span className="text-xl font-medium">{total - remaining} / {total}</span>
                 </div>
                 <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
                   <div
                     className="h-full bg-yellow-300"
-                    style={{ width: `${percent}%` }}
+                    style={{ width: `${100 - percent}%` }}
                   ></div>
                 </div>
               </div>
             ))}
-            {/* Total remaining bar */}
+            {/* Total remaining bar
             <div className="mt-6">
               <div className="flex justify-between items-center text-m mb-1">
                 <span className="text-gray-900 font-semibold">
@@ -281,7 +291,7 @@ const StatisticsPage = () => {
                   }}
                 ></div>
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
