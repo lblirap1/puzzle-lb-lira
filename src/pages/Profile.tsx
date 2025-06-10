@@ -10,11 +10,13 @@ import { formatDistanceToNow } from "date-fns";
 import { ArrowLeft } from "lucide-react";
 import { GameProvider, useGame } from '@/context/GameContext';
 import Auth from "./Auth";
+import Navbar from '@/components/Navbar';
+// import Statistics from "./Statistics";
 
 const Profile = () => {
   const { user, signInWithGoogle, logOut } = useAuth();
   const navigate = useNavigate();
-  const { language } = useGame();
+  const { statistics, language } = useGame();
 
 
   useEffect(() => {
@@ -23,7 +25,7 @@ const Profile = () => {
     }
   }, [user, navigate]);
 
-  const stats = getUserStats();
+  
   const savedGames = getAllGameProgress();
 
   const handleContinueGame = (gameId: string) => {
@@ -38,10 +40,9 @@ const Profile = () => {
   };
 
   return (
-    <div className="container mx-auto my-8 px-4 relative">
-      {/* Profile content always rendered */}
-      <Card className="w-full max-w-3xl mx-auto mb-8 flex flex-col">
-        <CardContent><div >
+    <div className="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
+      <Navbar />
+      <CardContent><div >
           <button
             className="flex items-center space-x-2 text-primary hover:font-bold"
             onClick={() => navigate('/settings')}
@@ -50,6 +51,9 @@ const Profile = () => {
             <span>{language === 'en' ? 'Back to Settings' : 'العودة إلى الإعدادات'}</span>
           </button>
         </div></CardContent>
+      {/* Profile content always rendered */}
+      <Card className="w-full max-w-3xl mx-auto mb-8 flex flex-col">
+        
         <CardContent className="w-full max-w-3xl mx-auto mb-8 flex flex-col items-center justify-center">
         <CardHeader>
           <CardTitle>Profile</CardTitle>
@@ -79,24 +83,28 @@ const Profile = () => {
           
           <Separator className="my-4" />
           
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-            <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
+            <div className="grid grid-cols-2 md:grid-cols-2 gap-4 mb-6 justify-center items-center">
+            {/* <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
               <p className="text-2xl font-bold">{stats.totalGames}</p>
               <p className="text-sm">Total Games</p>
-            </div>
-            <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-              <p className="text-2xl font-bold">{stats.completedGames}</p>
+            </div> */}
+            <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center flex flex-col items-center">
+              <p className="text-2xl font-medium">{statistics.completedPuzzleIds.length}</p>
               <p className="text-sm">Completed</p>
             </div>
-            <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-              <p className="text-2xl font-bold">{stats.bestTime ? `${Math.floor(stats.bestTime / 60)}m ${stats.bestTime % 60}s` : "-"}</p>
+            <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center flex flex-col items-center">
+               <p className="text-2xl font-medium">
+      {statistics.minTimeSpent && statistics.minTimeSpent !== Number.MAX_SAFE_INTEGER
+        ? `${Math.floor(statistics.minTimeSpent / 60)}m ${statistics.minTimeSpent % 60}s`
+        : "-"}
+    </p>
               <p className="text-sm">Best Time</p>
             </div>
-            <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
+            {/* <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
               <p className="text-2xl font-bold">{(stats.byDifficulty.medium + stats.byDifficulty.hard * 2)}</p>
               <p className="text-sm">Score</p>
+            </div> */}
             </div>
-          </div>
         </CardContent>
         <CardFooter>
           <Button variant="outline" onClick={logOut}>Sign Out</Button>

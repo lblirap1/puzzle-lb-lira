@@ -35,6 +35,7 @@ export type GameStatistics = {
   puzzlesIncomplete: number;
   maxTimeSpent: number; // in seconds
   minTimeSpent: number; // in seconds
+    completedPuzzles: { id: string; difficulty: string; time: number }[];
   completedPuzzleIds: string[]; // IDs of completed puzzles
 }
 
@@ -70,6 +71,7 @@ const defaultStatistics: GameStatistics = {
   puzzlesIncomplete: 0,
   maxTimeSpent: 0,
   minTimeSpent: Number.MAX_SAFE_INTEGER,
+  completedPuzzles: [],
   completedPuzzleIds: [],
 };
 
@@ -341,24 +343,28 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       // Update local statistics and Firestore in one place
       setStatistics(prevStats => {
-        let completedIds = prevStats.completedPuzzleIds || [];
-        // Always use string for IDs for consistency
+        // Prepare completedPuzzles array
+        let completedPuzzles = Array.isArray(prevStats.completedPuzzles) ? [...prevStats.completedPuzzles] : [];
         const puzzleId = currentPuzzle?.id?.toString();
-        if (puzzleId && !completedIds.includes(puzzleId)) {
-          completedIds = [...completedIds, puzzleId];
+        const difficulty = currentPuzzle?.difficulty || selectedDifficulty; // adjust as needed
+        const time = timeElapsed;
+
+        // Only add if not already present
+        if (puzzleId && !completedPuzzles.some(p => p.id === puzzleId)) {
+          completedPuzzles.push({ id: puzzleId, difficulty, time });
         }
+
         const newStats = {
           ...prevStats,
-          totalPuzzlesPlayed: prevStats.totalPuzzlesPlayed + 1,
-          puzzlesCompleted: completedIds.length,
-          puzzlesRemaining: allPuzzles.length - completedIds.length, // <-- ADD THIS LINE
-          completedPuzzleIds: completedIds,
-          maxTimeSpent: Math.max(prevStats.maxTimeSpent, timeElapsed),
-          minTimeSpent: timeElapsed < prevStats.minTimeSpent ? timeElapsed : prevStats.minTimeSpent,
+          completedPuzzles,
+          completedPuzzleIds: completedPuzzles.map(p => p.id), // for backward compatibility
+          puzzlesCompleted: completedPuzzles.length,
+          puzzlesRemaining: allPuzzles.length - completedPuzzles.length,
+          // ...other stats
         };
+
         if (user && user.uid) {
           saveUserStatistics(user.uid, newStats);
-          console.log("Saved statistics to Firestore", newStats);
         }
         return newStats;
       });

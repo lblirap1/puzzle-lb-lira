@@ -7,13 +7,12 @@ import { useAuth } from '@/context/AuthContext';
 import { cn } from '@/lib/utils';
 import { playTouchSound } from '@/utils/audioUtils';
 import { fetchUserStatistics, saveUserStatistics } from "@/services/statisticsService";
-import { OthersData } from '@/data/categories/others';
-import { CoinsData } from '@/data/categories/coins';
-import { BanknotesData } from "@/data/categories/banknotes";
-import { MedalsData } from "@/data/categories/medals";
-import { CoinsCData } from '@/data/categories/coinsC';
-import { BanknotesCData } from '@/data/categories/banknotesC';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import allPuzzles from "@/data/allPuzzles";
+import { getUserStats, getAllGameProgress, deleteGameProgress } from "@/services/userProgress";
+import { Button } from "@/components/ui/button";
+import { formatDistanceToNow } from "date-fns";
 
 const defaultStatistics = {
   totalPuzzlesPlayed: 0,
@@ -103,6 +102,18 @@ const playedPercentage = allPuzzles.length > 0
     category,
     count: puzzlesArr.length,
   }));
+
+  const savedGames = getAllGameProgress();
+ const handleContinueGame = (gameId: string) => {
+    navigate(`/game?id=${gameId}`);
+  };
+
+  const handleDeleteGame = (gameId: string) => {
+    if (window.confirm("Are you sure you want to delete this saved game?")) {
+      deleteGameProgress(gameId);
+      navigate(0);
+    }
+  };
 
   const totalPuzzles = allPuzzles.length;
 
@@ -294,6 +305,87 @@ icon={<Award size={24} className="text-gold" />}
             </div> */}
           </div>
         </div>
+        <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800 mt-8">
+        <Tabs defaultValue="completed" className="w-full max-w-3xl mx-auto">
+                <TabsList className="grid w-full grid-cols-2  ">
+                    <TabsTrigger value="saved" className="text-[16px]">Saved Games</TabsTrigger>
+                    <TabsTrigger value="completed" className="text-[16px]">Completed Games</TabsTrigger>
+                </TabsList>
+                
+                <TabsContent value="saved">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Saved Games</CardTitle>
+                      <CardDescription className="text-[16px]">Continue where you left off</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      {savedGames.filter(game => !game.completed).length === 0 ? (
+                        <p className="text-center py-4 text-gray-500">No saved games found</p>
+                      ) : (
+                        <div className="space-y-4">
+                          {savedGames
+                            .filter(game => !game.completed)
+                            .map(game => (
+                              <div key={game.id} className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg flex justify-between items-center">
+                                <div>
+                                  <p className="font-medium">{game.difficulty.charAt(0).toUpperCase() + game.difficulty.slice(1)} Puzzle</p>
+                                  <p className="text-sm text-gray-500">{formatDistanceToNow(new Date(game.date), { addSuffix: true })}</p>
+                                </div>
+                                <div className="flex space-x-2">
+                                  <Button size="sm" onClick={() => handleContinueGame(game.id)}>Continue</Button>
+                                  <Button size="sm" variant="destructive" onClick={() => handleDeleteGame(game.id)}>Delete</Button>
+                                </div>
+                              </div>
+                            ))}
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+                
+                <TabsContent value="completed">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Completed Games</CardTitle>
+                      <CardDescription className="text-[16px]">Your puzzle achievements</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      
+                       <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800 mt-8">
+  <h3 className="text-lg font-semibold mb-4">Completed Puzzle Details</h3>
+  <table className="min-w-full text-sm">
+    <thead>
+      <tr>
+        <th className="text-left py-2 px-3">Name</th>
+        <th className="text-left py-2 px-3">Difficulty</th>
+        <th className="text-left py-2 px-3">Time</th>
+      </tr>
+    </thead>
+    <tbody>
+      {Array.isArray(statistics.completedPuzzles) && statistics.completedPuzzles.map(({ id, difficulty, time }) => {
+        const puzzle = allPuzzles.find(p => p.id.toString() === id);
+        return (
+          <tr key={id}>
+            <td className="py-2 px-3">{puzzle ? puzzle.name : id}</td>
+            <td className="py-2 px-3">{difficulty || puzzle?.difficulty || "-"}</td>
+            <td className="py-2 px-3">
+              {typeof time === "number"
+                ? `${Math.floor(time / 60)}m ${time % 60}s`
+                : "-"}
+
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>
+                      
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+              </Tabs>
+              </div>
       </div>
 
       {/* Overlay and alert if not logged in */}

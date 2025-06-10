@@ -1,4 +1,3 @@
-
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Volume2, VolumeX, Bell, BellOff, Mail, Languages, Info, User, TvMinimalPlay } from 'lucide-react';
