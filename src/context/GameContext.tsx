@@ -4,7 +4,7 @@ import { playTouchSound, toggleBackgroundMusic } from '@/utils/audioUtils';
 import { saveUserStatistics } from "@/services/statisticsService"; // adjust path as needed
 import { useAuth } from '@/context/AuthContext'; // or wherever your auth context is
 import allPuzzles from '@/data/allPuzzles';
-
+import difficultyLevels, { getDifficultyLabel } from '@/components/DifficultySelector';
 
 // Types
 export type PuzzlePiece = {
@@ -35,8 +35,15 @@ export type GameStatistics = {
   puzzlesIncomplete: number;
   maxTimeSpent: number; // in seconds
   minTimeSpent: number; // in seconds
-    completedPuzzles: { id: string; difficulty: string; time: number }[];
   completedPuzzleIds: string[]; // IDs of completed puzzles
+  completedPuzzles: { id: string; difficulty: string; time: number }[]; // <-- Add this line
+   completedPuzzleTimes: { [id: string]: number }; // <-- Add this line
+   completedPuzzleDifficulties: { [id: string]: string };
+   completedPuzzleAttempts: {
+    [id: string]: {
+      [difficulty: string]: number[];
+    }
+  };
 }
 
 type GameContextType = {
@@ -71,8 +78,12 @@ const defaultStatistics: GameStatistics = {
   puzzlesIncomplete: 0,
   maxTimeSpent: 0,
   minTimeSpent: Number.MAX_SAFE_INTEGER,
-  completedPuzzles: [],
-  completedPuzzleIds: [],
+  completedPuzzleIds: [], 
+  completedPuzzles: [], // Initialize with an empty array,
+  completedPuzzleTimes: {}, // <-- Add this line
+  completedPuzzleDifficulties: {}, // <-- Add this line
+  completedPuzzleAttempts: {},
+  
 };
 
 const GameContext = createContext<GameContextType | undefined>(undefined);
@@ -343,28 +354,42 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       // Update local statistics and Firestore in one place
       setStatistics(prevStats => {
-        // Prepare completedPuzzles array
-        let completedPuzzles = Array.isArray(prevStats.completedPuzzles) ? [...prevStats.completedPuzzles] : [];
-        const puzzleId = currentPuzzle?.id?.toString();
-        const difficulty = currentPuzzle?.difficulty || selectedDifficulty; // adjust as needed
-        const time = timeElapsed;
+        let completedIds = prevStats.completedPuzzleIds || [];
+        let completedTimes = { ...prevStats.completedPuzzleTimes };
+let completedDifficulties = { ...prevStats.completedPuzzleDifficulties };
+ let completedPuzzleAttempts = { ...prevStats.completedPuzzleAttempts };
 
-        // Only add if not already present
-        if (puzzleId && !completedPuzzles.some(p => p.id === puzzleId)) {
-          completedPuzzles.push({ id: puzzleId, difficulty, time });
-        }
+  const puzzleId = currentPuzzle?.id?.toString();
+  const difficultyLabel = getDifficultyLabel(difficulty, language);
 
-        const newStats = {
+  if (puzzleId) {
+    if (!completedIds.includes(puzzleId)) {
+      completedIds = [...completedIds, puzzleId];
+    }
+    completedTimes[puzzleId] = timeElapsed;
+    completedDifficulties[puzzleId] = getDifficultyLabel(difficulty, language); // Use label from selector
+
+    // Save all attempts
+    if (!completedPuzzleAttempts[puzzleId]) completedPuzzleAttempts[puzzleId] = {};
+    if (!completedPuzzleAttempts[puzzleId][difficultyLabel]) completedPuzzleAttempts[puzzleId][difficultyLabel] = [];
+    completedPuzzleAttempts[puzzleId][difficultyLabel].push(timeElapsed);
+  }
+
+  const newStats = {
           ...prevStats,
-          completedPuzzles,
-          completedPuzzleIds: completedPuzzles.map(p => p.id), // for backward compatibility
-          puzzlesCompleted: completedPuzzles.length,
-          puzzlesRemaining: allPuzzles.length - completedPuzzles.length,
-          // ...other stats
+          totalPuzzlesPlayed: prevStats.totalPuzzlesPlayed + 1,
+          puzzlesCompleted: completedIds.length,
+          puzzlesRemaining: allPuzzles.length - completedIds.length, // <-- ADD THIS LINE
+          completedPuzzleIds: completedIds,
+           completedPuzzleTimes: completedTimes, // <-- Save times
+           completedPuzzleDifficulties: completedDifficulties, // <-- Add this line
+              completedPuzzleAttempts, // <-- Save all attempts
+          maxTimeSpent: Math.max(prevStats.maxTimeSpent, timeElapsed),
+          minTimeSpent: timeElapsed < prevStats.minTimeSpent ? timeElapsed : prevStats.minTimeSpent,
         };
-
         if (user && user.uid) {
           saveUserStatistics(user.uid, newStats);
+          console.log("Saved statistics to Firestore", newStats);
         }
         return newStats;
       });

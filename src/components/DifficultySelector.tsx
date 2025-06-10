@@ -1,20 +1,29 @@
-
 import { useState } from 'react';
 import { useGame } from '@/context/GameContext';
-import { Slider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+
+export const getDifficultyLabel = (value: number, language: 'en' | 'ar' = 'en') => {
+  switch (value) {
+    case 9: return language === 'en' ? 'Easy' : 'سهل';
+    case 16: return language === 'en' ? 'Medium' : 'متوسط';
+    case 25: return language === 'en' ? 'Hard' : 'صعب';
+    case 36: return language === 'en' ? 'Expert' : 'خبير';
+    case 64: return language === 'en' ? 'Master' : 'محترف';
+    default: return value.toString();
+  }
+};
 
 const DifficultySelector = () => {
   const { difficulty, setDifficulty, language } = useGame();
   const [hoveredDifficulty, setHoveredDifficulty] = useState<number | null>(null);
 
   const difficultyLevels = [
-    { value: 9, label: language === 'en' ? 'Easy' : 'سهل', gridSize: '3×3', number: '1' },
-    { value: 16, label: language === 'en' ? 'Medium' : 'متوسط', gridSize: '4×4', number: '2' },
-    { value: 25, label: language === 'en' ? 'Hard' : 'صعب', gridSize: '5×5', number: '3' },
-    { value: 36, label: language === 'en' ? 'Expert' : 'خبير', gridSize: '6×6', number: '4' },
-    { value: 64, label: language === 'en' ? 'Master' : 'محترف', gridSize: '8×8', number: '5' },
+    { value: 9, gridSize: '3×3', number: '1' },
+    { value: 16, gridSize: '4×4', number: '2' },
+    { value: 25, gridSize: '5×5', number: '3' },
+    { value: 36, gridSize: '6×6', number: '4' },
+    { value: 64, gridSize: '8×8', number: '5' },
     // { value: 81, label: language === 'en' ? 'Grandmaster' : 'أستاذ كبير', gridSize: '9×9', number: '6' },
   ];
 
@@ -78,7 +87,7 @@ const DifficultySelector = () => {
               onClick={() => setDifficulty(level.value)}
             >
               {/* <div className="font-bold text-lg mb-1">{level.number}</div> */}
-              <div>{level.label}</div>
+              <div>{getDifficultyLabel(level.value, language)}</div>
               <div className="text-s opacity-100">{level.gridSize}</div>
             </Button>
           ))}
