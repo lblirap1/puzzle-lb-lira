@@ -1,24 +1,24 @@
 export const CoinsData = {
   puzzles: [
     // Row 1: ½ Piastre Republique Libanaise (1941)
-    {
-      id: 'coin-1',
-      name: '½ Piastre Republique Libanaise',
-      year: '1941',
-      diameter: '21 mm',
-      material: 'zinc',
-      weight: '2.54 g',
-      imageUrl: '/images/coins/½-Piastre-1941-1.png',
-    },
-    {
-      id: 'coin-2',
-      name: '½ Piastre Republique Libanaise',
-      year: '1941',
-      diameter: '21 mm',
-      material: 'zinc',
-      weight: '2.54 g',
-      imageUrl: '/images/coins/½-Piastre-1941-2.png',
-    },
+    // {
+    //   id: 'coin-1',
+    //   name: '½ Piastre Republique Libanaise',
+    //   year: '1941',
+    //   diameter: '21 mm',
+    //   material: 'zinc',
+    //   weight: '2.54 g',
+    //   imageUrl: '/images/coins/½-Piastre-1941-1.png',
+    // },
+    // {
+    //   id: 'coin-2',
+    //   name: '½ Piastre Republique Libanaise',
+    //   year: '1941',
+    //   diameter: '21 mm',
+    //   material: 'zinc',
+    //   weight: '2.54 g',
+    //   imageUrl: '/images/coins/½-Piastre-1941-2.png',
+    // },
     // Row 2: ½ Piastre Republique Libanaise (1934 - 1936)
     {
       id: 'coin-3',
@@ -27,6 +27,7 @@ export const CoinsData = {
       diameter: '21 mm',
       material: 'Copper-nickel',
       weight: '4 g',
+      description: 'It was also made in 1941, but with Zinc and a weight of 2.54 g',
       imageUrl: '/images/coins/½-Piastre-1934-1.png',
     },
     {
@@ -36,6 +37,7 @@ export const CoinsData = {
       diameter: '21 mm',
       material: 'Copper-nickel',
       weight: '4 g',
+      description: 'It was also made in 1941, but with Zinc and a weight of 2.54 g',
       imageUrl: '/images/coins/½-Piastre-1934-2.png',
     },
     // Row 3: ½ ww2 (1941)
@@ -58,24 +60,24 @@ export const CoinsData = {
       imageUrl: '/images/coins/½-Piastre-1941-ww2-2.png',
     },
     // Row 4: 1 livre Banque du Liban (1986)
-    {
-      id: 'coin-7',
-      name: '1 livre Banque du Liban',
-      year: '1986',
-      diameter: '27.3 mm',
-      material: 'nickel plated steel',
-      weight: '7 g',
-      imageUrl: '/images/coins/1-livre-1986-1.png',
-    },
-    {
-      id: 'coin-8',
-      name: '1 livre Banque du Liban',
-      year: '1986',
-      diameter: '27.3 mm',
-      material: 'nickel plated steel',
-      weight: '7 g',
-      imageUrl: '/images/coins/1-livre-1986-2.png',
-    },
+    // {
+    //   id: 'coin-7',
+    //   name: '1 livre Banque du Liban',
+    //   year: '1986',
+    //   diameter: '27.3 mm',
+    //   material: 'nickel plated steel',
+    //   weight: '7 g',
+    //   imageUrl: '/images/coins/1-livre-1986-1.png',
+    // },
+    // {
+    //   id: 'coin-8',
+    //   name: '1 livre Banque du Liban',
+    //   year: '1986',
+    //   diameter: '27.3 mm',
+    //   material: 'nickel plated steel',
+    //   weight: '7 g',
+    //   imageUrl: '/images/coins/1-livre-1986-2.png',
+    // },
     // Row 5: 1 livre Banque du Liban (1975 -1977 - 1980 - 1981)
     {
       id: 'coin-9',
@@ -84,6 +86,7 @@ export const CoinsData = {
       diameter: '27.3 mm',
       material: 'nickel',
       weight: '7.2 g',
+      description: 'It was also made in 1986, but with nickel plated steel and a diameter of 27.3 mm',
       imageUrl: '/images/coins/1-livre-1975-1.png',
     },
     {
@@ -93,27 +96,28 @@ export const CoinsData = {
       diameter: '27.3 mm',
       material: 'nickel',
       weight: '7.2 g',
+      description: 'It was also made in 1986, but with nickel plated steel and a diameter of 27.3 mm',
       imageUrl: '/images/coins/1-livre-1975-2.png',
     },
     // Row 6: 1 Piastre Etat Du Grand Liban (1940)
-    {
-      id: 'coin-11',
-      name: '1 Piastre Etat Du Grand Liban',
-      year: '1940',
-      diameter: '24.4 mm',
-      material: 'zinc',
-      weight: '3.5 g',
-      imageUrl: '/images/coins/1-Piastre-1940-1.png',
-    },
-    {
-      id: 'coin-12',
-      name: '1 Piastre Etat Du Grand Liban',
-      year: '1940',
-      diameter: '24.4 mm',
-      material: 'zinc',
-      weight: '3.5 g',
-      imageUrl: '/images/coins/1-Piastre-1940-2.png',
-    },
+    // {
+    //   id: 'coin-11',
+    //   name: '1 Piastre Etat Du Grand Liban',
+    //   year: '1940',
+    //   diameter: '24.4 mm',
+    //   material: 'zinc',
+    //   weight: '3.5 g',
+    //   imageUrl: '/images/coins/1-Piastre-1940-1.png',
+    // },
+    // {
+    //   id: 'coin-12',
+    //   name: '1 Piastre Etat Du Grand Liban',
+    //   year: '1940',
+    //   diameter: '24.4 mm',
+    //   material: 'zinc',
+    //   weight: '3.5 g',
+    //   imageUrl: '/images/coins/1-Piastre-1940-2.png',
+    // },
     // Row 7: 1 Piastre Etat Du Grand Liban (1925 -1931 - 1933 - 1936)
     {
       id: 'coin-13',
@@ -122,6 +126,7 @@ export const CoinsData = {
       diameter: '24 mm',
       material: 'Copper-nickel',
       weight: '5 g',
+      description: 'It was also made in 1940, but with Zinc and a weight of 3.5 g',
       imageUrl: '/images/coins/1-Piastre-1925-1.png',
     },
     {
@@ -131,6 +136,7 @@ export const CoinsData = {
       diameter: '24 mm',
       material: 'Copper-nickel',
       weight: '5 g',
+      description: 'It was also made in 1940, but with Zinc and a weight of 3.5 g',
       imageUrl: '/images/coins/1-Piastre-1925-2.png',
     },
     // Row 8: 1 Piastre Republique Libanaise (1955)
@@ -350,6 +356,7 @@ export const CoinsData = {
       diameter: '22.5 mm',
       material: 'brass',
       weight: '4 g',
+      description: 'It was also made in 2006 and 2009, but with copper plated steel',
       imageUrl: '/images/coins/100-livres-1995-1.png',
     },
     {
@@ -359,27 +366,28 @@ export const CoinsData = {
       diameter: '22.5 mm',
       material: 'brass',
       weight: '4 g',
+      description: 'It was also made in 2006 and 2009, but with copper plated steel',
       imageUrl: '/images/coins/100-livres-1995-2.png',
     },
     // Row 20: 100 livres Banque du Liban (2006 - 2009)
-    {
-      id: 'coin-39',
-      name: '100 livres Banque du Liban',
-      year: '2006 - 2009',
-      diameter: '22.5 mm',
-      material: 'copper plated steel',
-      weight: '4 g',
-      imageUrl: '/images/coins/100-livres-2006-1.png',
-    },
-    {
-      id: 'coin-40',
-      name: '100 livres Banque du Liban',
-      year: '2006 - 2009',
-      diameter: '22.5 mm',
-      material: 'copper plated steel',
-      weight: '4 g',
-      imageUrl: '/images/coins/100-livres-2006-2.png',
-    },
+    // {
+    //   id: 'coin-39',
+    //   name: '100 livres Banque du Liban',
+    //   year: '2006 - 2009',
+    //   diameter: '22.5 mm',
+    //   material: 'copper plated steel',
+    //   weight: '4 g',
+    //   imageUrl: '/images/coins/100-livres-2006-1.png',
+    // },
+    // {
+    //   id: 'coin-40',
+    //   name: '100 livres Banque du Liban',
+    //   year: '2006 - 2009',
+    //   diameter: '22.5 mm',
+    //   material: 'copper plated steel',
+    //   weight: '4 g',
+    //   imageUrl: '/images/coins/100-livres-2006-2.png',
+    // },
     // Row 21: 2 Piastres Etat Du Grand Liban (1925)
     {
       id: 'coin-41',
@@ -571,24 +579,24 @@ export const CoinsData = {
       imageUrl: '/images/coins/25-Piastres-1952-2.png',
     },
     // Row 31: 250 livres Banque du Liban (1995 - 1996 - 2000 - 2003)
-    {
-      id: 'coin-61',
-      name: '250 livres Banque du Liban',
-      year: '1995 - 1996 - 2000 - 2003',
-      diameter: '23.5 mm',
-      material: 'copper-aluminium-zinc',
-      weight: '5.3 g',
-      imageUrl: '/images/coins/250-livres-1995-1.png',
-    },
-    {
-      id: 'coin-62',
-      name: '250 livres Banque du Liban',
-      year: '1995 - 1996 - 2000 - 2003',
-      diameter: '23.5 mm',
-      material: 'copper-aluminium-zinc',
-      weight: '5.3 g',
-      imageUrl: '/images/coins/250-livres-1995-2.png',
-    },
+    // {
+    //   id: 'coin-61',
+    //   name: '250 livres Banque du Liban',
+    //   year: '1995 - 1996 - 2000 - 2003',
+    //   diameter: '23.5 mm',
+    //   material: 'copper-aluminium-zinc',
+    //   weight: '5.3 g',
+    //   imageUrl: '/images/coins/250-livres-1995-1.png',
+    // },
+    // {
+    //   id: 'coin-62',
+    //   name: '250 livres Banque du Liban',
+    //   year: '1995 - 1996 - 2000 - 2003',
+    //   diameter: '23.5 mm',
+    //   material: 'copper-aluminium-zinc',
+    //   weight: '5.3 g',
+    //   imageUrl: '/images/coins/250-livres-1995-2.png',
+    // },
     // Row 32: 250 livres Banque du Liban (2006 - 2009 - 2012 - 2014 - 2018)
     {
       id: 'coin-63',
@@ -597,6 +605,7 @@ export const CoinsData = {
       diameter: '23.5 mm',
       material: 'copper-aluminium-zinc',
       weight: '5.3 g',
+      description: 'It was also made in 1995, 1996, 2000, and 2003',
       imageUrl: '/images/coins/250-livres-2006-1.png',
     },
     {
@@ -606,6 +615,7 @@ export const CoinsData = {
       diameter: '23.5 mm',
       material: 'copper-aluminium-zinc',
       weight: '5.3 g',
+      description: 'It was also made in 1995, 1996, 2000, and 2003',
       imageUrl: '/images/coins/250-livres-2006-2.png',
     },
     // Row 33: 5 Piastres Banque du Liban (1968 - 1969 - 1970 - 1972 - 1975)

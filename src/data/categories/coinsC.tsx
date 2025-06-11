@@ -1,15 +1,5 @@
 export const CoinsCData = {
   puzzles: [
- {
-      id: 'coinC-1',
-      name: '1 Livre (F.A.O.)',
-      year: '1968',
-      diameter: '28 mm',
-      material: 'nickel',
-      weight: '9.5 g',
-      description: 'FAO - World Food Day',
-      imageUrl: '/images/coins-C/1-L-fao-2.png'
-    },
     {
       id: 'coinC-2',
       name: '1 Livre (F.A.O.)',
@@ -20,6 +10,17 @@ export const CoinsCData = {
       description: 'FAO - World Food Day',
       imageUrl: '/images/coins-C/1-L-fao-1.png'
     },
+ {
+      id: 'coinC-1',
+      name: '1 Livre (F.A.O.)',
+      year: '1968',
+      diameter: '28 mm',
+      material: 'nickel',
+      weight: '9.5 g',
+      description: 'FAO - World Food Day',
+      imageUrl: '/images/coins-C/1-L-fao-2.png'
+    },
+    
     {
       id: 'coinC-3',
       name: '5 Livres (F.A.O.)',
@@ -30,16 +31,36 @@ export const CoinsCData = {
       description: 'FAO - World Food Day',
       imageUrl: '/images/coins-C/5-L-fao-2.png'
     },
+    // {
+    //   id: 'coinC-4',
+    //   name: '5 Livres (F.A.O.)',
+    //   year: '1978',
+    //   diameter: '32.5 mm',
+    //   material: 'nickel',
+    //   weight: '15.0 g',
+    //   description: 'FAO - World Food Day',
+    //   imageUrl: '/images/coins-C/5-L-fao-1.png'
+    // },
     {
-      id: 'coinC-4',
-      name: '5 Livres (F.A.O.)',
-      year: '1978',
-      diameter: '32.5 mm',
-      material: 'nickel',
-      weight: '15.0 g',
+      id: 'coinC-10',
+      name: '10 Livres (F.A.O.)',
+      year: '1981',
+      diameter: '38.57 mm',
+      material: 'Copper-nickel',
+      weight: '24.3 g',
       description: 'FAO - World Food Day',
-      imageUrl: '/images/coins-C/5-L-fao-1.png'
+      imageUrl: '/images/coins-C/10-L-fao-2.png'
     },
+    // {
+    //   id: 'coinC-11',
+    //   name: '10 Livres (F.A.O.)',
+    //   year: '1981',
+    //   diameter: '38.57 mm',
+    //   material: 'Copper-nickel',
+    //   weight: '24.3 g',
+    //   description: 'FAO - World Food Day',
+    //   imageUrl: '/images/coins-C/10-L-fao-1.png'
+    // },
     {
       id: 'coinC-5',
       name: '1 Livre (XIII Winter Olympics)',
@@ -90,26 +111,7 @@ export const CoinsCData = {
       description: '1980 Winter Olympics, Lake Placid',
       imageUrl: '/images/coins-C/400-L-olympics-gold-1.png'
     },
-    {
-      id: 'coinC-10',
-      name: '10 Livres (F.A.O.)',
-      year: '1981',
-      diameter: '38.57 mm',
-      material: 'Copper-nickel',
-      weight: '24.3 g',
-      description: 'FAO - World Food Day',
-      imageUrl: '/images/coins-C/10-L-fao-2.png'
-    },
-    {
-      id: 'coinC-11',
-      name: '10 Livres (F.A.O.)',
-      year: '1981',
-      diameter: '38.57 mm',
-      material: 'Copper-nickel',
-      weight: '24.3 g',
-      description: 'FAO - World Food Day',
-      imageUrl: '/images/coins-C/10-L-fao-1.png'
-    },
+    
     {
       id: 'coinC-12',
       name: '250 Livres (Lucky Coin)',
@@ -183,7 +185,7 @@ export const CoinsCData = {
 },
 {
   id: 'coinC-22',
-  name: '6 Livres (Natural Scenes from Lebanon)',
+  name: '5 Livres (Natural Scenes from Lebanon)',
   year: '2012',
   diameter: '38.61 mm',
   material: 'silver 999',
@@ -193,7 +195,7 @@ export const CoinsCData = {
 },
 {
       id: 'coinC-23',
-      name: '6 Livres (Natural Scenes from Lebanon)',
+      name: '5 Livres (Natural Scenes from Lebanon)',
       year: '2012',
       diameter: '38.61 mm',
       material: 'silver 999',
@@ -442,6 +444,36 @@ export const CoinsCData = {
       imageUrl: '/images/coins-C/5-L-virgo-1.png'
     },
     {
+  id: 'coinC-74',
+  name: '25 Livres (MEA)',
+  year: '2015',
+  diameter: '60 mm',
+  material: 'silver 925',
+  weight: '155.5 g',
+  description: '70th Anniversary of the Establishment of the Middle East Airlines - Air Liban',
+  imageUrl: '/images/coins-C/25-L-mea-2.png'
+},
+{
+  id: 'coinC-75',
+  name: '25 Livres (MEA)',
+  year: '2015',
+  diameter: '60 mm',
+  material: 'silver 925',
+  weight: '155.5 g',
+  description: '70th Anniversary of the Establishment of the Middle East Airlines - Air Liban',
+  imageUrl: '/images/coins-C/25-L-mea-1.png'
+},
+{
+      id: 'coinC-77',
+      name: '25 Livres (MEA)',
+      year: '2015',
+      diameter: '60 mm',
+      material: 'silver 925',
+      weight: '155.5 g',
+      description: '70th Anniversary of the Establishment of the Middle East Airlines - Air Liban (colored version)',
+      imageUrl: '/images/coins-C/25-L-mea-C.webp'
+    },
+    {
       id: 'coinC-49',
       name: '5 Livres (MEA, Airbus 330)',
       year: '2012',
@@ -482,16 +514,6 @@ export const CoinsCData = {
       imageUrl: '/images/coins-C/5-L-douglas-C.png'
     },
     {
-      id: 'coinC-56',
-      name: '5 Livres (MEA, Airbus 330)',
-      year: '2012',
-      diameter: '38.61 mm',
-      material: 'silver 925',
-      weight: '28.28 g',
-      description: '70th Anniversary of the Establishment of the Middle East Airlines - Air Liban',
-      imageUrl: '/images/coins-C/5-L-airbus-2.png'
-    },
-    {
       id: 'coinC-57',
       name: '5 Livres (MEA, Airbus 330)',
       year: '2012',
@@ -502,6 +524,17 @@ export const CoinsCData = {
       imageUrl: '/images/coins-C/5-L-airbus-1.png'
     },
     {
+      id: 'coinC-56',
+      name: '5 Livres (MEA, Airbus 330)',
+      year: '2012',
+      diameter: '38.61 mm',
+      material: 'silver 925',
+      weight: '28.28 g',
+      description: '70th Anniversary of the Establishment of the Middle East Airlines - Air Liban',
+      imageUrl: '/images/coins-C/5-L-airbus-2.png'
+    },
+    
+    {
       id: 'coinC-58',
       name: '5 Livres (MEA, Boeing 747)',
       year: '2012',
@@ -511,16 +544,16 @@ export const CoinsCData = {
       description: '70th Anniversary of the Establishment of the Middle East Airlines - Air Liban',
       imageUrl: '/images/coins-C/5-L-boeing-2.png'
     },
-    {
-      id: 'coinC-59',
-      name: '5 Livres (MEA, Boeing 747)',
-      year: '2012',
-      diameter: '38.61 mm',
-      material: 'silver 925',
-      weight: '28.28 g',
-      description: '70th Anniversary of the Establishment of the Middle East Airlines - Air Liban',
-      imageUrl: '/images/coins-C/5-L-boeing-1.png'
-    },
+    // {
+    //   id: 'coinC-59',
+    //   name: '5 Livres (MEA, Boeing 747)',
+    //   year: '2012',
+    //   diameter: '38.61 mm',
+    //   material: 'silver 925',
+    //   weight: '28.28 g',
+    //   description: '70th Anniversary of the Establishment of the Middle East Airlines - Air Liban',
+    //   imageUrl: '/images/coins-C/5-L-boeing-1.png'
+    // },
 {
   id: 'coinC-60',
   name: '5 Livres (MEA, Comet 4C)',
@@ -531,16 +564,16 @@ export const CoinsCData = {
   description: '70th Anniversary of the Establishment of the Middle East Airlines - Air Liban',
   imageUrl: '/images/coins-C/5-L-comet-2.png'
 },
-{
-  id: 'coinC-61',
-  name: '5 Livres (MEA, Comet 4C)',
-  year: '2012',
-  diameter: '38.61 mm',
-  material: 'silver 925',
-  weight: '28.28 g',
-  description: '70th Anniversary of the Establishment of the Middle East Airlines - Air Liban',
-  imageUrl: '/images/coins-C/5-L-comet-1.png'
-},
+// {
+//   id: 'coinC-61',
+//   name: '5 Livres (MEA, Comet 4C)',
+//   year: '2012',
+//   diameter: '38.61 mm',
+//   material: 'silver 925',
+//   weight: '28.28 g',
+//   description: '70th Anniversary of the Establishment of the Middle East Airlines - Air Liban',
+//   imageUrl: '/images/coins-C/5-L-comet-1.png'
+// },
 {
   id: 'coinC-62',
   name: '5 Livres (MEA, Douglas DC-3)',
@@ -551,16 +584,16 @@ export const CoinsCData = {
   description: '70th Anniversary of the Establishment of the Middle East Airlines - Air Liban',
   imageUrl: '/images/coins-C/5-L-douglas-2.png'
 },
-{
-  id: 'coinC-63',
-  name: '5 Livres (MEA, Douglas DC-3)',
-  year: '2012',
-  diameter: '38.61 mm',
-  material: 'silver 925',
-  weight: '28.28 g',
-  description: '70th Anniversary of the Establishment of the Middle East Airlines - Air Liban',
-  imageUrl: '/images/coins-C/5-L-douglas-1.png'
-},
+// {
+//   id: 'coinC-63',
+//   name: '5 Livres (MEA, Douglas DC-3)',
+//   year: '2012',
+//   diameter: '38.61 mm',
+//   material: 'silver 925',
+//   weight: '28.28 g',
+//   description: '70th Anniversary of the Establishment of the Middle East Airlines - Air Liban',
+//   imageUrl: '/images/coins-C/5-L-douglas-1.png'
+// },
 {
   id: 'coinC-64',
   name: '5 Livres (AUB)',
@@ -582,16 +615,6 @@ export const CoinsCData = {
   imageUrl: '/images/coins-C/5-L-green-1.png'
 },
 {
-  id: 'coinC-67',
-  name: '10 Livres (Natural Scenes from Lebanon)',
-  year: '2012',
-  diameter: '32 mm',
-  material: 'gold 999',
-  weight: '31.1 g',
-  description: 'The Natural Scenes from Lebanon - The Cedars of Lebanon - Gold edition',
-  imageUrl: '/images/coins-C/10-l-cedars-gold-1.png'
-},
-{
   id: 'coinC-68',
   name: '10 Livres (Natural Scenes from Lebanon)',
   year: '2012',
@@ -601,6 +624,17 @@ export const CoinsCData = {
   description: 'The Natural Scenes from Lebanon - The Cedars of Lebanon - Gold edition',
   imageUrl: '/images/coins-C/10-l-cedars-gold-2.png'
 },
+{
+  id: 'coinC-67',
+  name: '10 Livres (Natural Scenes from Lebanon)',
+  year: '2012',
+  diameter: '32 mm',
+  material: 'gold 999',
+  weight: '31.1 g',
+  description: 'The Natural Scenes from Lebanon - The Cedars of Lebanon - Gold edition',
+  imageUrl: '/images/coins-C/10-l-cedars-gold-1.png'
+},
+
 {
   id: 'coinC-69',
   name: '10 Livres (Natural Scenes from Lebanon)',
@@ -631,36 +665,7 @@ export const CoinsCData = {
       description: 'The Natural Scenes from Lebanon - Lake Qaraoun - Gold edition',
       imageUrl: '/images/coins-C/10-l-qaraon-gold-1.png'
     },
-{
-  id: 'coinC-74',
-  name: '25 Livres (MEA)',
-  year: '2015',
-  diameter: '60 mm',
-  material: 'silver 925',
-  weight: '155.5 g',
-  description: '70th Anniversary of the Establishment of the Middle East Airlines - Air Liban',
-  imageUrl: '/images/coins-C/25-L-mea-2.png'
-},
-{
-  id: 'coinC-75',
-  name: '25 Livres (MEA)',
-  year: '2015',
-  diameter: '60 mm',
-  material: 'silver 925',
-  weight: '155.5 g',
-  description: '70th Anniversary of the Establishment of the Middle East Airlines - Air Liban',
-  imageUrl: '/images/coins-C/25-L-mea-1.png'
-},
-{
-      id: 'coinC-77',
-      name: '25 Livres (MEA)',
-      year: '2015',
-      diameter: '60 mm',
-      material: 'silver 925',
-      weight: '155.5 g',
-      description: '70th Anniversary of the Establishment of the Middle East Airlines - Air Liban (colored version)',
-      imageUrl: '/images/coins-C/25-L-mea-C.webp'
-    },
+
     {
       id: 'coinC-78',
       name: '10 Livres (AUB)',

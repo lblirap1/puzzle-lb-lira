@@ -76,6 +76,7 @@ export const BanknotesData = {
       name: '5 Livres Banque de Syrie et du Grand Liban',
       year: '1935',
       dimensions: '',
+      description: 'It was also issed in 1939',
       imageUrl: '/images/banknotes/5-L-1935-1.jpg'
     },
     {
@@ -83,27 +84,29 @@ export const BanknotesData = {
       name: '5 Livres Banque de Syrie et du Grand Liban',
       year: '1935',
       dimensions: '',
+      description: 'It was also issed in 1939',
       imageUrl: '/images/banknotes/5-L-1935-2.jpg'
     },
-    {
-      id: 'banknote-7-1',
-      name: '5 Livres Banque de Syrie et du Grand Liban',
-      year: '1939',
-      dimensions: '',
-      imageUrl: '/images/banknotes/5-L-1939-1.1.jpg'
-    },
-    {
-      id: 'banknote-7-2',
-      name: '5 Livres Banque de Syrie et du Grand Liban',
-      year: '1939',
-      dimensions: '',
-      imageUrl: '/images/banknotes/5-L-1939-1.2.jpg'
-    },
+    // {
+    //   id: 'banknote-7-1',
+    //   name: '5 Livres Banque de Syrie et du Grand Liban',
+    //   year: '1939',
+    //   dimensions: '',
+    //   imageUrl: '/images/banknotes/5-L-1939-1.1.jpg'
+    // },
+    // {
+    //   id: 'banknote-7-2',
+    //   name: '5 Livres Banque de Syrie et du Grand Liban',
+    //   year: '1939',
+    //   dimensions: '',
+    //   imageUrl: '/images/banknotes/5-L-1939-1.2.jpg'
+    // },
     {
       id: 'banknote-8-1',
       name: '10 Livres Banque de Syrie et du Grand Liban',
       year: '1925 - 1930',
       dimensions: '',
+      description: 'It was also issed in 1939',
       imageUrl: '/images/banknotes/10-L-1925-1.jpg'
     },
     {
@@ -111,27 +114,29 @@ export const BanknotesData = {
       name: '10 Livres Banque de Syrie et du Grand Liban',
       year: '1925 - 1930',
       dimensions: '',
+      description: 'It was also issed in 1939',
       imageUrl: '/images/banknotes/10-L-1925-2.jpg'
     },
-    {
-      id: 'banknote-9-1',
-      name: '10 Livres Banque de Syrie et du Grand Liban',
-      year: '1939',
-      dimensions: '',
-      imageUrl: '/images/banknotes/10-L-1939-1.jpg'
-    },
-    {
-      id: 'banknote-9-2',
-      name: '10 Livres Banque de Syrie et du Grand Liban',
-      year: '1939',
-      dimensions: '',
-      imageUrl: '/images/banknotes/10-L-1939-2.jpg'
-    },
+    // {
+    //   id: 'banknote-9-1',
+    //   name: '10 Livres Banque de Syrie et du Grand Liban',
+    //   year: '1939',
+    //   dimensions: '',
+    //   imageUrl: '/images/banknotes/10-L-1939-1.jpg'
+    // },
+    // {
+    //   id: 'banknote-9-2',
+    //   name: '10 Livres Banque de Syrie et du Grand Liban',
+    //   year: '1939',
+    //   dimensions: '',
+    //   imageUrl: '/images/banknotes/10-L-1939-2.jpg'
+    // },
     {
       id: 'banknote-10-1',
       name: '25 Livres Banque de Syrie et du Grand Liban',
       year: '1925 - 1930',
       dimensions: '',
+      description: 'It was also issed in 1939',
       imageUrl: '/images/banknotes/25-L-1925-1.jpg'
     },
     {
@@ -139,22 +144,23 @@ export const BanknotesData = {
       name: '25 Livres Banque de Syrie et du Grand Liban',
       year: '1925 - 1930',
       dimensions: '',
+      description: 'It was also issed in 1939',
       imageUrl: '/images/banknotes/25-L-1925-2.jpg'
     },
-    {
-      id: 'banknote-11-1',
-      name: '25 Livres Banque de Syrie et du Grand Liban',
-      year: '1939',
-      dimensions: '',
-      imageUrl: '/images/banknotes/25-L-1939-1.jpg'
-    },
-    {
-      id: 'banknote-11-2',
-      name: '25 Livres Banque de Syrie et du Grand Liban',
-      year: '1939',
-      dimensions: '',
-      imageUrl: '/images/banknotes/25-L-1939-1.jpg'
-    },
+    // {
+    //   id: 'banknote-11-1',
+    //   name: '25 Livres Banque de Syrie et du Grand Liban',
+    //   year: '1939',
+    //   dimensions: '',
+    //   imageUrl: '/images/banknotes/25-L-1939-1.jpg'
+    // },
+    // {
+    //   id: 'banknote-11-2',
+    //   name: '25 Livres Banque de Syrie et du Grand Liban',
+    //   year: '1939',
+    //   dimensions: '',
+    //   imageUrl: '/images/banknotes/25-L-1939-1.jpg'
+    // },
     {
       id: 'banknote-12-1',
       name: '50 Livres Banque de Syrie et du Grand Liban',
@@ -183,25 +189,26 @@ export const BanknotesData = {
       dimensions: '',
       imageUrl: '/images/banknotes/100-L-1925-2.jpg'
     },
-    {
-      id: 'banknote-14-1',
-      name: '100 Livres Banque de Syrie et du Grand Liban',
-      year: '1935',
-      dimensions: '',
-      imageUrl: '/images/banknotes/100-L-1935-2.jpg'
-    },
-    {
-      id: 'banknote-14-2',
-      name: '100 Livres Banque de Syrie et du Grand Liban',
-      year: '1935',
-      dimensions: '',
-      imageUrl: '/images/banknotes/100-L-1935-1.jpg'
-    },
+    // {
+    //   id: 'banknote-14-1',
+    //   name: '100 Livres Banque de Syrie et du Grand Liban',
+    //   year: '1935',
+    //   dimensions: '',
+    //   imageUrl: '/images/banknotes/100-L-1935-2.jpg'
+    // },
+    // {
+    //   id: 'banknote-14-2',
+    //   name: '100 Livres Banque de Syrie et du Grand Liban',
+    //   year: '1935',
+    //   dimensions: '',
+    //   imageUrl: '/images/banknotes/100-L-1935-1.jpg'
+    // },
     {
       id: 'banknote-15-1',
       name: '100 Livres Banque de Syrie et du Grand Liban',
       year: '1939',
       dimensions: '',
+      description: 'It was also issed in 1935',
       imageUrl: '/images/banknotes/100-L-1939-1.jpg'
     },
     {
@@ -209,13 +216,15 @@ export const BanknotesData = {
       name: '100 Livres Banque de Syrie et du Grand Liban',
       year: '1939',
       dimensions: '',
-      imageUrl: '/images/banknotes/100-L-1939-1.jpg'
+      description: 'It was also issed in 1935',
+      imageUrl: '/images/banknotes/100-L-1939-2.jpg'
     },
     {
       id: 'banknote-16-1',
       name: '5 piastres Republique Libanaise',
       year: '1942',
       dimensions: '92 x 57',
+      description: 'It was also issed in 1944 and 1948',
       imageUrl: '/images/banknotes/5-p-1942-1.jpg'
     },
     {
@@ -223,36 +232,37 @@ export const BanknotesData = {
       name: '5 piastres Republique Libanaise',
       year: '1942',
       dimensions: '92 x 57',
+       description: 'It was also issed in 1944 and 1948',
       imageUrl: '/images/banknotes/5-p-1942-2.jpg'
     },
-    {
-      id: 'banknote-17-1',
-      name: '5 piastres Republique Libanaise',
-      year: '1944',
-      dimensions: '92 x 57',
-      imageUrl: '/images/banknotes/5-p-1944-1.jpg'
-    },
-    {
-      id: 'banknote-17-2',
-      name: '5 piastres Republique Libanaise',
-      year: '1944',
-      dimensions: '92 x 57',
-      imageUrl: '/images/banknotes/5-p-1944-2.jpg'
-    },
-    {
-      id: 'banknote-18-1',
-      name: '5 piastres Republique Libanaise',
-      year: '1948',
-      dimensions: '92 x 57',
-      imageUrl: '/images/banknotes/5-p-1948-1.jpg'
-    },
-    {
-      id: 'banknote-18-2',
-      name: '5 piastres Republique Libanaise',
-      year: '1948',
-      dimensions: '92 x 57',
-      imageUrl: '/images/banknotes/5-p-1948-2.jpg'
-    },
+    // {
+    //   id: 'banknote-17-1',
+    //   name: '5 piastres Republique Libanaise',
+    //   year: '1944',
+    //   dimensions: '92 x 57',
+    //   imageUrl: '/images/banknotes/5-p-1944-1.jpg'
+    // },
+    // {
+    //   id: 'banknote-17-2',
+    //   name: '5 piastres Republique Libanaise',
+    //   year: '1944',
+    //   dimensions: '92 x 57',
+    //   imageUrl: '/images/banknotes/5-p-1944-2.jpg'
+    // },
+    // {
+    //   id: 'banknote-18-1',
+    //   name: '5 piastres Republique Libanaise',
+    //   year: '1948',
+    //   dimensions: '92 x 57',
+    //   imageUrl: '/images/banknotes/5-p-1948-1.jpg'
+    // },
+    // {
+    //   id: 'banknote-18-2',
+    //   name: '5 piastres Republique Libanaise',
+    //   year: '1948',
+    //   dimensions: '92 x 57',
+    //   imageUrl: '/images/banknotes/5-p-1948-2.jpg'
+    // },
     {
       id: 'banknote-19-1',
       name: '5 piastres Republique Libanaise',
@@ -265,27 +275,28 @@ export const BanknotesData = {
       name: '5 piastres Republique Libanaise',
       year: '1950',
       dimensions: '92 x 57',
-      imageUrl: '/images/banknotes/5-p-1950-1.jpg'
+      imageUrl: '/images/banknotes/5-p-1950-2.jpg'
     },
-    {
-      id: 'banknote-20-1',
-      name: '10 piastres Republique Libanaise',
-      year: '1942',
-      dimensions: '115 x 68',
-      imageUrl: '/images/banknotes/10-p-1942-1.jpg'
-    },
-    {
-      id: 'banknote-20-2',
-      name: '10 piastres Republique Libanaise',
-      year: '1942',
-      dimensions: '115 x 68',
-      imageUrl: '/images/banknotes/10-p-1942-2.jpg'
-    },
+    // {
+    //   id: 'banknote-20-1',
+    //   name: '10 piastres Republique Libanaise',
+    //   year: '1942',
+    //   dimensions: '115 x 68',
+    //   imageUrl: '/images/banknotes/10-p-1942-1.jpg'
+    // },
+    // {
+    //   id: 'banknote-20-2',
+    //   name: '10 piastres Republique Libanaise',
+    //   year: '1942',
+    //   dimensions: '115 x 68',
+    //   imageUrl: '/images/banknotes/10-p-1942-2.jpg'
+    // },
     {
       id: 'banknote-21-1',
       name: '10 piastres Republique Libanaise',
       year: '1944',
       dimensions: '115 x 68',
+       description: 'It was also issed in 1942 and 1948',
       imageUrl: '/images/banknotes/10-p-1944-1.jpg'
     },
     {
@@ -293,22 +304,23 @@ export const BanknotesData = {
       name: '10 piastres Republique Libanaise',
       year: '1944',
       dimensions: '115 x 68',
+      description: 'It was also issed in 1942 and 1948',
       imageUrl: '/images/banknotes/10-p-1944-2.jpg'
     },
-    {
-      id: 'banknote-22-1',
-      name: '10 piastres Republique Libanaise',
-      year: '1948',
-      dimensions: '115 x 68',
-      imageUrl: '/images/banknotes/10-p-1948-1.jpg'
-    },
-    {
-      id: 'banknote-22-2',
-      name: '10 piastres Republique Libanaise',
-      year: '1948',
-      dimensions: '115 x 68',
-      imageUrl: '/images/banknotes/10-p-1948-2.jpg'
-    },
+    // {
+    //   id: 'banknote-22-1',
+    //   name: '10 piastres Republique Libanaise',
+    //   year: '1948',
+    //   dimensions: '115 x 68',
+    //   imageUrl: '/images/banknotes/10-p-1948-1.jpg'
+    // },
+    // {
+    //   id: 'banknote-22-2',
+    //   name: '10 piastres Republique Libanaise',
+    //   year: '1948',
+    //   dimensions: '115 x 68',
+    //   imageUrl: '/images/banknotes/10-p-1948-2.jpg'
+    // },
     {
       id: 'banknote-23-1',
       name: '10 piastres Republique Libanaise',
@@ -384,6 +396,7 @@ export const BanknotesData = {
       name: '1 Livre Banque de Syrie et du Liban',
       year: 'april 1939',
       dimensions: '',
+      description: 'It was also issed in 1945 and 1950',
       imageUrl: '/images/banknotes/1-L-april-1939-1.jpg'
     },
     {
@@ -391,22 +404,23 @@ export const BanknotesData = {
       name: '1 Livre Banque de Syrie et du Liban',
       year: 'april 1939',
       dimensions: '',
+      description: 'It was also issed in 1945 and 1950',
       imageUrl: '/images/banknotes/1-L-april-1939-2.jpg'
     },
-    {
-      id: 'banknote-29-1',
-      name: '1 Livre Banque de Syrie et du Liban',
-      year: '1945 - 1950',
-      dimensions: '168 x 87',
-      imageUrl: '/images/banknotes/1-L-1945-2.jpg'
-    },
-    {
-      id: 'banknote-29-2',
-      name: '1 Livre Banque de Syrie et du Liban',
-      year: '1945 - 1950',
-      dimensions: '168 x 87',
-      imageUrl: '/images/banknotes/1-L-1945-1.jpg'
-    },
+    // {
+    //   id: 'banknote-29-1',
+    //   name: '1 Livre Banque de Syrie et du Liban',
+    //   year: '1945 - 1950',
+    //   dimensions: '168 x 87',
+    //   imageUrl: '/images/banknotes/1-L-1945-2.jpg'
+    // },
+    // {
+    //   id: 'banknote-29-2',
+    //   name: '1 Livre Banque de Syrie et du Liban',
+    //   year: '1945 - 1950',
+    //   dimensions: '168 x 87',
+    //   imageUrl: '/images/banknotes/1-L-1945-1.jpg'
+    // },
     {
       id: 'banknote-30-1',
       name: '1 Livre Banque de Syrie et du Liban',
@@ -475,7 +489,7 @@ export const BanknotesData = {
       name: '5 Livres Banque de Syrie et du Liban',
       year: 'september 1939',
       dimensions: '',
-      imageUrl: '/images/banknotes/5-L-september-1939-1.jpg'
+      imageUrl: '/images/banknotes/5-L-september-1939-2.jpg'
     },
     {
       id: 'banknote-35-1',
@@ -608,6 +622,7 @@ export const BanknotesData = {
       name: '25 Livres Banque de Syrie et du Liban',
       year: 'april 1939',
       dimensions: '',
+      description: 'It was also issed in 1945 and 1950',
       imageUrl: '/images/banknotes/25-L-april-1939-1.jpg'
     },
     {
@@ -615,6 +630,7 @@ export const BanknotesData = {
       name: '25 Livres Banque de Syrie et du Liban',
       year: 'april 1939',
       dimensions: '',
+      description: 'It was also issed in 1945 and 1950',
       imageUrl: '/images/banknotes/25-L-april-1939-2.jpg'
     },
     {
@@ -631,20 +647,20 @@ export const BanknotesData = {
       dimensions: '',
       imageUrl: '/images/banknotes/25-L-september-1939-1.jpg'
     },
-    {
-      id: 'banknote-46-1',
-      name: '25 Livres Banque de Syrie et du Liban',
-      year: '1945 - 1950',
-      dimensions: '',
-      imageUrl: '/images/banknotes/25-L-1945-2.jpg'
-    },
-    {
-      id: 'banknote-46-2',
-      name: '25 Livres Banque de Syrie et du Liban',
-      year: '1945 - 1950',
-      dimensions: '',
-      imageUrl: '/images/banknotes/25-L-1945-1.jpg'
-    },
+    // {
+    //   id: 'banknote-46-1',
+    //   name: '25 Livres Banque de Syrie et du Liban',
+    //   year: '1945 - 1950',
+    //   dimensions: '',
+    //   imageUrl: '/images/banknotes/25-L-1945-2.jpg'
+    // },
+    // {
+    //   id: 'banknote-46-2',
+    //   name: '25 Livres Banque de Syrie et du Liban',
+    //   year: '1945 - 1950',
+    //   dimensions: '',
+    //   imageUrl: '/images/banknotes/25-L-1945-1.jpg'
+    // },
     {
       id: 'banknote-47-1',
       name: '25 Livres Banque de Syrie et du Liban',
