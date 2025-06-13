@@ -307,9 +307,9 @@ icon={<Award size={24} className="text-gold" />}
         </div>
         <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800 mt-8">
         <Tabs defaultValue="completed" className="w-full max-w-3xl mx-auto">
-                <TabsList className="grid w-full grid-cols-2  ">
-                    <TabsTrigger value="saved" className="text-[16px]">Saved Games</TabsTrigger>
-                    <TabsTrigger value="completed" className="text-[16px]">Completed Games</TabsTrigger>
+                <TabsList className="grid w-full grid-cols-2 ">
+                    <TabsTrigger value="saved" className="text-[16px] font-bold ">Saved Games</TabsTrigger>
+                    <TabsTrigger value="completed" className="text-[16px] font-bold ">Completed Games</TabsTrigger>
                 </TabsList>
                 
                 <TabsContent value="saved">
@@ -346,8 +346,8 @@ icon={<Award size={24} className="text-gold" />}
                <TabsContent value="completed">
   <Card>
     <CardHeader>
-      <CardTitle>Completed Games</CardTitle>
-      <CardDescription>Your completed puzzles</CardDescription>
+      <CardTitle>Your completed puzzles</CardTitle>
+      <CardDescription></CardDescription>
     </CardHeader>
     <CardContent>
       {(!statistics.completedPuzzleIds || statistics.completedPuzzleIds.length === 0) ? (
@@ -357,8 +357,8 @@ icon={<Award size={24} className="text-gold" />}
           <table className="min-w-full text-sm border border-gray-200 dark:border-gray-700">
             <thead>
               <tr>
-                <th className="text-left py-2 px-3 border-b border-gray-200 dark:border-gray-700">Puzzle ID</th>
-                <th className="text-left py-2 px-3 border-b border-gray-200 dark:border-gray-700">Name</th>
+                {/* <th className="text-left py-2 px-3 border-b border-gray-200 dark:border-gray-700">Puzzle ID</th> */}
+                <th className="text-left py-2 px-3 border-b border-gray-200 dark:border-gray-700 pl-16">Name</th>
                 <th className="text-left py-2 px-3 border-b border-gray-200 dark:border-gray-700">Difficulty</th>
                 <th className="text-left py-2 px-3 border-b border-gray-200 dark:border-gray-700">Time</th>
               </tr>
@@ -366,45 +366,56 @@ icon={<Award size={24} className="text-gold" />}
             <tbody>
               {/* Show all puzzle/difficulty combinations from completedPuzzleAttempts */}
               {statistics.completedPuzzleAttempts && Object.keys(statistics.completedPuzzleAttempts).length > 0 ? (
-    Object.entries(statistics.completedPuzzleAttempts).flatMap(([id, difficulties]) =>
-      Object.entries(difficulties).map(([difficulty, attempts]) => {
-        const puzzle = allPuzzles.find(p => p.id.toString() === id);
-        const minTime = attempts.length > 0 ? Math.min(...attempts) : undefined;
-        return (
-          <tr key={id + difficulty}>
-            <td className="py-2 px-3">{id}</td>
-            <td className="py-2 px-3">{puzzle ? `${puzzle.name} ${puzzle.year}` : '-'}</td>
-            <td className="py-2 px-3">{difficulty}</td>
-            <td className="py-2 px-3">
-              {typeof minTime === "number"
-                ? `${Math.floor(minTime / 60)}m ${minTime % 60}s`
-                : "-"}
-            </td>
-          </tr>
-        );
-      })
-    )
-  ) : (
-    // Fallback for legacy data: show completedPuzzleIds if no attempts data
-    statistics.completedPuzzleIds.map((id) => {
-      const puzzle = allPuzzles.find(p => p.id.toString() === id);
-      const difficulty = statistics.completedPuzzleDifficulties?.[id];
-      const time = statistics.completedPuzzleTimes?.[id];
-      return (
-        <tr key={id + (difficulty || '')}>
-          <td className="py-2 px-3">{id}</td>
-          <td className="py-2 px-3">{puzzle ? `${puzzle.name} ${puzzle.year}` : '-'}</td>
-          <td className="py-2 px-3">{difficulty ? difficulty : '-'}</td>
-          <td className="py-2 px-3">
-            {typeof time === "number"
-              ? `${Math.floor(time / 60)}m ${time % 60}s`
-              : "-"}
-          </td>
-        </tr>
-      );
-    })
-  )}
-</tbody>
+                Object.entries(statistics.completedPuzzleAttempts).flatMap(([id, difficulties], i) =>
+                  Object.entries(difficulties).map(([difficulty, attempts], j) => {
+                    const puzzle = allPuzzles.find(p => p.id.toString() === id);
+                    const minTime = attempts.length > 0 ? Math.min(...attempts) : undefined;
+                    const rowIndex = i + j; // alternate color by index
+                    return (
+                      <tr
+                        key={id + difficulty}
+                        className={rowIndex % 2 === 0
+                          ? "bg-white dark:bg-gray-900"
+                          : "bg-gray-100 dark:bg-gray-800"}
+                      >
+                        {/* <td className="py-2 px-3">{id}</td> */}
+                        <td className="py-2 px-3">{puzzle ? `${puzzle.name} ${puzzle.year}` : '-'}</td>
+                        <td className="py-2 px-3">{difficulty}</td>
+                        <td className="py-2 px-3">
+                          {typeof minTime === "number"
+                            ? `${Math.floor(minTime / 60)}m ${minTime % 60}s`
+                            : "-"}
+                        </td>
+                      </tr>
+                    );
+                  })
+                )
+              ) : (
+                // Fallback for legacy data: show completedPuzzleIds if no attempts data
+                statistics.completedPuzzleIds.map((id, idx) => {
+                  const puzzle = allPuzzles.find(p => p.id.toString() === id);
+                  const difficulty = statistics.completedPuzzleDifficulties?.[id];
+                  const time = statistics.completedPuzzleTimes?.[id];
+                  return (
+                    <tr
+                      key={id + (difficulty || '')}
+                      className={idx % 2 === 0
+                        ? "bg-white dark:bg-gray-900"
+                        : "bg-gray-100 dark:bg-gray-800"}
+                    >
+                      {/* <td className="py-2 px-3">{id}</td> */}
+                      <td className="py-2 px-3">{puzzle ? `${puzzle.name} ${puzzle.year}` : '-'}</td>
+                      <td className="py-2 px-3">{difficulty ? difficulty : '-'}</td>
+                      <td className="py-2 px-3">
+                        {typeof time === "number"
+                          ? `${Math.floor(time / 60)}m ${time % 60}s`
+                          : "-"}
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
           </table>
         </div>
       )}

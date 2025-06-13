@@ -247,7 +247,7 @@ const GamePage = () => {
                       <span className="text-gray-500">
                         {language === 'en' ? 'Description' : 'الوصف'}:
                       </span>
-                      <span className="font-medium">{currentPuzzle.description}</span>
+                        <span className="font-medium" style={{ marginLeft: '24px' }}>{currentPuzzle.description}</span>
                     </div>
                   )}
                   {currentPuzzle?.shape && (

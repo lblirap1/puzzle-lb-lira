@@ -1,5 +1,25 @@
 export const CoinsCData = {
   puzzles: [
+       {
+      id: 'coinC-14',
+      name: '1 Livre (Amin Maalouf)',
+      year: '2012',
+      diameter: '38.61 mm',
+      material: 'silver 999',
+      weight: '28.28 g',
+      description: 'Amin Maalouf Joining the French Academy',
+      imageUrl: '/images/coins-C/1-L-amin-maalouf-2.png'
+    },
+    {
+      id: 'coinC-15',
+      name: '1 Livre (Amin Maalouf)',
+      year: '2012',
+      diameter: '38.61 mm',
+      material: 'silver 999',
+      weight: '28.28 g',
+      description: 'Amin Maalouf Joining the French Academy',
+      imageUrl: '/images/coins-C/1-L-amin-maalouf-1.png'
+    },
     {
       id: 'coinC-2',
       name: '1 Livre (F.A.O.)',
@@ -61,96 +81,16 @@ export const CoinsCData = {
     //   description: 'FAO - World Food Day',
     //   imageUrl: '/images/coins-C/10-L-fao-1.png'
     // },
-    {
-      id: 'coinC-5',
-      name: '1 Livre (XIII Winter Olympics)',
-      year: '1980',
-      diameter: '28 mm',
-      material: 'Copper-nickel',
-      weight: '8.0 g',
-      description: '1980 Winter Olympics, Lake Placid',
-      imageUrl: '/images/coins-C/1-L-olympics-1.png'
-    },
-    {
-      id: 'coinC-6',
-      name: '10 Livres (XIII Winter Olympics)',
-      year: '1980',
-      diameter: '38 mm',
-      material: 'silver 500',
-      weight: '19.0 g',
-      description: '1980 Winter Olympics, Lake Placid',
-      imageUrl: '/images/coins-C/10-L-olympics-2.png'
-    },
-    {
-      id: 'coinC-7',
-      name: '10 Livres (XIII Winter Olympics)',
-      year: '1980',
-      diameter: '38 mm',
-      material: 'silver 500',
-      weight: '19.0 g',
-      description: '1980 Winter Olympics, Lake Placid',
-      imageUrl: '/images/coins-C/10-L-olympics-1.png'
-    },
-    {
-      id: 'coinC-8',
-      name: '400 Livres (XIII Winter Olympics)',
-      year: '1980',
-      diameter: '22 mm',
-      material: 'gold 900',
-      weight: '8.0 g',
-      description: '1980 Winter Olympics, Lake Placid',
-      imageUrl: '/images/coins-C/400-L-olympics-gold-2.png'
-    },
-    {
-      id: 'coinC-9',
-      name: '400 Livres (XIII Winter Olympics)',
-      year: '1980',
-      diameter: '22 mm',
-      material: 'gold 900',
-      weight: '8.0 g',
-      description: '1980 Winter Olympics, Lake Placid',
-      imageUrl: '/images/coins-C/400-L-olympics-gold-1.png'
-    },
-    
-    {
-      id: 'coinC-12',
-      name: '250 Livres (Lucky Coin)',
-      year: '2012',
-      diameter: '23.5 mm',
-      material: 'nordic gold',
-      weight: '5.3 g',
-      description: 'Lucky Coin',
-      imageUrl: '/images/coins-C/250-L-lucky-coin-1.png'
-    },
-    {
-      id: 'coinC-13',
-      name: '250 Livres (Lucky Coin)',
-      year: '2012',
-      diameter: '23.5 mm',
-      material: 'nordic gold',
-      weight: '5.3 g',
-      description: 'Lucky Coin',
-      imageUrl: '/images/coins-C/250-L-lucky-coin-2.png'
-    },
-    {
-      id: 'coinC-14',
-      name: '1 Livre (Amin Maalouf)',
+   
+ {
+      id: 'coinC-23',
+      name: '5 Livres (Natural Scenes from Lebanon)',
       year: '2012',
       diameter: '38.61 mm',
       material: 'silver 999',
       weight: '28.28 g',
-      description: 'Amin Maalouf Joining the French Academy',
-      imageUrl: '/images/coins-C/1-L-amin-maalouf-2.png'
-    },
-    {
-      id: 'coinC-15',
-      name: '1 Livre (Amin Maalouf)',
-      year: '2012',
-      diameter: '38.61 mm',
-      material: 'silver 999',
-      weight: '28.28 g',
-      description: 'Amin Maalouf Joining the French Academy',
-      imageUrl: '/images/coins-C/1-L-amin-maalouf-1.png'
+      description: 'The Natural Scenes from Lebanon - The Raouche Rock',
+      imageUrl: '/images/coins-C/5-L-rawche-1.png'
     },
     
 {
@@ -193,15 +133,57 @@ export const CoinsCData = {
   description: 'The Natural Scenes from Lebanon - The Raouche Rock',
   imageUrl: '/images/coins-C/5-L-rawche-2.png'
 },
+
+    {
+  id: 'coinC-68',
+  name: '10 Livres (Natural Scenes from Lebanon)',
+  year: '2012',
+  diameter: '32 mm',
+  material: 'gold 999',
+  weight: '31.1 g',
+  description: 'The Natural Scenes from Lebanon - The Cedars of Lebanon - Gold edition',
+  imageUrl: '/images/coins-C/10-l-cedars-gold-2.png'
+},
 {
-      id: 'coinC-23',
-      name: '5 Livres (Natural Scenes from Lebanon)',
+  id: 'coinC-67',
+  name: '10 Livres (Natural Scenes from Lebanon)',
+  year: '2012',
+  diameter: '32 mm',
+  material: 'gold 999',
+  weight: '31.1 g',
+  description: 'The Natural Scenes from Lebanon - The Cedars of Lebanon - Gold edition',
+  imageUrl: '/images/coins-C/10-l-cedars-gold-1.png'
+},
+
+{
+  id: 'coinC-69',
+  name: '10 Livres (Natural Scenes from Lebanon)',
+  year: '2012',
+  diameter: '32 mm',
+  material: 'gold 999',
+  weight: '31.1 g',
+  description: ' The Natural Scenes from Lebanon - The Jeita Grotto - Gold edition',
+  imageUrl: '/images/coins-C/10-l-jeita-gold-1.png'
+},
+{
+      id: 'coinC-71',
+      name: '10 Livres (Natural Scenes from Lebanon)',
       year: '2012',
-      diameter: '38.61 mm',
-      material: 'silver 999',
-      weight: '28.28 g',
-      description: 'The Natural Scenes from Lebanon - The Raouche Rock',
-      imageUrl: '/images/coins-C/5-L-rawche-2.png'
+      diameter: '32 mm',
+      material: 'gold 999',
+      weight: '31.1 g',
+      description: 'The Natural Scenes from Lebanon - The Raouche Rock - Gold edition',
+      imageUrl: '/images/coins-C/10-l-raouche-gold-1.png'
+    },
+    {
+      id: 'coinC-73',
+      name: '10 Livres (Natural Scenes from Lebanon)',
+      year: '2012',
+      diameter: '32 mm',
+      material: 'gold 999',
+      weight: '31.1 g',
+      description: 'The Natural Scenes from Lebanon - Lake Qaraoun - Gold edition',
+      imageUrl: '/images/coins-C/10-l-qaraon-gold-1.png'
     },
     {
       id: 'coinC-24',
@@ -471,7 +453,7 @@ export const CoinsCData = {
       material: 'silver 925',
       weight: '155.5 g',
       description: '70th Anniversary of the Establishment of the Middle East Airlines - Air Liban (colored version)',
-      imageUrl: '/images/coins-C/25-L-mea-C.webp'
+      imageUrl: '/images/coins-C/25-L-mea-C.jpg'
     },
     {
       id: 'coinC-49',
@@ -614,57 +596,7 @@ export const CoinsCData = {
   description: '150th Anniversary of the American University of Beirut (AUB - Green Field)\nthere is a bigger version with 500 g of weight and diameters oval 67.35 x 90',
   imageUrl: '/images/coins-C/5-L-green-1.png'
 },
-{
-  id: 'coinC-68',
-  name: '10 Livres (Natural Scenes from Lebanon)',
-  year: '2012',
-  diameter: '32 mm',
-  material: 'gold 999',
-  weight: '31.1 g',
-  description: 'The Natural Scenes from Lebanon - The Cedars of Lebanon - Gold edition',
-  imageUrl: '/images/coins-C/10-l-cedars-gold-2.png'
-},
-{
-  id: 'coinC-67',
-  name: '10 Livres (Natural Scenes from Lebanon)',
-  year: '2012',
-  diameter: '32 mm',
-  material: 'gold 999',
-  weight: '31.1 g',
-  description: 'The Natural Scenes from Lebanon - The Cedars of Lebanon - Gold edition',
-  imageUrl: '/images/coins-C/10-l-cedars-gold-1.png'
-},
 
-{
-  id: 'coinC-69',
-  name: '10 Livres (Natural Scenes from Lebanon)',
-  year: '2012',
-  diameter: '32 mm',
-  material: 'gold 999',
-  weight: '31.1 g',
-  description: ' The Natural Scenes from Lebanon - The Jeita Grotto - Gold edition',
-  imageUrl: '/images/coins-C/10-l-jeita-gold-1.png'
-},
-{
-      id: 'coinC-71',
-      name: '10 Livres (Natural Scenes from Lebanon)',
-      year: '2012',
-      diameter: '32 mm',
-      material: 'gold 999',
-      weight: '31.1 g',
-      description: 'The Natural Scenes from Lebanon - The Raouche Rock - Gold edition',
-      imageUrl: '/images/coins-C/10-l-raouche-gold-1.png'
-    },
-    {
-      id: 'coinC-73',
-      name: '10 Livres (Natural Scenes from Lebanon)',
-      year: '2012',
-      diameter: '32 mm',
-      material: 'gold 999',
-      weight: '31.1 g',
-      description: 'The Natural Scenes from Lebanon - Lake Qaraoun - Gold edition',
-      imageUrl: '/images/coins-C/10-l-qaraon-gold-1.png'
-    },
 
     {
       id: 'coinC-78',
@@ -745,6 +677,87 @@ export const CoinsCData = {
   weight: '155.5 g',
   description: '150th Anniversary of the American University of Beirut (AUB - Main Gate) \nthere is a small version with 31.1 g of weight and diameters square 40 x 40 mm and a bigger version for 500 g of weight and diameters square 70 x 70 mm',
   imageUrl: '/images/coins-C/10-L-aub-gate-1.png'
-}
+},
+ {
+      id: 'coinC-5',
+      name: '1 Livre (XIII Winter Olympics)',
+      year: '1980',
+      diameter: '28 mm',
+      material: 'Copper-nickel',
+      weight: '8.0 g',
+      description: '1980 Winter Olympics, Lake Placid',
+      imageUrl: '/images/coins-C/1-L-olympics-2.png'
+    },
+    {
+      id: 'coinC-5',
+      name: '1 Livre (XIII Winter Olympics)',
+      year: '1980',
+      diameter: '28 mm',
+      material: 'Copper-nickel',
+      weight: '8.0 g',
+      description: '1980 Winter Olympics, Lake Placid',
+      imageUrl: '/images/coins-C/1-L-olympics-1.png'
+    },
+    {
+      id: 'coinC-6',
+      name: '10 Livres (XIII Winter Olympics)',
+      year: '1980',
+      diameter: '38 mm',
+      material: 'silver 500',
+      weight: '19.0 g',
+      description: '1980 Winter Olympics, Lake Placid',
+      imageUrl: '/images/coins-C/10-L-olympics-2.png'
+    },
+    {
+      id: 'coinC-7',
+      name: '10 Livres (XIII Winter Olympics)',
+      year: '1980',
+      diameter: '38 mm',
+      material: 'silver 500',
+      weight: '19.0 g',
+      description: '1980 Winter Olympics, Lake Placid',
+      imageUrl: '/images/coins-C/10-L-olympics-1.png'
+    },
+    {
+      id: 'coinC-8',
+      name: '400 Livres (XIII Winter Olympics)',
+      year: '1980',
+      diameter: '22 mm',
+      material: 'gold 900',
+      weight: '8.0 g',
+      description: '1980 Winter Olympics, Lake Placid',
+      imageUrl: '/images/coins-C/400-L-olympics-gold-2.png'
+    },
+    {
+      id: 'coinC-9',
+      name: '400 Livres (XIII Winter Olympics)',
+      year: '1980',
+      diameter: '22 mm',
+      material: 'gold 900',
+      weight: '8.0 g',
+      description: '1980 Winter Olympics, Lake Placid',
+      imageUrl: '/images/coins-C/400-L-olympics-gold-1.png'
+    },
+    
+    {
+      id: 'coinC-12',
+      name: '250 Livres (Lucky Coin)',
+      year: '2012',
+      diameter: '23.5 mm',
+      material: 'nordic gold',
+      weight: '5.3 g',
+      description: 'Lucky Coin',
+      imageUrl: '/images/coins-C/250-L-lucky-coin-1.png'
+    },
+    {
+      id: 'coinC-13',
+      name: '250 Livres (Lucky Coin)',
+      year: '2012',
+      diameter: '23.5 mm',
+      material: 'nordic gold',
+      weight: '5.3 g',
+      description: 'Lucky Coin',
+      imageUrl: '/images/coins-C/250-L-lucky-coin-2.png'
+    },
   ],
 };
