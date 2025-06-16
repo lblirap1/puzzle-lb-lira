@@ -922,7 +922,7 @@ export const BanknotesData = {
 },
 {
   id: 'banknote-62-1',
-  name: '5000 Livres Banque du Liban',
+  name: '5,000 Livres Banque du Liban',
   year: '1994 - 1995',
   dimensions: '140 x 70 mm',
   description: 'It was also issed in 1999 and 2001 and 2004 and 2008 but they changed the dimensions to 120 x 62 mm',
@@ -930,7 +930,7 @@ export const BanknotesData = {
 },
 {
   id: 'banknote-62-2',
-  name: '5000 Livres Banque du Liban',
+  name: '5,000 Livres Banque du Liban',
   year: '1994 - 1995',
   dimensions: '140 x 70 mm',
   description: 'It was also issed in 1999 and 2001 and 2004 and 2008 but they changed the dimensions to 120 x 62 mm',
@@ -966,14 +966,14 @@ export const BanknotesData = {
 // },
 {
   id: 'banknote-65-1',
-  name: '5000 Livres Banque du Liban',
+  name: '5,000 Livres Banque du Liban',
   year: '2012 - 2022',
   dimensions: '156 x 67 mm',
   imageUrl: '/images/banknotes/5000-L-2012-1.jpg'
 },
 {
   id: 'banknote-65-2',
-  name: '5000 Livres Banque du Liban',
+  name: '5,000 Livres Banque du Liban',
   year: '2012 - 2022',
   dimensions: '156 x 67 mm',
   imageUrl: '/images/banknotes/5000-L-2012-2.jpg'

@@ -54,6 +54,20 @@ const GamePage = () => {
   
   const [showCompletionDialog, setShowCompletionDialog] = useState(false);
   const puzzleGridRef = useRef<{ aiHelp: () => void }>(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 10) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   // Utility function to update user statistics in Firestore and context
   const updateUserStatistics = async (extraUpdates = {}) => {
@@ -145,6 +159,7 @@ const GamePage = () => {
     navigate('/');
   };
 
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-950 page-transition">
       {!gameActive && !gameCompleted && <Navbar />}
@@ -158,6 +173,7 @@ const GamePage = () => {
         )}
         <div className="flex flex-col lg:flex-row gap-8">
           <div className={gameActive ? "w-full" : "lg:w-2/3"}>
+          
             <div className="bg-white dark:bg-gray-900 rounded-xl shadow-lg overflow-hidden border border-gray-200 dark:border-gray-800">
               <AspectRatio ratio={1 / 1}>
                 {currentPuzzle && (
@@ -168,6 +184,15 @@ const GamePage = () => {
             <div className="mt-6 flex justify-center gap-4">
               {gameActive && !gameCompleted && (
                 <>
+                <div >
+                    <button
+                      className= "flex items-center space-x-2 text-primary hover:font-bold flex items-center space-x-2"
+                      onClick={() => navigate('/')}
+                    >
+                      <ArrowLeft size={20} />
+                      <span>{language === 'en' ? 'Back ' : 'العودة '}</span>
+                    </button>
+                  </div>
                   <Button 
                     variant="outline"
                     className="flex items-center space-x-2"

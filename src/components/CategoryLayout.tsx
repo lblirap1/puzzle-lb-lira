@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import InfoCard from '@/components/InfoCard';
 
+
 const CategoryLayout = ({
   title,
   description,

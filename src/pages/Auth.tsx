@@ -20,6 +20,7 @@ const Auth = () => {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [resetEmail, setResetEmail] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [name, setName] = useState('');
   
   // UI state
   const [loading, setLoading] = useState(false);
@@ -54,7 +55,7 @@ const Auth = () => {
     
     setLoading(true);
     try {
-      await signUp(email, password);
+      await signUp(email, password, name);
     } catch (error) {
       console.error(error);
     } finally {
@@ -278,6 +279,21 @@ const Auth = () => {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
+                    <Label htmlFor="signup-name">Name</Label>
+                    <div className="relative">
+                      <User className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" size={18} />
+                      <Input
+                        id="signup-name"
+                        type="text"
+                        placeholder="Enter your name"
+                        className="pl-10"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
                     <Label htmlFor="signup-email">Email</Label>
                     <div className="relative">
                       <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" size={18} />
@@ -292,7 +308,6 @@ const Auth = () => {
                       />
                     </div>
                   </div>
-                  
                   <div className="space-y-2">
                     <Label htmlFor="signup-password">Password</Label>
                     <div className="relative">
@@ -320,7 +335,6 @@ const Auth = () => {
                       </Button>
                     </div>
                   </div>
-                  
                   <div className="space-y-2">
                     <Label htmlFor="confirm-password">Confirm Password</Label>
                     <div className="relative">
@@ -339,7 +353,6 @@ const Auth = () => {
                       <p className="text-sm text-red-500">Passwords do not match</p>
                     )}
                   </div>
-                  
                   <Button 
                     type="submit" 
                     className="primary-button w-full  hover:text-gold hover:bg-black" 
@@ -347,7 +360,6 @@ const Auth = () => {
                   >
                     {loading ? 'Signing Up...' : 'Sign Up'}
                   </Button>
-                  
                   <div className="relative flex items-center justify-center">
                     <div className="absolute inset-0 flex items-center">
                       <div className="w-full border-t border-gray-300 dark:border-gray-600"></div>
@@ -356,30 +368,29 @@ const Auth = () => {
                       or continue with
                     </div>
                   </div>
-                  
-                    <div className="flex justify-center">
-                      <div className="grid grid-cols-1 gap-2 w-full">
-                        <Button
-                          type="button"
-                          variant="outline"
-                          onClick={handleSignInWithGoogle}
-                          className="flex items-center justify-center gap-4 w-full hover:border-gold hover:bg-black hover:text-gold"
-                          style={{ minWidth: 0 }}
-                        >
-                          <FcGoogle size={28} />
-                          Google
-                        </Button>
-                        {/* <Button
-                          type="button"
-                          variant="outline"
-                          onClick={handleSignInWithFacebook}
-                          className="flex items-center justify-center gap-2"
-                        >
-                          <Facebook size={20} className="text-blue-600" />
-                          Facebook
-                        </Button> */}
-                      </div>
+                  <div className="flex justify-center">
+                    <div className="grid grid-cols-1 gap-2 w-full">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={handleSignInWithGoogle}
+                        className="flex items-center justify-center gap-4 w-full hover:border-gold hover:bg-black hover:text-gold"
+                        style={{ minWidth: 0 }}
+                      >
+                        <FcGoogle size={28} />
+                        Google
+                      </Button>
+                      {/* <Button
+                        type="button"
+                        variant="outline"
+                        onClick={handleSignInWithFacebook}
+                        className="flex items-center justify-center gap-2"
+                      >
+                        <Facebook size={20} className="text-blue-600" />
+                        Facebook
+                      </Button> */}
                     </div>
+                  </div>
                 </CardContent>
               </form>
             </TabsContent>

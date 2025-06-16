@@ -47,7 +47,7 @@ const SettingsPage = () => {
     emailUs: language === 'en' ? 'Email Us' : 'راسلنا',
     profile: language === 'en' ? 'Profile' : 'الملف الشخصي',
     viewProfile: language === 'en' ? 'View Profile' : 'عرض الملف الشخصي',
-    editProfile: language === 'en' ? 'Edit your profile and view game progress' : 'تعديل الملف الشخصي وعرض تقدم اللعبة',
+    editProfile: language === 'en' ? 'Edit your profile ' : 'تعديل الملف الشخصي الخاص بك',
     Tutorial: language === 'en' ? 'Tutorial' : 'الشرح',
     aboutTutorial: language === 'en' ? 'Learn how to play the game and solve puzzles' : 'تعلم كيفية لعب اللعبة وحل الألغاز',
     Tutorialtext: language === 'en'

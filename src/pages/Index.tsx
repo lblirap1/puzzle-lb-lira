@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { ArrowRight, Coins, Award, Banknote, Star, Medal, Box, Play } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import { Button } from '@/components/ui/button';
@@ -83,6 +83,7 @@ const categories = [
 
 const HomePage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { language, loadPuzzle } = useGame();
   const { user } = useAuth();
   const [isLoading, setIsLoading] = useState(true);
@@ -97,11 +98,24 @@ const HomePage = () => {
     return () => clearTimeout(timer);
   }, []);
 
- 
+  useEffect(() => {
+  if (selectedCategory) {
+    setTimeout(() => {
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }, 50);
+  }
+}, [selectedCategory]);
+
+useEffect(() => {
+  window.scrollTo(0, 0);
+}, [location.pathname]);
 
   const handleCategorySelect = (categoryId: string) => {
     playTouchSound();
     setSelectedCategory(categoryId);
+    
   };
 
   const goBackToCategories = () => {

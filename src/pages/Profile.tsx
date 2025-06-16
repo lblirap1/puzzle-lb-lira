@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { getUserStats, getAllGameProgress, deleteGameProgress } from "@/services/userProgress";
 import { useNavigate } from "react-router-dom";
@@ -9,15 +9,23 @@ import { Separator } from "@/components/ui/separator";
 import { formatDistanceToNow } from "date-fns";
 import { ArrowLeft } from "lucide-react";
 import { GameProvider, useGame } from '@/context/GameContext';
-import Auth from "./Auth";
 import Navbar from '@/components/Navbar';
-// import Statistics from "./Statistics";
+import { doc, setDoc, getDoc, updateDoc } from "firebase/firestore";
+import { db } from "@/config/firebase";
+import { updateProfile } from "firebase/auth";
+import { useToast } from "@/components/ui/use-toast";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+
 
 const Profile = () => {
-  const { user, signInWithGoogle, logOut } = useAuth();
+  const { user, signInWithGoogle, logOut , resetPassword } = useAuth();
   const navigate = useNavigate();
   const { statistics, language } = useGame();
-
+  const { toast } = useToast();
+  const [userName, setUserName] = useState<string>("");
+const [isDialogOpen, setIsDialogOpen] = useState(false);
+const [newName, setNewName] = useState("");
 
   useEffect(() => {
     if (!user) {
@@ -25,8 +33,50 @@ const Profile = () => {
     }
   }, [user, navigate]);
 
+  useEffect(() => {
+    const loadUserData = async () => {
+      if (user?.uid) {
+        const userDoc = await getDoc(doc(db, "users", user.uid));
+        if (userDoc.exists()) {
+          setUserName(userDoc.data().name || "");
+        }
+      }
+    };
+    
+    loadUserData();
+  }, [user]);
   
   const savedGames = getAllGameProgress();
+
+const handleChangeName = async () => {
+  if (!newName || !user) return;
+  
+  try {
+    await updateProfile(user, {
+      displayName: newName
+    });
+
+    await updateDoc(doc(db, "users", user.uid), {
+      name: newName
+    });
+
+    setUserName(newName);
+    setIsDialogOpen(false);
+    setNewName("");
+
+    toast({
+      title: "Success",
+      description: "Your name has been updated successfully.",
+    });
+  } catch (error) {
+    console.error("Error updating name:", error);
+    toast({
+      title: "Error",
+      description: "Failed to update your name. Please try again.",
+      variant: "destructive"
+    });
+  }
+};
 
   const handleContinueGame = (gameId: string) => {
     navigate(`/game?id=${gameId}`);
@@ -38,6 +88,30 @@ const Profile = () => {
       navigate(0);
     }
   };
+
+  const saveUserToFirestore = async (userCredential: any, name: string) => {
+    const user = userCredential.user;
+    
+    try {
+      await setDoc(doc(db, "users", user.uid), {
+        name: name,
+        email: user.email,
+        createdAt: new Date().toISOString()
+      });
+      
+      // Update Auth Profile
+      await user.updateProfile({
+        displayName: name
+      });
+      
+      return true;
+    } catch (error) {
+      console.error("Error saving user data:", error);
+      return false;
+    }
+  };
+
+  
 
   return (
     <div className="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
@@ -52,134 +126,89 @@ const Profile = () => {
           </button>
         </div></CardContent>
       {/* Profile content always rendered */}
-      <Card className="w-full max-w-3xl mx-auto mb-8 flex flex-col">
+      <Card className="w-full max-w-3xl mx-auto mb-8 flex flex-col justify-center">
         
-        <CardContent className="w-full max-w-3xl mx-auto mb-8 flex flex-col items-center justify-center">
+        <CardContent className=" ">
         <CardHeader>
           <CardTitle>Profile</CardTitle>
-          <CardDescription>Your game profile and progress</CardDescription>
+          <CardDescription>Your game profile</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center space-x-4 mb-6">
-            {/* {user?.photoURL && (
-              <img 
-                src={user.photoURL} 
-                alt={user.displayName || "User"} 
-                className="w-16 h-16 rounded-full"
-              />
-            )} */}
-            <div>
-              <h2 className="text-2xl font-bold">
-                {user?.displayName
-                  ? user.displayName
-                      .split(' ')
-                      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-                      .join(' ')
-                  : ""}
-              </h2>
-              <p className="text-gray-500">{user?.email || ""}</p>
-            </div>
-          </div>
+          <div className=" space-y-8 ">
+        <div className="flex  justify-between">
+          <p className="text-xl font-semibold ">
+            Name: {userName || "Not set"}
+          </p>
+          <Button 
+            onClick={() => setIsDialogOpen(true)}
+            className="primary-button w-full sm:w-auto hover:text-gold hover:bg-black">
+            Change Name
+          </Button>
+        </div>
+        <div className="flex  justify-between ">
           
+          <p className="text-xl font-semibold ">
+            Email: {user?.email}
+          </p>
+          <Button
+              onClick={() => user?.email && resetPassword(user.email)}
+              className="primary-button w-full sm:w-auto hover:text-gold hover:bg-black">
+            Reset Password
+          </Button>
+        </div>
+      
+            </div>
+           
+         
           <Separator className="my-4" />
-          
-            <div className="grid grid-cols-2 md:grid-cols-2 gap-4 mb-6 justify-center items-center">
-            {/* <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-              <p className="text-2xl font-bold">{stats.totalGames}</p>
-              <p className="text-sm">Total Games</p>
-            </div> */}
-            <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center flex flex-col items-center">
-              <p className="text-2xl font-medium">{statistics.completedPuzzleIds.length}</p>
-              <p className="text-sm">Completed</p>
-            </div>
-            <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center flex flex-col items-center">
-               <p className="text-2xl font-medium">
-      {statistics.minTimeSpent && statistics.minTimeSpent !== Number.MAX_SAFE_INTEGER
-        ? `${Math.floor(statistics.minTimeSpent / 60)}m ${statistics.minTimeSpent % 60}s`
-        : "-"}
-    </p>
-              <p className="text-sm">Best Time</p>
-            </div>
-            {/* <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-              <p className="text-2xl font-bold">{(stats.byDifficulty.medium + stats.byDifficulty.hard * 2)}</p>
-              <p className="text-sm">Score</p>
-            </div> */}
-            </div>
+        
         </CardContent>
-        <CardFooter>
-          <Button variant="outline" onClick={logOut}>Sign Out</Button>
+        <CardFooter className="flex justify-center">
+          <Button 
+             onClick={logOut}
+             className="primary-button w-full sm:w-auto hover:text-gold hover:bg-black">
+             Sign Out
+          </Button>
         </CardFooter>
         </CardContent>
       </Card>
-      
-      <Tabs defaultValue="saved" className="w-full max-w-3xl mx-auto">
-        <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="saved">Saved Games</TabsTrigger>
-          <TabsTrigger value="completed">Completed Games</TabsTrigger>
-        </TabsList>
-        
-        <TabsContent value="saved">
-          <Card>
-            <CardHeader>
-              <CardTitle>Saved Games</CardTitle>
-              <CardDescription>Continue where you left off</CardDescription>
-            </CardHeader>
-            <CardContent>
-              {savedGames.filter(game => !game.completed).length === 0 ? (
-                <p className="text-center py-4 text-gray-500">No saved games found</p>
-              ) : (
-                <div className="space-y-4">
-                  {savedGames
-                    .filter(game => !game.completed)
-                    .map(game => (
-                      <div key={game.id} className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg flex justify-between items-center">
-                        <div>
-                          <p className="font-medium">{game.difficulty.charAt(0).toUpperCase() + game.difficulty.slice(1)} Puzzle</p>
-                          <p className="text-sm text-gray-500">{formatDistanceToNow(new Date(game.date), { addSuffix: true })}</p>
-                        </div>
-                        <div className="flex space-x-2">
-                          <Button size="sm" onClick={() => handleContinueGame(game.id)}>Continue</Button>
-                          <Button size="sm" variant="destructive" onClick={() => handleDeleteGame(game.id)}>Delete</Button>
-                        </div>
-                      </div>
-                    ))}
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </TabsContent>
-        
-        <TabsContent value="completed">
-          <Card>
-            <CardHeader>
-              <CardTitle>Completed Games</CardTitle>
-              <CardDescription>Your puzzle achievements</CardDescription>
-            </CardHeader>
-            <CardContent>
-              {savedGames.filter(game => game.completed).length === 0 ? (
-                <p className="text-center py-4 text-gray-500">No completed games found</p>
-              ) : (
-                <div className="space-y-4">
-                  {savedGames
-                    .filter(game => game.completed)
-                    .map(game => (
-                      <div key={game.id} className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg flex justify-between items-center">
-                        <div>
-                          <p className="font-medium">{game.difficulty.charAt(0).toUpperCase() + game.difficulty.slice(1)} Puzzle</p>
-                          <p className="text-sm text-gray-500">{formatDistanceToNow(new Date(game.date), { addSuffix: true })}</p>
-                        </div>
-                        <div>
-                          <p className="font-medium">{Math.floor(game.time / 60)}m {game.time % 60}s</p>
-                        </div>
-                      </div>
-                    ))}
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
-
+      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+  {/* <DialogTrigger asChild>
+    <Button className="primary-button w-full sm:w-auto hover:text-gold hover:bg-black">
+      Change Name
+    </Button>
+  </DialogTrigger> */}
+  <DialogContent className="sm:max-w-[425px]">
+    <DialogHeader>
+      <DialogTitle>Change Name</DialogTitle>
+    </DialogHeader>
+    <div className="grid gap-4 py-4">
+      <div className="grid grid-cols-4 items-center gap-4">
+        <Input
+          id="name"
+          className="col-span-4"
+          value={newName}
+          onChange={(e) => setNewName(e.target.value)}
+          placeholder="Enter your new name"
+        />
+      </div>
+    </div>
+    <DialogFooter>
+      <Button 
+        onClick={() => setIsDialogOpen(false)} 
+        variant="outline"
+      >
+        Cancel
+      </Button>
+      <Button 
+        onClick={handleChangeName}
+        disabled={!newName}
+      >
+        Save Changes
+      </Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
     </div>
   );
 };

@@ -41,9 +41,13 @@ export type GameStatistics = {
    completedPuzzleDifficulties: { [id: string]: string };
    completedPuzzleAttempts: {
     [id: string]: {
-      [difficulty: string]: number[];
+      [difficulty: string]:  {
+        time: number;
+        playerName: string;
+      }[];
     }
   };
+   playerName: string;
 }
 
 type GameContextType = {
@@ -83,6 +87,7 @@ const defaultStatistics: GameStatistics = {
   completedPuzzleTimes: {}, // <-- Add this line
   completedPuzzleDifficulties: {}, // <-- Add this line
   completedPuzzleAttempts: {},
+  playerName: '', // Add player name field
   
 };
 
@@ -175,6 +180,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setGameCompleted(false);
     setTimeElapsed(0);
     generatePuzzlePieces(puzzle, difficulty);
+    setDifficultyState(9); // Always reset to 3x3 when loading a new puzzle
   };
 
   const setDifficulty = (level: number) => {
@@ -372,7 +378,10 @@ let completedDifficulties = { ...prevStats.completedPuzzleDifficulties };
     // Save all attempts
     if (!completedPuzzleAttempts[puzzleId]) completedPuzzleAttempts[puzzleId] = {};
     if (!completedPuzzleAttempts[puzzleId][difficultyLabel]) completedPuzzleAttempts[puzzleId][difficultyLabel] = [];
-    completedPuzzleAttempts[puzzleId][difficultyLabel].push(timeElapsed);
+    completedPuzzleAttempts[puzzleId][difficultyLabel].push({
+      time: timeElapsed,
+      playerName: user?.displayName || user?.email || "Anonymous"
+    });
   }
 
   const newStats = {
@@ -397,11 +406,11 @@ let completedDifficulties = { ...prevStats.completedPuzzleDifficulties };
   };
 
   const resetGame = () => {
-    setGameActive(false);
+    setGameActive(true);
     setGameCompleted(false);
     setTimeElapsed(0);
     if (currentPuzzle) {
-      generatePuzzlePieces(currentPuzzle, difficulty);
+      shufflePuzzle();
     }
   };
 

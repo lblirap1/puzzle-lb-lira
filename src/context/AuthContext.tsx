@@ -8,7 +8,8 @@ import {
   sendPasswordResetEmail,
   signInWithPopup,
   GoogleAuthProvider,
-  FacebookAuthProvider
+  FacebookAuthProvider,
+  updateProfile
 } from 'firebase/auth';
 import { auth, googleProvider, facebookProvider, db } from '@/config/firebase';
 import { useNavigate } from 'react-router-dom';
@@ -19,7 +20,7 @@ type AuthContextType = {
   user: User | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<void>;
-  signUp: (email: string, password: string) => Promise<void>;
+  signUp: (email: string, password: string, name: string) => Promise<void>;
   logOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   signInWithGoogle: () => Promise<void>;
@@ -60,13 +61,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const signUp = async (email: string, password: string) => {
+  const signUp = async (email: string, password: string, name: string) => {
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
 
       // Create Firestore document with default statistics
       await setDoc(doc(db, "users", user.uid), {
+        name: name,
+        email: user.email,
+        createdAt: new Date().toISOString(),
+        completedPuzzleAttempts: {},
         statistics: {
           totalPuzzlesPlayed: 0,
           puzzlesRemaining: 0,
@@ -75,6 +80,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           maxTimeSpent: 0,
           minTimeSpent: 0,
         }
+      });
+
+      // Update Auth Profile
+      await updateProfile(user, {
+        displayName: name
       });
 
       toast({
