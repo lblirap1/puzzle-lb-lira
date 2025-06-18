@@ -247,12 +247,12 @@ const SettingsPage = () => {
   );
 };
 
-const Settings = () => {
-  return (
-    <GameProvider>
-      <SettingsPage />
-    </GameProvider>
-  );
-};
+// const Settings = () => {
+//   return (
+//     <GameProvider>
+//       <SettingsPage />
+//     </GameProvider>
+//   );
+// };
 
-export default Settings;
+export default SettingsPage;

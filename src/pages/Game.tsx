@@ -166,9 +166,17 @@ const GamePage = () => {
       <div className="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         {!gameActive && !gameCompleted && (
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold mb-2">
-              {currentPuzzle?.name} ({currentPuzzle?.year})
-            </h1>
+           <h1 className="text-3xl font-bold mb-2">
+  {language === 'ar'
+    ? (currentPuzzle?.arName || currentPuzzle?.name)
+    : currentPuzzle?.name}
+  {" "}
+  (
+  {language === 'ar'
+    ? (currentPuzzle?.arYear || currentPuzzle?.year)
+    : currentPuzzle?.year}
+  )
+</h1>
           </div>
         )}
         <div className="flex flex-col lg:flex-row gap-8">
@@ -227,10 +235,10 @@ const GamePage = () => {
                   onClick={handleStartGame}
                 >
                   <Play size={18} fill='#ffd700' stroke='#ffd700'/>
-                  <span>{language === 'en' ? 'Start Puzzle' : 'ابدأ اللغز'}</span>
+                  <span>{language === 'en' ? 'Start Puzzle' : 'ابدأ اللعب'}</span>
                 </Button>
               </div>
-              <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800 ">
+              <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800 " dir={language === 'ar' ? 'rtl' : 'ltr'}>
                 <h3 className="text-xl font-semibold mb-4 text-center">
                   {language === 'en' ? 'Currency Details' : 'تفاصيل العملة'}
                 </h3>
@@ -240,7 +248,11 @@ const GamePage = () => {
                       <span className="text-gray-500">
                         {language === 'en' ? 'Material' : 'المادة'}:
                       </span>
-                      <span className="font-medium">{currentPuzzle.material}</span>
+                      <span className="font-medium">
+                        {language === 'ar'
+                          ? currentPuzzle.arMaterial || currentPuzzle.material
+                          : currentPuzzle.material}
+                      </span>
                     </div>
                   )}
                   {currentPuzzle?.diameter && (
@@ -248,7 +260,11 @@ const GamePage = () => {
                       <span className="text-gray-500">
                         {language === 'en' ? 'Diameter' : 'القطر'}:
                       </span>
-                      <span className="font-medium">{currentPuzzle.diameter}</span>
+                      <span className="font-medium">
+                        {language === 'ar'
+                          ? currentPuzzle.arDiameter || currentPuzzle.diameter
+                          : currentPuzzle.diameter}
+                      </span>
                     </div>
                   )}
                   {currentPuzzle?.dimensions && (
@@ -256,7 +272,11 @@ const GamePage = () => {
                       <span className="text-gray-500">
                         {language === 'en' ? 'Dimensions' : 'الأبعاد'}:
                       </span>
-                      <span className="font-medium">{currentPuzzle.dimensions}</span>
+                      <span className="font-medium">
+                        {language === 'ar'
+                          ? currentPuzzle.arDimensions || currentPuzzle.dimensions
+                          : currentPuzzle.dimensions}
+                      </span>
                     </div>
                   )}
                   {currentPuzzle?.weight && (
@@ -264,7 +284,11 @@ const GamePage = () => {
                       <span className="text-gray-500">
                         {language === 'en' ? 'Weight' : 'الوزن'}:
                       </span>
-                      <span className="font-medium">{currentPuzzle.weight}</span>
+                      <span className="font-medium">
+                        {language === 'ar'
+                          ? currentPuzzle.arWeight || currentPuzzle.weight
+                          : currentPuzzle.weight}
+                      </span>
                     </div>
                   )}
                   {currentPuzzle?.description && (
@@ -272,7 +296,11 @@ const GamePage = () => {
                       <span className="text-gray-500">
                         {language === 'en' ? 'Description' : 'الوصف'}:
                       </span>
-                        <span className="font-medium" style={{ marginLeft: '24px' }}>{currentPuzzle.description}</span>
+                      <span className="font-medium" >
+                        {language === 'ar'
+                          ? currentPuzzle.arDescription || currentPuzzle.description
+                          : currentPuzzle.description}
+                      </span>
                     </div>
                   )}
                   {currentPuzzle?.shape && (
@@ -280,15 +308,23 @@ const GamePage = () => {
                       <span className="text-gray-500">
                         {language === 'en' ? 'Shape' : 'الشكل'}:
                       </span>
-                      <span className="font-medium">{currentPuzzle.shape}</span>
+                      <span className="font-medium">
+                        {language === 'ar'
+                          ? currentPuzzle.arShape || currentPuzzle.shape
+                          : currentPuzzle.shape}
+                      </span>
                     </div>
                   )}
                   {currentPuzzle?.composition && (
                     <div className="flex justify-between">
                       <span className="text-gray-500">
-                        {language === 'en' ? 'Composition' : ' التكوين'}:
+                        {language === 'en' ? 'Composition' : 'التكوين'}:
                       </span>
-                      <span className="font-medium">{currentPuzzle.composition}</span>
+                      <span className="font-medium">
+                        {language === 'ar'
+                          ? currentPuzzle.arComposition || currentPuzzle.composition
+                          : currentPuzzle.composition}
+                      </span>
                     </div>
                   )}
                 </div>

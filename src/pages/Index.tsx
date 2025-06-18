@@ -109,7 +109,11 @@ const HomePage = () => {
 }, [selectedCategory]);
 
 useEffect(() => {
-  window.scrollTo(0, 0);
+  setTimeout(() => {
+    window.scrollTo(0, 0);
+    document.body.scrollTop = 0;
+    document.documentElement.scrollTop = 0;
+  }, 0);
 }, [location.pathname]);
 
   const handleCategorySelect = (categoryId: string) => {
@@ -181,14 +185,15 @@ const puzzles = selectedCategoryData ? selectedCategoryData.getData().puzzles : 
         <InfoCard 
           info={{
             id: puzzle.id,
-            name: puzzle.name,
-            year: puzzle.year,
+            name: language === 'ar' ? puzzle.arName || puzzle.name : puzzle.name,
+            year: language === 'ar' ? puzzle.arYear || puzzle.year : puzzle.year,
+            dimensions: language === 'ar' ? puzzle.arDimensions || puzzle.dimensions : puzzle.dimensions,
+            description: language === 'ar' ? puzzle.arDescription || puzzle.description : puzzle.description,
             imageUrl: puzzle.imageUrl,
           }} 
           isCategory={false}
         />
       </div>
-      {/* No continue button here */}
     </div>
   ))}
 </div>

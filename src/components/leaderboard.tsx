@@ -17,7 +17,11 @@ type LeaderboardEntry = {
 const formatTime = (seconds: number) =>
   `${Math.floor(seconds / 60)}m ${seconds % 60}s`;
 
-const LeaderboardPage = () => {
+interface LeaderboardTableProps {
+  language: string;
+}
+
+const LeaderboardTable = ({ language }: LeaderboardTableProps) => {
   const [bestTimes, setBestTimes] = useState<LeaderboardEntry[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -34,7 +38,6 @@ const LeaderboardPage = () => {
       usersSnapshot.forEach((docSnap) => {
         const userData = docSnap.data();
         const name = userData.name || userData.displayName || "Anonymous";
-        // If using statistics subfield, adjust here:
         const attempts =
           userData.completedPuzzleAttempts ||
           userData.statistics?.completedPuzzleAttempts ||
@@ -46,7 +49,6 @@ const LeaderboardPage = () => {
             if (!allAttempts[puzzleId][difficulty])
               allAttempts[puzzleId][difficulty] = [];
             (arr as any[]).forEach((attempt: any) => {
-              // Accept both {time, playerName} and number for legacy
               if (typeof attempt === "number") {
                 allAttempts[puzzleId][difficulty].push({
                   time: attempt,
@@ -63,7 +65,6 @@ const LeaderboardPage = () => {
         });
       });
 
-      // Find best for each puzzle/difficulty
       const best: LeaderboardEntry[] = [];
       Object.entries(allAttempts).forEach(([puzzleId, difficulties]) => {
         Object.entries(difficulties).forEach(([difficulty, attempts]) => {
@@ -85,7 +86,6 @@ const LeaderboardPage = () => {
         });
       });
 
-      // Sort by puzzle, then difficulty, then best time
       best.sort((a, b) => {
         if (a.puzzleName !== b.puzzleName)
           return a.puzzleName.localeCompare(b.puzzleName);
@@ -102,27 +102,45 @@ const LeaderboardPage = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-950 page-transition py-16">
+    <div
+      className=" bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-950 page-transition "
+      dir={language === "ar" ? "rtl" : "ltr"}
+    >
       <div className="max-w-4xl mx-auto">
         <Card>
           <CardHeader>
-            <CardTitle>🏆 Leaderboard: Best Players by Puzzle & Difficulty</CardTitle>
+            <CardTitle>
+              {language === "en"
+                ? "🏆 Leaderboard: Best Players by Puzzle & Difficulty"
+                : "🏆 لوحة الصدارة: أفضل اللاعبين حسب اللغز والصعوبة"}
+            </CardTitle>
           </CardHeader>
           <CardContent>
             {loading ? (
-              <div className="text-center py-8 text-lg">Loading...</div>
+              <div className="text-center py-8 text-lg">
+                {language === "en" ? "Loading..." : "جارٍ التحميل..."}
+              </div>
             ) : bestTimes.length === 0 ? (
-              <div className="text-center py-8 text-lg">No results yet.</div>
+              <div className="text-center py-8 text-lg">
+                {language === "en" ? "No results yet." : "لا توجد نتائج بعد."}
+              </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="min-w-full text-sm border border-gray-200 dark:border-gray-700">
                   <thead>
                     <tr>
-                      <th className="text-left py-2 px-3 border-b">Puzzle</th>
-                      
-                      <th className="text-left py-2 px-3 border-b">Difficulty</th>
-                      <th className="text-left py-2 px-3 border-b">Best Time</th>
-                      <th className="text-left py-2 px-3 border-b">Player</th>
+                      <th className="text-center py-2 px-3 border-b">
+                        {language === "en" ? "Puzzle" : " اسم اللغز "}
+                      </th>
+                      <th className="text-center py-2 px-3 border-b">
+                        {language === "en" ? "Difficulty" : "الصعوبة"}
+                      </th>
+                      <th className="text-center py-2 px-3 border-b">
+                        {language === "en" ? "Best Time" : "أفضل وقت"}
+                      </th>
+                      <th className="text-center py-2 px-3 border-b">
+                        {language === "en" ? "Player" : "اللاعب"}
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -135,12 +153,15 @@ const LeaderboardPage = () => {
                             : "bg-gray-100 dark:bg-gray-800"
                         }
                       >
-                        <td className="py-2 px-3">
-                          {entry.puzzleName} {entry.puzzleYear ? `${entry.puzzleYear}` : ""}
+                        <td className="py-2 px-3 text-center">
+                          {entry.puzzleName}{" "}
+                          {entry.puzzleYear ? `${entry.puzzleYear}` : ""}
                         </td>
-                        <td className="py-2 px-3">{entry.difficulty}</td>
-                        <td className="py-2 px-3">{formatTime(entry.bestTime)}</td>
-                        <td className="py-2 px-3">{entry.playerName}</td>
+                        <td className="py-2 px-3 text-center">{entry.difficulty}</td>
+                        <td className="py-2 px-3 text-center">
+                          {formatTime(entry.bestTime)}
+                        </td>
+                        <td className="py-2 px-3 text-center">{entry.playerName}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -154,4 +175,4 @@ const LeaderboardPage = () => {
   );
 };
 
-export default LeaderboardPage;
+export default LeaderboardTable;

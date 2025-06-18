@@ -22,9 +22,8 @@ const defaultStatistics = {
   puzzlesIncomplete: 0,
   maxTimeSpent: 0,
   minTimeSpent: 0,
-  completedPuzzleIds: [], // <-- add this line
+  completedPuzzleIds: [],
 };
-
 
 const StatisticsPage = () => {
   const navigate = useNavigate();
@@ -144,8 +143,7 @@ const playedPercentage = allPuzzles.length > 0
         <div className="flex items-center mb-8">
           <button
             className="flex items-center space-x-2 text-primary hover:font-bold"
-            onClick={() => { playTouchSound();
-                              navigate('/');}}
+            onClick={() => { playTouchSound(); navigate('/');}}
           >
             <ArrowLeft size={20} />
             <span>{language === 'en' ? 'Back to Home' : 'العودة إلى الرئيسية'}</span>
@@ -162,25 +160,16 @@ const playedPercentage = allPuzzles.length > 0
             title={language === 'en' ? 'Puzzles Played' : 'الألغاز التي لعبتها'}
             value={statistics.totalPuzzlesPlayed.toString()}
           />
-          
           <StatCard
             icon={<Award size={24} className="text-gold" />}
             title={language === 'en' ? 'Completed vs. Played Ratio' : 'نسبة المُكتمل إلى المُلعَب'}
             value={`${completionPercentage}%`}
           />
-          
-          {/* <StatCard
-icon={<Award size={24} className="text-gold" />}
-  title={language === 'en' ? 'Completion Rate' : 'معدل الإكمال'}
-  value={`${playedPercentage}%`}
-/> */}
-
           <StatCard
             icon={<Clock size={24} className="text-gold" />}
             title={language === 'en' ? 'Best Time' : 'أفضل وقت'}
             value={formatTime(statistics.minTimeSpent)}
           />
-          
           <StatCard
             icon={<Clock size={24} className="text-gold" />}
             title={language === 'en' ? 'Longest Time' : 'أطول وقت'}
@@ -193,7 +182,6 @@ icon={<Award size={24} className="text-gold" />}
             <BarChart size={24} className="text-primary mr-2" />
             {language === 'en' ? 'Puzzle Completion' : 'إكمال الألغاز'}
           </h2>
-          
           <div className="space-y-6">
             <div>
               <div className="flex justify-between text-m mb-2">
@@ -201,12 +189,11 @@ icon={<Award size={24} className="text-gold" />}
                   {language === 'en' ? 'Completed' : 'مكتمل'}
                 </span>
                 <span className="text-xl font-m">{completedIds.size}</span>
-              
               </div> 
               <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
                 <div 
                   className="h-full bg-yellow-300"
-                  style={{ width: `${completionPercentage}%` }}
+                  style={{ width: `${playedPercentage}%` }}
                 ></div>
               </div>
             </div>
@@ -229,7 +216,7 @@ icon={<Award size={24} className="text-gold" />}
                   }}
                 ></div>
               </div>
-              </div>
+            </div>
             <div>
               <div className="flex justify-between text-m mb-2">
                 <span className="text-gray-900">
@@ -263,7 +250,6 @@ icon={<Award size={24} className="text-gold" />}
           </div>
         </div>
 
-        {/* Add this block below "Remaining" */}
         <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800 mt-8">
           <h2 className="text-xl font-semibold mb-6 flex items-center">
             <PieChart size={24} className="text-primary mr-2" />
@@ -307,143 +293,160 @@ icon={<Award size={24} className="text-gold" />}
             </div> */}
           </div>
         </div>
-        <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800 mt-8">
-        <Tabs defaultValue="completed" className="w-full max-w-3xl mx-auto">
-                <TabsList className="grid w-full grid-cols-2 ">
-                    <TabsTrigger value="saved" className="text-[16px] font-bold ">Saved Games</TabsTrigger>
-                    <TabsTrigger value="completed" className="text-[16px] font-bold ">Completed Games</TabsTrigger>
-                </TabsList>
-                
-                <TabsContent value="saved">
-                  <Card>
-                    <CardHeader>
-                      <CardTitle>Saved Games</CardTitle>
-                      <CardDescription className="text-[16px]">Continue where you left off</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      {savedGames.filter(game => !game.completed).length === 0 ? (
-                        <p className="text-center py-4 text-gray-500">No saved games found</p>
-                      ) : (
-                        <div className="space-y-4">
-                          {savedGames
-                            .filter(game => !game.completed)
-                            .map(game => (
-                              <div key={game.id} className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg flex justify-between items-center">
-                                <div>
-                                  <p className="font-medium">{game.difficulty.charAt(0).toUpperCase() + game.difficulty.slice(1)} Puzzle</p>
-                                  <p className="text-sm text-gray-500">{formatDistanceToNow(new Date(game.date), { addSuffix: true })}</p>
-                                </div>
-                                <div className="flex space-x-2">
-                                  <Button size="sm" onClick={() => handleContinueGame(game.id)}>Continue</Button>
-                                  <Button size="sm" variant="destructive" onClick={() => handleDeleteGame(game.id)}>Delete</Button>
-                                </div>
-                              </div>
-                            ))}
-                        </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                </TabsContent>
-                
-               <TabsContent value="completed">
-  <Card>
-    <CardHeader>
-      <CardTitle>Your completed puzzles</CardTitle>
-      <CardDescription></CardDescription>
-    </CardHeader>
-    <CardContent>
-      {(!statistics.completedPuzzleIds || statistics.completedPuzzleIds.length === 0) ? (
-        <p className="text-center py-4 text-gray-500">No completed puzzles found</p>
-      ) : (
-        <div className="overflow-x-auto">
-          <table className="min-w-full text-sm border border-gray-200 dark:border-gray-700">
-            <thead>
-              <tr>
-                {/* <th className="text-left py-2 px-3 border-b border-gray-200 dark:border-gray-700">Puzzle ID</th> */}
-                <th className="text-left py-2 px-3 border-b border-gray-200 dark:border-gray-700 pl-10">Name</th>
-                <th className="text-left py-2 px-3 border-b border-gray-200 dark:border-gray-700">Difficulty</th>
-                <th className="text-left py-2 px-3 border-b border-gray-200 dark:border-gray-700">Time</th>
-              </tr>
-            </thead>
-            <tbody>
-              {/* Show all puzzle/difficulty combinations from completedPuzzleAttempts */}
-              {statistics.completedPuzzleAttempts && Object.keys(statistics.completedPuzzleAttempts).length > 0 ? (
-                Object.entries(statistics.completedPuzzleAttempts || {}).flatMap(([id, difficulties], i) =>
-                  Object.entries(difficulties).map(([difficulty, attempts], j) => {
-                    const puzzle = allPuzzles.find(p => p.id.toString() === id);
-                    const minTime = attempts.reduce((min, curr) => curr.time < min.time ? curr : min, attempts[0]);
-                    const rowIndex = i + j; // alternate color by index
-                    return (
-                      <tr
-                        key={id + difficulty}
-                        className={rowIndex % 2 === 0
-                          ? "bg-white dark:bg-gray-900"
-                          : "bg-gray-100 dark:bg-gray-800"}
-                      >
-                        {/* <td className="py-2 px-3">{id}</td> */}
-                        <td className="py-2 px-3">{puzzle ? `${puzzle.name} ${puzzle.year}` : '-'}</td>
-                        <td className="py-2 px-3">{difficulty}</td>
-                        <td className="py-2 px-3">
-                          {typeof minTime === "number"
-                            ? `${Math.floor(minTime / 60)}m ${minTime % 60}s`
-                            : "-"}
-                        </td>
-                      </tr>
-                    );
-                  })
-                )
-              ) : (
-                // Fallback for legacy data: show completedPuzzleIds if no attempts data
-  statistics.completedPuzzleIds.map((id, idx) => {
-    const puzzle = allPuzzles.find(p => p.id.toString() === id);
-    const puzzleDifficulty = statistics.completedPuzzleDifficulties?.[id];
-    // If completedPuzzleAttempts exists, try to get minTime from there
-    let minTime: number | undefined = undefined;
-    if (
-      statistics.completedPuzzleAttempts &&
-      statistics.completedPuzzleAttempts[id] &&
-      puzzleDifficulty &&
-      statistics.completedPuzzleAttempts[id][puzzleDifficulty]
-    ) {
-      const attempts = statistics.completedPuzzleAttempts[id][puzzleDifficulty];
-      minTime = attempts.reduce((min, curr) => curr.time < min.time ? curr : min, attempts[0])?.time;
-    }
-    return (
-      <tr
-        key={id + (puzzleDifficulty || '')}
-        className={idx % 2 === 0
-          ? "bg-white dark:bg-gray-900"
-          : "bg-gray-100 dark:bg-gray-800"}
-      >
-        {/* <td className="py-2 px-3">{id}</td> */}
-        <td className="py-2 px-3">{puzzle ? `${puzzle.name} ${puzzle.year}` : '-'}</td>
-        <td className="py-2 px-3">{puzzleDifficulty ? puzzleDifficulty : '-'}</td>
-        <td className="py-2 px-3">
-          {typeof minTime === "number"
-            ? `${Math.floor(minTime / 60)}m ${minTime % 60}s`
-            : "-"}
-        </td>
-      </tr>
-    );
-  })
-)
-}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </CardContent>
-  </Card>
-</TabsContent>
-              </Tabs>
-              </div>
-               <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800 mt-8">
-        
-         <LeaderboardTable />
-              </div>
-      </div>
 
-      {/* Overlay and alert if not logged in */}
+        <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800 mt-8"
+          dir={language === "ar" ? "rtl" : "ltr"}>
+          <Tabs defaultValue="completed" className="w-full max-w-3xl mx-auto"   dir={language === "ar" ? "rtl" : "ltr"}>
+            <TabsList className="grid w-full grid-cols-2 ">
+              <TabsTrigger value="saved" className="text-[16px] font-bold ">
+                {language === 'en' ? 'Saved Games' : 'الألعاب المحفوظة'}
+              </TabsTrigger>
+              <TabsTrigger value="completed" className="text-[16px] font-bold ">
+                {language === 'en' ? 'Completed Games' : 'الألعاب المكتملة'}
+              </TabsTrigger>
+            </TabsList>
+            <TabsContent value="saved">
+              <Card>
+                <CardHeader>
+                  <CardTitle>{language === 'en' ? 'Saved Games' : 'الألعاب المحفوظة'}</CardTitle>
+                  <CardDescription className="text-[16px]">
+                    {language === 'en' ? 'Continue where you left off' : 'تابع من حيث توقفت'}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  {savedGames.filter(game => !game.completed).length === 0 ? (
+                    <p className="text-center py-4 text-gray-500">
+                      {language === 'en' ? 'No saved games found' : 'لا توجد ألعاب محفوظة'}
+                    </p>
+                  ) : (
+                    <div className="space-y-4">
+                      {savedGames
+                        .filter(game => !game.completed)
+                        .map(game => (
+                          <div key={game.id} className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg flex justify-between items-center">
+                            <div>
+                              <p className="font-medium">
+                                {language === 'en'
+                                  ? `${game.difficulty.charAt(0).toUpperCase() + game.difficulty.slice(1)} Puzzle`
+                                  : `لغز ${game.difficulty}`}
+                              </p>
+                              <p className="text-sm text-gray-500">
+                                {formatDistanceToNow(new Date(game.date), { addSuffix: true, locale: language === 'ar' ? undefined : undefined })}
+                              </p>
+                            </div>
+                            <div className="flex space-x-2">
+                              <Button size="sm" onClick={() => handleContinueGame(game.id)}>
+                                {language === 'en' ? 'Continue' : 'متابعة'}
+                              </Button>
+                              <Button size="sm" variant="destructive" onClick={() => handleDeleteGame(game.id)}>
+                                {language === 'en' ? 'Delete' : 'حذف'}
+                              </Button>
+                            </div>
+                          </div>
+                        ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </TabsContent>
+            <TabsContent value="completed">
+              <Card>
+                <CardHeader>
+                  <CardTitle>
+                    {language === 'en' ? 'Your completed puzzles' : 'ألألغاز المكتملة'}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {(!statistics.completedPuzzleIds || statistics.completedPuzzleIds.length === 0) ? (
+                    <p className="text-center py-4 text-gray-500">
+                      {language === 'en' ? 'No completed puzzles found' : 'لا توجد ألغاز مكتملة'}
+                    </p>
+                  ) : (
+                    <div className="overflow-x-auto">
+                      <table className="min-w-full text-sm border border-gray-200 dark:border-gray-700">
+                        <thead>
+                          <tr>
+                            <th className="text-center py-2 px-3 border-b border-gray-200 dark:border-gray-700 pl-10">
+                              {language === 'en' ? 'Name' : 'اسم اللغز '}
+                            </th>
+                            <th className="text-center py-2 px-3 border-b border-gray-200 dark:border-gray-700">
+                              {language === 'en' ? 'Difficulty' : 'الصعوبة'}
+                            </th>
+                            <th className="text-center py-2 px-3 border-b border-gray-200 dark:border-gray-700">
+                              {language === 'en' ? 'Time' : 'الوقت'}
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {statistics.completedPuzzleAttempts && Object.keys(statistics.completedPuzzleAttempts).length > 0 ? (
+                            Object.entries(statistics.completedPuzzleAttempts || {}).flatMap(([id, difficulties], i) =>
+                              Object.entries(difficulties).map(([difficulty, attempts], j) => {
+                                const puzzle = allPuzzles.find(p => p.id.toString() === id);
+                                const minTime = attempts.reduce((min, curr) => curr.time < min.time ? curr : min, attempts[0]);
+                                const rowIndex = i + j;
+                                return (
+                                  <tr
+                                    key={id + difficulty}
+                                    className={rowIndex % 2 === 0
+                                      ? "bg-white dark:bg-gray-900"
+                                      : "bg-gray-100 dark:bg-gray-800"}
+                                  >
+                                    <td className="py-2 px-3 text-center">{puzzle ? `${puzzle.name} ${puzzle.year}` : '-'}</td>
+                                    <td className="py-2 px-3 text-center">{difficulty}</td>
+                                    <td className="py-2 px-3 text-center">
+                                      {typeof minTime === "number"
+                                        ? `${Math.floor(minTime / 60)}m ${minTime % 60}s`
+                                        : "-"}
+                                    </td>
+                                  </tr>
+                                );
+                              })
+                            )
+                          ) : (
+                            statistics.completedPuzzleIds.map((id, idx) => {
+                              const puzzle = allPuzzles.find(p => p.id.toString() === id);
+                              const puzzleDifficulty = statistics.completedPuzzleDifficulties?.[id];
+                              let minTime: number | undefined = undefined;
+                              if (
+                                statistics.completedPuzzleAttempts &&
+                                statistics.completedPuzzleAttempts[id] &&
+                                puzzleDifficulty &&
+                                statistics.completedPuzzleAttempts[id][puzzleDifficulty]
+                              ) {
+                                const attempts = statistics.completedPuzzleAttempts[id][puzzleDifficulty];
+                                minTime = attempts.reduce((min, curr) => curr.time < min.time ? curr : min, attempts[0])?.time;
+                              }
+                              return (
+                                <tr
+                                  key={id + (puzzleDifficulty || '')}
+                                  className={idx % 2 === 0
+                                    ? "bg-white dark:bg-gray-900"
+                                    : "bg-gray-100 dark:bg-gray-800"}
+                                >
+                                  <td className="py-2 px-3">{puzzle ? `${puzzle.name} ${puzzle.year}` : '-'}</td>
+                                  <td className="py-2 px-3">{puzzleDifficulty ? puzzleDifficulty : '-'}</td>
+                                  <td className="py-2 px-3">
+                                    {typeof minTime === "number"
+                                      ? `${Math.floor(minTime / 60)}m ${minTime % 60}s`
+                                      : "-"}
+                                  </td>
+                                </tr>
+                              );
+                            })
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+        </div>
+        <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800 mt-8">
+          <LeaderboardTable language={language} />
+        </div>
+      </div>
       {!user && (
         <>
           <div className="fixed inset-0 bg-black/50 z-40" />

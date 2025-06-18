@@ -17,14 +17,23 @@ export type PuzzlePiece = {
 export type PuzzleInfo = {
   id: string;
   name: string;
+  arName?: string;
   year: string;
+  arYear?: string;
   description?: string;
+  arDescription?: string;
   weight?: string;
+  arWeight?: string;
   dimensions?: string;
+  arDimensions?: string;
   shape?: string;
+  arShape?: string;
   composition?: string;
+  arComposition?: string;
   material?: string;
+  arMaterial?: string;
   diameter?: string;
+  arDiameter?: string;
   imageUrl: string;
 }
 

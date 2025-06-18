@@ -24,8 +24,8 @@ const Profile = () => {
   const { statistics, language } = useGame();
   const { toast } = useToast();
   const [userName, setUserName] = useState<string>("");
-const [isDialogOpen, setIsDialogOpen] = useState(false);
-const [newName, setNewName] = useState("");
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [newName, setNewName] = useState("");
 
   useEffect(() => {
     if (!user) {
@@ -114,101 +114,102 @@ const handleChangeName = async () => {
   
 
   return (
-    <div className="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
+    <div className="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto" dir={language === 'ar' ? 'rtl' : 'ltr'}>
       <Navbar />
-      <CardContent><div >
+      <CardContent>
+        <div>
           <button
             className="flex items-center space-x-2 text-primary hover:font-bold"
             onClick={() => navigate('/settings')}
           >
             <ArrowLeft size={20} />
-            <span>{language === 'en' ? 'Back to Settings' : 'العودة إلى الإعدادات'}</span>
+            <span>
+              {language === 'en' ? 'Back to Settings' : 'العودة إلى الإعدادات'}
+            </span>
           </button>
-        </div></CardContent>
-      {/* Profile content always rendered */}
+        </div>
+      </CardContent>
       <Card className="w-full max-w-3xl mx-auto mb-8 flex flex-col justify-center">
-        
-        <CardContent className=" ">
-        <CardHeader>
-          <CardTitle>Profile</CardTitle>
-          <CardDescription>Your game profile</CardDescription>
-        </CardHeader>
         <CardContent>
-          <div className=" space-y-8 ">
-        <div className="flex  justify-between">
-          <p className="text-xl font-semibold ">
-            Name: {userName || "Not set"}
-          </p>
-          <Button 
-            onClick={() => setIsDialogOpen(true)}
-            className="primary-button w-full sm:w-auto hover:text-gold hover:bg-black">
-            Change Name
-          </Button>
-        </div>
-        <div className="flex  justify-between ">
-          
-          <p className="text-xl font-semibold ">
-            Email: {user?.email}
-          </p>
-          <Button
-              onClick={() => user?.email && resetPassword(user.email)}
-              className="primary-button w-full sm:w-auto hover:text-gold hover:bg-black">
-            Reset Password
-          </Button>
-        </div>
-      
+          <CardHeader>
+            <CardTitle>
+              {language === 'en' ? 'Profile' : 'الملف الشخصي'}
+            </CardTitle>
+            <CardDescription>
+              {language === 'en' ? 'Your game profile' : 'ملفك الشخصي في اللعبة'}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-8">
+              <div className="flex justify-between">
+                <p className="text-xl font-semibold">
+                  {language === 'en' ? 'Name:' : 'الاسم:'} {userName || (language === 'en' ? "Not set" : "غير محدد")}
+                </p>
+                <Button
+                  onClick={() => setIsDialogOpen(true)}
+                  className="primary-button w-full sm:w-auto hover:text-gold hover:bg-black"
+                >
+                  {language === 'en' ? 'Change Name' : 'تغيير الاسم'}
+                </Button>
+              </div>
+              <div className="flex justify-between">
+                <p className="text-xl font-semibold">
+                  {language === 'en' ? 'Email:' : 'البريد الإلكتروني:'} {user?.email}
+                </p>
+                <Button
+                  onClick={() => user?.email && resetPassword(user.email)}
+                  className="primary-button w-full sm:w-auto hover:text-gold hover:bg-black"
+                >
+                  {language === 'en' ? 'Reset Password' : 'إعادة تعيين كلمة المرور'}
+                </Button>
+              </div>
             </div>
-           
-         
-          <Separator className="my-4" />
-        
-        </CardContent>
-        <CardFooter className="flex justify-center">
-          <Button 
-             onClick={logOut}
-             className="primary-button w-full sm:w-auto hover:text-gold hover:bg-black">
-             Sign Out
-          </Button>
-        </CardFooter>
+            <Separator className="my-4" />
+          </CardContent>
+          <CardFooter className="flex justify-center">
+            <Button
+              onClick={logOut}
+              className="primary-button w-full sm:w-auto hover:text-gold hover:bg-black"
+            >
+              {language === 'en' ? 'Sign Out' : 'تسجيل الخروج'}
+            </Button>
+          </CardFooter>
         </CardContent>
       </Card>
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-  {/* <DialogTrigger asChild>
-    <Button className="primary-button w-full sm:w-auto hover:text-gold hover:bg-black">
-      Change Name
-    </Button>
-  </DialogTrigger> */}
-  <DialogContent className="sm:max-w-[425px]">
-    <DialogHeader>
-      <DialogTitle>Change Name</DialogTitle>
-    </DialogHeader>
-    <div className="grid gap-4 py-4">
-      <div className="grid grid-cols-4 items-center gap-4">
-        <Input
-          id="name"
-          className="col-span-4"
-          value={newName}
-          onChange={(e) => setNewName(e.target.value)}
-          placeholder="Enter your new name"
-        />
-      </div>
-    </div>
-    <DialogFooter>
-      <Button 
-        onClick={() => setIsDialogOpen(false)} 
-        variant="outline"
-      >
-        Cancel
-      </Button>
-      <Button 
-        onClick={handleChangeName}
-        disabled={!newName}
-      >
-        Save Changes
-      </Button>
-    </DialogFooter>
-  </DialogContent>
-</Dialog>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>
+              {language === 'en' ? 'Change Name' : 'تغيير الاسم'}
+            </DialogTitle>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Input
+                id="name"
+                className="col-span-4"
+                value={newName}
+                onChange={(e) => setNewName(e.target.value)}
+                placeholder={language === 'en' ? "Enter your new name" : "أدخل اسمك الجديد"}
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button
+              onClick={() => setIsDialogOpen(false)}
+              variant="outline"
+            >
+              {language === 'en' ? 'Cancel' : 'إلغاء'}
+            </Button>
+            <Button
+              onClick={handleChangeName}
+              disabled={!newName}
+            >
+              {language === 'en' ? 'Save Changes' : 'حفظ التغييرات'}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
