@@ -4,6 +4,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { Settings, Home, BarChart2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useGame } from '@/context/GameContext';
+import { playTouchSound } from '@/utils/audioUtils';
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -39,7 +40,7 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         <div 
           className="flex items-center space-x-2 cursor-pointer"
-          onClick={() => navigate('/')}
+          onClick={() => { playTouchSound();navigate('/')}}
         >
           <span className="text-2xl font-bold text-primary">LB Lira</span>
           <span className="text-gold text-2xl font-bold">Puzzle</span>
@@ -50,19 +51,19 @@ const Navbar = () => {
             icon={<Home size={20} />} 
             label={language === 'en' ? 'Home' : 'الرئيسية'} 
             active={isActive('/')} 
-            onClick={() => navigate('/')} 
+            onClick={() => { playTouchSound();navigate('/')} }
           />
           <NavbarItem 
             icon={<BarChart2 size={20} />} 
             label={language === 'en' ? 'Statistics' : 'الإحصائيات'} 
             active={isActive('/statistics')} 
-            onClick={() => navigate('/statistics')} 
+            onClick={() => { playTouchSound();navigate('/statistics')} }
           />
           <NavbarItem 
             icon={<Settings size={20} />} 
             label={language === 'en' ? 'Settings' : 'الإعدادات'} 
             active={isActive('/settings')} 
-            onClick={() => navigate('/settings')} 
+            onClick={() => { playTouchSound();navigate('/settings')} }
           />
         </div>
       </div>

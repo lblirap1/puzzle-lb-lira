@@ -16,6 +16,7 @@ import { fetchUserStatistics, saveUserStatistics } from "@/services/statisticsSe
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { db } from '@/config/firebase';
 import { solvePuzzle } from '@/utils/slidePuzzleSolver'; // import the solver
+import withTranslation from '@/hoc/withTranslation';
 
 const placeholderPuzzle: PuzzleInfo = {
   id: '1',
@@ -28,7 +29,7 @@ const placeholderPuzzle: PuzzleInfo = {
   imageUrl: 'https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=800&h=800',
 };
 
-const GamePage = () => {
+const GamePage = ({ t }: { t: (key: string) => string }) => {
   const location = useLocation();
   const puzzleFromNav = location.state?.puzzle;
 
@@ -195,27 +196,27 @@ const GamePage = () => {
                 <div >
                     <button
                       className= "flex items-center space-x-2 text-primary hover:font-bold flex items-center space-x-2"
-                      onClick={() => navigate('/')}
+                      onClick={() => {playTouchSound(); navigate('/')}}
                     >
                       <ArrowLeft size={20} />
-                      <span>{language === 'en' ? 'Back ' : 'العودة '}</span>
+                      <span>{t('back')}</span>
                     </button>
                   </div>
                   <Button 
                     variant="outline"
                     className="flex items-center space-x-2"
-                    onClick={handleResetGame}
+                    onClick={() => { playTouchSound(); handleResetGame(); }}
                   >
                     <RotateCcw size={18} />
-                    <span>{language === 'en' ? 'Reset Puzzle' : 'إعادة ضبط اللغز'}</span>
+                    <span>{t('resetPuzzle')}</span>
                   </Button>
                   {gameActive && <Timer className="animate-fade-in" />}
                   <Button
                     size="icon"
                     variant="outline"
                     className="rounded-full bg-white/70 dark:bg-gray-800/70 hover:bg-white dark:hover:bg-gray-800"
-                    onClick={() => puzzleGridRef.current?.aiHelp()}
-                    title={language === 'en' ? 'AI Help' : 'مساعدة الذكاء الاصطناعي'}
+                    onClick={() => { playTouchSound();puzzleGridRef.current?.aiHelp()}}
+                    title={t('aiHelp')}
                   >
                     <Lightbulb className="h-5 w-5 text-amber-500" />
                   </Button>
@@ -232,21 +233,21 @@ const GamePage = () => {
                 <Button 
                   variant="default"
                   className="flex items-center space-x-2 bg-primary hover:bg-white hover:text-black hover:font-heavy"
-                  onClick={handleStartGame}
+                  onClick={() => { playTouchSound(); handleStartGame(); }}
                 >
                   <Play size={18} fill='#ffd700' stroke='#ffd700'/>
-                  <span>{language === 'en' ? 'Start Puzzle' : 'ابدأ اللعب'}</span>
+                  <span>{t('startPuzzle')}</span>
                 </Button>
               </div>
               <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800 " dir={language === 'ar' ? 'rtl' : 'ltr'}>
                 <h3 className="text-xl font-semibold mb-4 text-center">
-                  {language === 'en' ? 'Currency Details' : 'تفاصيل العملة'}
+                  {t('currencyDetails')}
                 </h3>
                 <div className="space-y-3 text-sm">
                   {currentPuzzle?.material && (
                     <div className="flex justify-between">
                       <span className="text-gray-500">
-                        {language === 'en' ? 'Material' : 'المادة'}:
+                        {t('material')}:
                       </span>
                       <span className="font-medium">
                         {language === 'ar'
@@ -258,7 +259,7 @@ const GamePage = () => {
                   {currentPuzzle?.diameter && (
                     <div className="flex justify-between">
                       <span className="text-gray-500">
-                        {language === 'en' ? 'Diameter' : 'القطر'}:
+                        {t('diameter')}:
                       </span>
                       <span className="font-medium">
                         {language === 'ar'
@@ -270,7 +271,7 @@ const GamePage = () => {
                   {currentPuzzle?.dimensions && (
                     <div className="flex justify-between">
                       <span className="text-gray-500">
-                        {language === 'en' ? 'Dimensions' : 'الأبعاد'}:
+                        {t('dimensions')}:
                       </span>
                       <span className="font-medium">
                         {language === 'ar'
@@ -282,7 +283,7 @@ const GamePage = () => {
                   {currentPuzzle?.weight && (
                     <div className="flex justify-between">
                       <span className="text-gray-500">
-                        {language === 'en' ? 'Weight' : 'الوزن'}:
+                        {t('weight')}:
                       </span>
                       <span className="font-medium">
                         {language === 'ar'
@@ -294,7 +295,7 @@ const GamePage = () => {
                   {currentPuzzle?.description && (
                     <div className="flex justify-between">
                       <span className="text-gray-500">
-                        {language === 'en' ? 'Description' : 'الوصف'}:
+                        {t('description')}:
                       </span>
                       <span className="font-medium" >
                         {language === 'ar'
@@ -306,7 +307,7 @@ const GamePage = () => {
                   {currentPuzzle?.shape && (
                     <div className="flex justify-between">
                       <span className="text-gray-500">
-                        {language === 'en' ? 'Shape' : 'الشكل'}:
+                        {t('shape')}:
                       </span>
                       <span className="font-medium">
                         {language === 'ar'
@@ -318,7 +319,7 @@ const GamePage = () => {
                   {currentPuzzle?.composition && (
                     <div className="flex justify-between">
                       <span className="text-gray-500">
-                        {language === 'en' ? 'Composition' : 'التكوين'}:
+                        {t('composition')}:
                       </span>
                       <span className="font-medium">
                         {language === 'ar'
@@ -338,12 +339,10 @@ const GamePage = () => {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-center text-2xl">
-              {language === 'en' ? 'Puzzle Completed!' : 'اكتمل اللغز!'}
+              {t('puzzleCompleted')}
             </DialogTitle>
             <DialogDescription className="text-center">
-              {language === 'en' 
-                ? 'Congratulations on completing this puzzle!' 
-                : 'تهانينا على إكمال هذا اللغز!'}
+              {t('congratulations')}
             </DialogDescription>
           </DialogHeader>
           
@@ -357,7 +356,7 @@ const GamePage = () => {
           
           <DialogFooter className="sm:justify-center">
             <Button className="gold-button" onClick={handleNextPuzzle}>
-              {language === 'en' ? 'Continue' : 'استمر'}
+              {t('continue')}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -366,4 +365,4 @@ const GamePage = () => {
   );
 };
 
-export default GamePage;
+export default withTranslation(GamePage);

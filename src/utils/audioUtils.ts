@@ -2,7 +2,16 @@
 // Audio utilities for managing game sounds
 let backgroundMusic: HTMLAudioElement | null = null;
 let isMusicEnabled = true;
+let isSoundEnabled = true;
 
+try {
+  const storedSoundPref = localStorage.getItem('soundEnabled');
+  if (storedSoundPref !== null) {
+    isSoundEnabled = storedSoundPref === 'true';
+  }
+} catch (error) {
+  console.log('Error accessing localStorage for soundEnabled:', error);
+}
 // Check local storage for user preferences
 try {
   const storedPreference = localStorage.getItem('musicEnabled');
@@ -26,10 +35,9 @@ const isAudioSupported = (): boolean => {
 };
 
 export const playClickSound = () => {
-  if (!isAudioSupported()) {
+  if (!isAudioSupported() || !isSoundEnabled) {
     return;
   }
-  
   try {
     const audio = new Audio('/sounds/click.mp3');
     audio.volume = 0.5;
@@ -41,8 +49,16 @@ export const playClickSound = () => {
   }
 };
 
-// Alias for playClickSound to match usage in other files
 export const playTouchSound = playClickSound;
+
+export const setSoundEnabled = (enabled: boolean) => {
+  isSoundEnabled = enabled;
+  try {
+    localStorage.setItem('soundEnabled', enabled.toString());
+  } catch (error) {
+    console.log('Error saving soundEnabled to localStorage:', error);
+  }
+};
 
 export const startBackgroundMusic = () => {
   if (!isAudioSupported() || !isMusicEnabled) {

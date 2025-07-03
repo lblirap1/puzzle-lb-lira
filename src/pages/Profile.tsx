@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
 import { formatDistanceToNow } from "date-fns";
 import { ArrowLeft } from "lucide-react";
-import { GameProvider, useGame } from '@/context/GameContext';
+import { useGame } from '@/context/GameContext';
 import Navbar from '@/components/Navbar';
 import { doc, setDoc, getDoc, updateDoc } from "firebase/firestore";
 import { db } from "@/config/firebase";
@@ -16,9 +16,10 @@ import { updateProfile } from "firebase/auth";
 import { useToast } from "@/components/ui/use-toast";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { playTouchSound } from '@/utils/audioUtils';
+import withTranslation from '@/hoc/withTranslation';
 
-
-const Profile = () => {
+const Profile = ({ t }: { t: (key: string) => string }) => {
   const { user, signInWithGoogle, logOut , resetPassword } = useAuth();
   const navigate = useNavigate();
   const { statistics, language } = useGame();
@@ -120,11 +121,11 @@ const handleChangeName = async () => {
         <div>
           <button
             className="flex items-center space-x-2 text-primary hover:font-bold"
-            onClick={() => navigate('/settings')}
+            onClick={() =>{playTouchSound(); navigate('/settings')}}
           >
             <ArrowLeft size={20} />
             <span>
-              {language === 'en' ? 'Back to Settings' : 'العودة إلى الإعدادات'}
+              {t('backToSettings')}
             </span>
           </button>
         </div>
@@ -133,34 +134,34 @@ const handleChangeName = async () => {
         <CardContent>
           <CardHeader>
             <CardTitle>
-              {language === 'en' ? 'Profile' : 'الملف الشخصي'}
+              {t('profile')}
             </CardTitle>
             <CardDescription>
-              {language === 'en' ? 'Your game profile' : 'ملفك الشخصي في اللعبة'}
+              {t('yourGameProfile')}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-8">
               <div className="flex justify-between">
                 <p className="text-xl font-semibold">
-                  {language === 'en' ? 'Name:' : 'الاسم:'} {userName || (language === 'en' ? "Not set" : "غير محدد")}
+                  {t('name')}: {userName || t('notSet')}
                 </p>
                 <Button
-                  onClick={() => setIsDialogOpen(true)}
+                  onClick={() =>{playTouchSound(); setIsDialogOpen(true)}}
                   className="primary-button w-full sm:w-auto hover:text-gold hover:bg-black"
                 >
-                  {language === 'en' ? 'Change Name' : 'تغيير الاسم'}
+                  {t('changeName')}
                 </Button>
               </div>
               <div className="flex justify-between">
                 <p className="text-xl font-semibold">
-                  {language === 'en' ? 'Email:' : 'البريد الإلكتروني:'} {user?.email}
+                  {t('email')}: {user?.email}
                 </p>
                 <Button
-                  onClick={() => user?.email && resetPassword(user.email)}
+                  onClick={() =>{playTouchSound(); user?.email && resetPassword(user.email)}}
                   className="primary-button w-full sm:w-auto hover:text-gold hover:bg-black"
                 >
-                  {language === 'en' ? 'Reset Password' : 'إعادة تعيين كلمة المرور'}
+                  {t('resetPassword')}
                 </Button>
               </div>
             </div>
@@ -168,10 +169,10 @@ const handleChangeName = async () => {
           </CardContent>
           <CardFooter className="flex justify-center">
             <Button
-              onClick={logOut}
+              onClick={() => { playTouchSound(); logOut(); }}
               className="primary-button w-full sm:w-auto hover:text-gold hover:bg-black"
             >
-              {language === 'en' ? 'Sign Out' : 'تسجيل الخروج'}
+              {t('signOut')}
             </Button>
           </CardFooter>
         </CardContent>
@@ -180,7 +181,7 @@ const handleChangeName = async () => {
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
             <DialogTitle>
-              {language === 'en' ? 'Change Name' : 'تغيير الاسم'}
+              {t('changeName')}
             </DialogTitle>
           </DialogHeader>
           <div className="grid gap-4 py-4">
@@ -190,22 +191,22 @@ const handleChangeName = async () => {
                 className="col-span-4"
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                placeholder={language === 'en' ? "Enter your new name" : "أدخل اسمك الجديد"}
+                placeholder={t('enterNewName')}
               />
             </div>
           </div>
           <DialogFooter>
             <Button
-              onClick={() => setIsDialogOpen(false)}
+              onClick={() =>{playTouchSound(); setIsDialogOpen(false)}}
               variant="outline"
             >
-              {language === 'en' ? 'Cancel' : 'إلغاء'}
+              {t('cancel')}
             </Button>
             <Button
-              onClick={handleChangeName}
+              onClick={() => { playTouchSound(); handleChangeName(); }}
               disabled={!newName}
             >
-              {language === 'en' ? 'Save Changes' : 'حفظ التغييرات'}
+              {t('saveChanges')}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -214,4 +215,4 @@ const handleChangeName = async () => {
   );
 };
 
-export default Profile;
+export default withTranslation(Profile);

@@ -9,8 +9,9 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/context/AuthContext';
 import { playTouchSound } from '@/utils/audioUtils';
+import withTranslation from '@/hoc/withTranslation';
 
-const Auth = () => {
+const Auth = ({ t }: { t: (key: string) => string }) => {
   const navigate = useNavigate();
   const { signIn, signUp, resetPassword, signInWithGoogle, signInWithFacebook } = useAuth();
   
@@ -112,28 +113,28 @@ const Auth = () => {
           }}
         >
           <ArrowLeft size={20} />
-          <span>Back</span>
+          <span>{t('back')}</span>
         </Button>
       </div>
       
       {showForgotPassword ? (
         <Card className="w-full max-w-md shadow-lg">
           <CardHeader>
-            <CardTitle>Reset Password</CardTitle>
+            <CardTitle>{t('resetPassword')}</CardTitle>
             <CardDescription>
-              Enter your email to receive a password reset link
+              {t('enterEmailToReset')}
             </CardDescription>
           </CardHeader>
           <form onSubmit={handleResetPassword}>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="reset-email">Email</Label>
+                <Label htmlFor="reset-email">{t('email')}</Label>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" size={18} />
                   <Input
                     id="reset-email"
                     type="email"
-                    placeholder="Enter your email"
+                    placeholder={t('enterYourEmail')}
                     className="pl-10"
                     value={resetEmail}
                     onChange={(e) => setResetEmail(e.target.value)}
@@ -143,8 +144,8 @@ const Auth = () => {
               </div>
             </CardContent>
             <CardFooter className="flex-col space-y-4">
-              <Button type="submit" className="w-full" disabled={loading}>
-                {loading ? 'Sending...' : 'Send Reset Link'}
+              <Button type="submit" className="w-full" disabled={loading} onClick={playTouchSound}>
+                {loading ? t('sending') : t('sendResetLink')}
               </Button>
               <Button
                 type="button"
@@ -155,34 +156,41 @@ const Auth = () => {
                   setShowForgotPassword(false);
                 }}
               >
-                Back to Sign In
+                {t('backToSignIn')}
               </Button>
             </CardFooter>
           </form>
         </Card>
       ) : (
         <Card className="w-full max-w-md shadow-lg">
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full ">
+          <Tabs
+  value={activeTab}
+  onValueChange={(val) => {
+    playTouchSound();
+    setActiveTab(val);
+  }}
+  className="w-full "
+>
             <TabsList className="grid w-full grid-cols-2 ">
-              <TabsTrigger value="signin" onClick={() => playTouchSound()}>Sign In</TabsTrigger>
-              <TabsTrigger value="signup" onClick={() => playTouchSound()}>Sign Up</TabsTrigger>
+              <TabsTrigger value="signin" >{t('signIn')}</TabsTrigger>
+              <TabsTrigger value="signup" >{t('signUp')}</TabsTrigger>
             </TabsList>
             
             <TabsContent value="signin">
               <form onSubmit={handleSignIn}>
                 <CardHeader>
-                  <CardTitle>Welcome Back</CardTitle>
-                  <CardDescription>Sign in to your account to continue</CardDescription>
+                  <CardTitle>{t('welcomeBack')}</CardTitle>
+                  <CardDescription>{t('signInToContinue')}</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="email">Email</Label>
+                    <Label htmlFor="email">{t('email')}</Label>
                     <div className="relative">
                       <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" size={18} />
                       <Input
                         id="email"
                         type="email"
-                        placeholder="Enter your email"
+                        placeholder={t('enterYourEmail')}
                         className="pl-10"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
@@ -193,7 +201,7 @@ const Auth = () => {
                   
                   <div className="space-y-2">
                     <div className="flex justify-between">
-                      <Label htmlFor="password">Password</Label>
+                      <Label htmlFor="password">{t('password')}</Label>
                       <Button
                         type="button"
                         variant="link"
@@ -203,7 +211,7 @@ const Auth = () => {
                           setShowForgotPassword(true);
                         }}
                       >
-                        Forgot Password?
+                        {t('forgotPassword')}
                       </Button>
                     </div>
                     <div className="relative">
@@ -211,7 +219,7 @@ const Auth = () => {
                       <Input
                         id="password"
                         type={showPassword ? "text" : "password"}
-                        placeholder="Enter your password"
+                        placeholder={t('enterYourPassword')}
                         className="pl-10"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
@@ -231,40 +239,33 @@ const Auth = () => {
                       </Button>
                     </div>
                   </div>
-                  
-                  <Button type="submit" className="primary-button w-full  hover:text-gold hover:bg-black" disabled={loading}>
-                    {loading ? 'Signing In...' : 'Sign In'}
+                  <Button
+                    type="submit"
+                    className="primary-button w-full  hover:text-gold hover:bg-black"
+                    disabled={loading}
+                    onClick={playTouchSound}
+                  >
+                    {loading ? t('signingIn') : t('signIn')}
                   </Button>
-                  
                   <div className="relative flex items-center justify-center">
                     <div className="absolute inset-0 flex items-center">
                       <div className="w-full border-t border-gray-300 dark:border-gray-600"></div>
                     </div>
                     <div className="relative bg-white dark:bg-gray-900 px-4 text-sm text-gray-500">
-                      or continue with
+                      {t('orContinueWith')}
                     </div>
                   </div>
-                  
                   <div className="flex justify-center">
                     <div className="grid grid-cols-1 gap-2 w-full">
                       <Button
                         type="button"
                         variant="outline"
-                        onClick={handleSignInWithGoogle}
+                        onClick={() => { playTouchSound(); handleSignInWithGoogle(); }}
                         className="flex items-center justify-center gap-4 w-full hover:border-gold hover:bg-black hover:text-gold"
                       >
                         <FcGoogle size={20} />
-                        Google
+                        {t('google')}
                       </Button>
-                      {/* <Button
-                        type="button"
-                        variant="outline"
-                        onClick={handleSignInWithFacebook}
-                        className="flex items-center justify-center gap-2"
-                      >
-                        <Facebook size={20} className="text-blue-600" />
-                        Facebook
-                      </Button> */}
                     </div>
                   </div>
                 </CardContent>
@@ -274,18 +275,18 @@ const Auth = () => {
             <TabsContent value="signup">
               <form onSubmit={handleSignUp}>
                 <CardHeader>
-                  <CardTitle>Create Account</CardTitle>
-                  <CardDescription>Sign up to get started with our app</CardDescription>
+                  <CardTitle>{t('createAccount')}</CardTitle>
+                  <CardDescription>{t('signUpToGetStarted')}</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="signup-name">Name</Label>
+                    <Label htmlFor="signup-name">{t('name')}</Label>
                     <div className="relative">
                       <User className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" size={18} />
                       <Input
                         id="signup-name"
                         type="text"
-                        placeholder="Enter your name"
+                        placeholder={t('enterYourName')}
                         className="pl-10"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
@@ -294,13 +295,13 @@ const Auth = () => {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="signup-email">Email</Label>
+                    <Label htmlFor="signup-email">{t('email')}</Label>
                     <div className="relative">
                       <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" size={18} />
                       <Input
                         id="signup-email"
                         type="email"
-                        placeholder="Enter your email"
+                        placeholder={t('enterYourEmail')}
                         className="pl-10"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
@@ -309,13 +310,13 @@ const Auth = () => {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="signup-password">Password</Label>
+                    <Label htmlFor="signup-password">{t('password')}</Label>
                     <div className="relative">
                       <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" size={18} />
                       <Input
                         id="signup-password"
                         type={showPassword ? "text" : "password"}
-                        placeholder="Create a password"
+                        placeholder={t('createPassword')}
                         className="pl-10"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
@@ -336,13 +337,13 @@ const Auth = () => {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="confirm-password">Confirm Password</Label>
+                    <Label htmlFor="confirm-password">{t('confirmPassword')}</Label>
                     <div className="relative">
                       <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" size={18} />
                       <Input
                         id="confirm-password"
                         type={showPassword ? "text" : "password"}
-                        placeholder="Confirm your password"
+                        placeholder={t('confirmYourPassword')}
                         className="pl-10"
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
@@ -350,22 +351,24 @@ const Auth = () => {
                       />
                     </div>
                     {password !== confirmPassword && confirmPassword && (
-                      <p className="text-sm text-red-500">Passwords do not match</p>
+                      <p className="text-sm text-red-500">{t('passwordsDoNotMatch')}</p>
                     )}
                   </div>
                   <Button 
                     type="submit" 
                     className="primary-button w-full  hover:text-gold hover:bg-black" 
+                    onClick={
+                          playTouchSound }
                     disabled={loading || (password !== confirmPassword && !!confirmPassword)}
                   >
-                    {loading ? 'Signing Up...' : 'Sign Up'}
+                    {loading ? t('signingUp') : t('signUp')}
                   </Button>
                   <div className="relative flex items-center justify-center">
                     <div className="absolute inset-0 flex items-center">
                       <div className="w-full border-t border-gray-300 dark:border-gray-600"></div>
                     </div>
                     <div className="relative bg-white dark:bg-gray-900 px-4 text-sm text-gray-500">
-                      or continue with
+                      {t('orContinueWith')}
                     </div>
                   </div>
                   <div className="flex justify-center">
@@ -373,22 +376,13 @@ const Auth = () => {
                       <Button
                         type="button"
                         variant="outline"
-                        onClick={handleSignInWithGoogle}
+                        onClick={() => { playTouchSound(); handleSignInWithGoogle(); }}
                         className="flex items-center justify-center gap-4 w-full hover:border-gold hover:bg-black hover:text-gold"
                         style={{ minWidth: 0 }}
                       >
                         <FcGoogle size={28} />
                         Google
                       </Button>
-                      {/* <Button
-                        type="button"
-                        variant="outline"
-                        onClick={handleSignInWithFacebook}
-                        className="flex items-center justify-center gap-2"
-                      >
-                        <Facebook size={20} className="text-blue-600" />
-                        Facebook
-                      </Button> */}
                     </div>
                   </div>
                 </CardContent>
@@ -401,4 +395,5 @@ const Auth = () => {
   );
 };
 
-export default Auth;
+// export default Auth;
+export default withTranslation(Auth);

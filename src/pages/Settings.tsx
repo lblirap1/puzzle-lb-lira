@@ -1,17 +1,16 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Volume2, VolumeX, Bell, BellOff, Mail, Languages, Info, User, TvMinimalPlay } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
-import { GameProvider, useGame } from '@/context/GameContext';
+import { useGame } from '@/context/GameContext';
 import { cn } from '@/lib/utils';
 import { playTouchSound } from '@/utils/audioUtils';
 import TutorialDialog from '@/components/TutorialDialog';
+import withTranslation from '@/hoc/withTranslation';
 
-import { useState } from 'react';
-
-const SettingsPage = () => {
+const SettingsPage = ({ t }: { t: (key: string) => string }) => {
   const navigate = useNavigate();
   const { 
     soundEnabled, 
@@ -23,41 +22,6 @@ const SettingsPage = () => {
   } = useGame();
 
   const [showTutorial, setShowTutorial] = useState(false);
-
-  
-  // Translations
-  const translations = {
-    settings: language === 'en' ? 'Settings' : 'الإعدادات',
-    backToHome: language === 'en' ? 'Back to Home' : 'العودة إلى الرئيسية',
-    sound: language === 'en' ? 'Sound Effects' : 'المؤثرات الصوتية',
-    music: language === 'en' ? 'Background Music' : 'الموسيقى الخلفية',
-    notifications: language === 'en' ? 'Notifications' : 'الإشعارات',
-    language: language === 'en' ? 'Language' : ' اللغة',
-    chooseLanguage: language === 'en' ? 'Choose the Language' : 'اختر اللغة',
-    english: language === 'en' ? 'English' : 'الإنجليزية',
-    arabic: language === 'en' ? 'Arabic' : 'العربية',
-    about: language === 'en' ? 'About' : 'حول',
-    aboutDescription: language === 'en'
-      ? 'LB Lira Puzzle is an educational game featuring Lebanese currency. Solve sliding puzzles to discover the rich history of Lebanese banknotes and coins.'
-      : 'لغز الليرة اللبنانية هو لعبة تعليمية تعرض العملة اللبنانية. حل ألغاز الانزلاق لاكتشاف التاريخ الغني للأوراق النقدية والعملات المعدنية اللبنانية.',
-    contact: language === 'en' ? 'Contact Us' : 'اتصل بنا',
-    contactDescription: language === 'en'
-      ? 'Have questions or feedback? Reach out to us via email.'
-      : 'هل لديك أسئلة أو ملاحظات؟ تواصل معنا عبر البريد الإلكتروني.',
-    emailUs: language === 'en' ? 'Email Us' : 'راسلنا',
-    profile: language === 'en' ? 'Profile' : 'الملف الشخصي',
-    viewProfile: language === 'en' ? 'View Profile' : 'عرض الملف الشخصي',
-    editProfile: language === 'en' ? 'Edit your profile ' : 'تعديل الملف الشخصي الخاص بك',
-    Tutorial: language === 'en' ? 'Tutorial' : 'الشرح',
-    aboutTutorial: language === 'en' ? 'Learn how to play the game and solve puzzles' : 'تعلم كيفية لعب اللعبة وحل الألغاز',
-    Tutorialtext: language === 'en'
-      ? `1. Select a puzzle from our collection of Lebanese lira notes
-  2. Slide the tiles to rearrange them into the correct order
-  3. Complete the puzzle as quickly as possible to earn a higher score!`
-      : `١. اختر لغزًا من مجموعتنا من أوراق الليرة اللبنانية
-  ٢. حرّك القطع لإعادة ترتيبها بالترتيب الصحيح
-  ٣. أكمل اللغز بأسرع وقت ممكن لتحصل على نتيجة أعلى!`,
-  };
 
   const handleEmailClick = () => {
     playTouchSound();
@@ -86,34 +50,34 @@ const SettingsPage = () => {
             }}
           >
             <ArrowLeft size={20} />
-            <span>{translations.backToHome}</span>
+            <span>{t('backToHome')}</span>
           </button>
         </div>
         
-        <h1 className="text-3xl font-bold mb-8 text-center">{translations.settings}</h1>
+        <h1 className="text-3xl font-bold mb-8 text-center">{t('settings')}</h1>
         
         <div className="space-y-6">
           {/* Profile Button Section */}
           <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800">
             <div className="flex items-center space-x-3 mb-4">
               <User className="text-primary" size={22} />
-              <h2 className="text-xl font-semibold">{translations.profile}</h2>
+              <h2 className="text-xl font-semibold">{t('profile')}</h2>
             </div>
             
             <p className="text-gray-600 dark:text-gray-300 mb-6">
-              {translations.editProfile}
+              {t('editProfile')}
             </p>
             
             <Button 
               className="primary-button w-full sm:w-auto hover:text-gold hover:bg-black"
               onClick={handleProfileClick}
             >
-              {translations.viewProfile}
+              {t('viewProfile')}
             </Button>
           </div>
           
           <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800">
-            <h2 className="text-xl font-semibold mb-6">{translations.sound}</h2>
+            <h2 className="text-xl font-semibold mb-6">{t('sound')}</h2>
             
             <div className="space-y-6">
               <div className="flex items-center justify-between">
@@ -123,7 +87,7 @@ const SettingsPage = () => {
                   ) : (
                     <VolumeX className="text-muted-foreground" size={22} />
                   )}
-                  <span>{translations.sound}</span>
+                  <span>{t('sound')}</span>
                 </div>
                 <Switch 
                   checked={soundEnabled} 
@@ -141,7 +105,7 @@ const SettingsPage = () => {
                   ) : (
                     <BellOff className="text-muted-foreground" size={22} />
                   )}
-                  <span>{translations.music}</span>
+                  <span>{t('music')}</span>
                 </div>
                 <Switch 
                   checked={musicEnabled} 
@@ -155,11 +119,11 @@ const SettingsPage = () => {
           </div>
           
           <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800">
-            <h2 className="text-xl font-semibold mb-6">{translations.language}</h2>
+            <h2 className="text-xl font-semibold mb-6">{t('language')}</h2>
             
             <div className="flex items-center space-x-3 mb-4">
               <Languages className="text-primary" size={22} />
-              <span>{translations.chooseLanguage}</span>
+              <span>{t('chooseLanguage')}</span>
             </div>
             
             <div className="grid grid-cols-2 gap-3">
@@ -175,7 +139,7 @@ const SettingsPage = () => {
                   setLanguage('en');
                 }}
               >
-                {translations.english}
+                {t('english')}
               </button>
               
               <button
@@ -190,7 +154,7 @@ const SettingsPage = () => {
                   setLanguage('ar');
                 }}
               >
-                {translations.arabic}
+                {t('arabic')}
               </button>
             </div>
           </div>
@@ -198,20 +162,20 @@ const SettingsPage = () => {
           <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800">
             <div className="flex items-center space-x-3 mb-4">
               <Info className="text-primary" size={22} />
-              <h2 className="text-xl font-semibold">{translations.about}</h2>
+              <h2 className="text-xl font-semibold">{t('about')}</h2>
             </div>
             
             <p className="text-gray-600 dark:text-gray-300 mb-6">
-              {translations.aboutDescription}
+              {t('aboutDescription')}
             </p>
             <div>
               <div className="flex items-center space-x-3 mb-4">
               <TvMinimalPlay  className="text-primary" size={22} />
-              <h2 className="text-xl font-semibold">{translations.Tutorial}</h2>
+              <h2 className="text-xl font-semibold">{t('Tutorial')}</h2>
             </div>
             
             <p className="text-gray-600 dark:text-gray-300 mb-6">
-              {translations.aboutTutorial}
+              {t('aboutTutorial')}
             </p>
               <Button
                 className="primary-button hover:text-gold hover:bg-black mb-4"
@@ -221,24 +185,24 @@ const SettingsPage = () => {
                   setShowTutorial(true);
                 }}
               >
-                {language === 'en' ? 'Show Tutorial' : 'عرض الشرح'}
+                {t('showTutorial')}
               </Button>
               <TutorialDialog open={showTutorial} onOpenChange={setShowTutorial} />
             </div>
             <div className="flex items-center space-x-3 mb-4">
               <Mail className="text-primary" size={22} />
-              <h3 className="text-lg font-medium">{translations.contact}</h3>
+              <h3 className="text-lg font-medium">{t('contact')}</h3>
             </div>
             
             <p className="text-gray-600 dark:text-gray-300 mb-4">
-              {translations.contactDescription}
+              {t('contactDescription')}
             </p>
             
             <Button 
               className="primary-button hover:text-gold hover:bg-black"
               onClick={handleEmailClick}
             >
-              {translations.emailUs}
+              {t('emailUs')}
             </Button>
           </div>
         </div>
@@ -247,12 +211,4 @@ const SettingsPage = () => {
   );
 };
 
-// const Settings = () => {
-//   return (
-//     <GameProvider>
-//       <SettingsPage />
-//     </GameProvider>
-//   );
-// };
-
-export default SettingsPage;
+export default withTranslation(SettingsPage);

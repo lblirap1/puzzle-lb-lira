@@ -14,6 +14,7 @@ import { getUserStats, getAllGameProgress, deleteGameProgress } from "@/services
 import { Button } from "@/components/ui/button";
 import { formatDistanceToNow } from "date-fns";
 import  LeaderboardTable  from "@/components/leaderboard";
+import withTranslation from '@/hoc/withTranslation';
 
 const defaultStatistics = {
   totalPuzzlesPlayed: 0,
@@ -25,7 +26,7 @@ const defaultStatistics = {
   completedPuzzleIds: [],
 };
 
-const StatisticsPage = () => {
+const StatisticsPage = ({ t }: { t: (key: string) => string }) => {
   const navigate = useNavigate();
   const { statistics, language, setStatistics } = useGame();
   const { user, loading } = useAuth();
@@ -146,33 +147,33 @@ const playedPercentage = allPuzzles.length > 0
             onClick={() => { playTouchSound(); navigate('/');}}
           >
             <ArrowLeft size={20} />
-            <span>{language === 'en' ? 'Back to Home' : 'العودة إلى الرئيسية'}</span>
+            <span>{t('backToHome')}</span>
           </button>
         </div>
         
         <h1 className="text-3xl font-bold mb-8 text-center">
-          {language === 'en' ? 'Your Statistics' : 'إحصائياتك'}
+          {t('yourStatistics')}
         </h1>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
           <StatCard
             icon={<PieChart size={24} className="text-gold" />}
-            title={language === 'en' ? 'Puzzles Played' : 'الألغاز التي لعبتها'}
+            title={t('puzzlesPlayed')}
             value={statistics.totalPuzzlesPlayed.toString()}
           />
           <StatCard
             icon={<Award size={24} className="text-gold" />}
-            title={language === 'en' ? 'Completed vs. Played Ratio' : 'نسبة المُكتمل إلى المُلعَب'}
+            title={t('completedVsPlayedRatio')}
             value={`${completionPercentage}%`}
           />
           <StatCard
             icon={<Clock size={24} className="text-gold" />}
-            title={language === 'en' ? 'Best Time' : 'أفضل وقت'}
+            title={t('bestTime')}
             value={formatTime(statistics.minTimeSpent)}
           />
           <StatCard
             icon={<Clock size={24} className="text-gold" />}
-            title={language === 'en' ? 'Longest Time' : 'أطول وقت'}
+            title={t('longestTime')}
             value={formatTime(statistics.maxTimeSpent)}
           />
         </div>
@@ -180,13 +181,13 @@ const playedPercentage = allPuzzles.length > 0
         <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800">
           <h2 className="text-xl font-semibold mb-6 flex items-center">
             <BarChart size={24} className="text-primary mr-2" />
-            {language === 'en' ? 'Puzzle Completion' : 'إكمال الألغاز'}
+            {t('puzzleCompletion')}
           </h2>
           <div className="space-y-6">
             <div>
               <div className="flex justify-between text-m mb-2">
                 <span className="text-gray-900">
-                  {language === 'en' ? 'Completed' : 'مكتمل'}
+                  {t('completed')}
                 </span>
                 <span className="text-xl font-m">{completedIds.size}</span>
               </div> 
@@ -200,7 +201,7 @@ const playedPercentage = allPuzzles.length > 0
             <div className="mt-6">
               <div className="flex justify-between items-center text-m mb-1">
                 <span className="text-gray-900 ">
-                  {language === 'en' ? 'Remaining' : ' المتبقي'}
+                  {t('remaining')}
                 </span>
                 <span className="text-xl font-medium">
                   {remainingByCategory.reduce((sum, c) => sum + c.remaining, 0)} 
@@ -210,9 +211,7 @@ const playedPercentage = allPuzzles.length > 0
                 <div
                   className="h-full bg-yellow-300"
                   style={{
-                    width: `${totalPuzzles > 0
-                      ? (remainingByCategory.reduce((sum, c) => sum + c.remaining, 0) / totalPuzzles) * 100
-                      : 0}%`
+                    width: `${totalPuzzles > 0 ? ((remainingByCategory.reduce((sum, c) => sum + c.remaining, 0) / totalPuzzles) * 100) : 0}%`
                   }}
                 ></div>
               </div>
@@ -220,7 +219,7 @@ const playedPercentage = allPuzzles.length > 0
             <div>
               <div className="flex justify-between text-m mb-2">
                 <span className="text-gray-900">
-                  {language === 'en' ? 'Completion Rate' : 'معدل الإكمال'}
+                  {t('completionRate')}
                 </span>
                 <span className="text-xl font-medium">{`${playedPercentage}%`}</span>
               </div>
@@ -231,29 +230,13 @@ const playedPercentage = allPuzzles.length > 0
                 ></div>
               </div>
             </div>
-            {/* Total remaining bar */}
-            
-            {/* <div>
-              <div className="flex justify-between text-m mb-2">
-                <span className="text-gray-900">
-                  {language === 'en' ? 'Remaining' : 'متبقي'}
-                </span>
-                <span className="text-xl font-medium">{statistics.puzzlesRemaining}</span>
-              </div>
-              <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-                <div 
-                  className="h-full bg-gray-400"
-                  style={{ width: `${statistics.totalPuzzlesPlayed + statistics.puzzlesRemaining > 0 ? (statistics.puzzlesRemaining / (statistics.totalPuzzlesPlayed + statistics.puzzlesRemaining)) * 100 : 0}%` }}
-                ></div>
-              </div>
-            </div> */}
           </div>
         </div>
 
         <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 border border-gray-200 dark:border-gray-800 mt-8">
           <h2 className="text-xl font-semibold mb-6 flex items-center">
             <PieChart size={24} className="text-primary mr-2" />
-            {language === 'en' ? 'Puzzles Completed by Category' : 'الألغاز المكتملة حسب الفئة'}
+            {t('puzzlesCompletedByCategory')}
           </h2>
           <div className="space-y-4">
             {remainingByCategory.map(({ category, remaining, total, percent }) => (
@@ -270,27 +253,6 @@ const playedPercentage = allPuzzles.length > 0
                 </div>
               </div>
             ))}
-            {/* Total remaining bar
-            <div className="mt-6">
-              <div className="flex justify-between items-center text-m mb-1">
-                <span className="text-gray-900 font-semibold">
-                  {language === 'en' ? 'Total Remaining' : 'إجمالي المتبقي'}
-                </span>
-                <span className="text-xl font-medium">
-                  {remainingByCategory.reduce((sum, c) => sum + c.remaining, 0)} / {totalPuzzles}
-                </span>
-              </div>
-              <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-yellow-300"
-                  style={{
-                    width: `${totalPuzzles > 0
-                      ? (remainingByCategory.reduce((sum, c) => sum + c.remaining, 0) / totalPuzzles) * 100
-                      : 0}%`
-                  }}
-                ></div>
-              </div>
-            </div> */}
           </div>
         </div>
 
@@ -298,25 +260,25 @@ const playedPercentage = allPuzzles.length > 0
           dir={language === "ar" ? "rtl" : "ltr"}>
           <Tabs defaultValue="completed" className="w-full max-w-3xl mx-auto"   dir={language === "ar" ? "rtl" : "ltr"}>
             <TabsList className="grid w-full grid-cols-2 ">
-              <TabsTrigger value="saved" className="text-[16px] font-bold ">
-                {language === 'en' ? 'Saved Games' : 'الألعاب المحفوظة'}
+              <TabsTrigger value="saved" className="text-[16px] font-bold " onClick={playTouchSound}>
+                {t('savedGames')}
               </TabsTrigger>
-              <TabsTrigger value="completed" className="text-[16px] font-bold ">
-                {language === 'en' ? 'Completed Games' : 'الألعاب المكتملة'}
+              <TabsTrigger value="completed" className="text-[16px] font-bold " onClick={playTouchSound}>
+                {t('completedGames')}
               </TabsTrigger>
             </TabsList>
             <TabsContent value="saved">
               <Card>
                 <CardHeader>
-                  <CardTitle>{language === 'en' ? 'Saved Games' : 'الألعاب المحفوظة'}</CardTitle>
+                  <CardTitle>{t('savedGames')}</CardTitle>
                   <CardDescription className="text-[16px]">
-                    {language === 'en' ? 'Continue where you left off' : 'تابع من حيث توقفت'}
+                    {t('continueWhereYouLeftOff')}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   {savedGames.filter(game => !game.completed).length === 0 ? (
                     <p className="text-center py-4 text-gray-500">
-                      {language === 'en' ? 'No saved games found' : 'لا توجد ألعاب محفوظة'}
+                      {t('noSavedGamesFound')}
                     </p>
                   ) : (
                     <div className="space-y-4">
@@ -336,10 +298,10 @@ const playedPercentage = allPuzzles.length > 0
                             </div>
                             <div className="flex space-x-2">
                               <Button size="sm" onClick={() => handleContinueGame(game.id)}>
-                                {language === 'en' ? 'Continue' : 'متابعة'}
+                                {t('continue')}
                               </Button>
                               <Button size="sm" variant="destructive" onClick={() => handleDeleteGame(game.id)}>
-                                {language === 'en' ? 'Delete' : 'حذف'}
+                                {t('delete')}
                               </Button>
                             </div>
                           </div>
@@ -353,13 +315,13 @@ const playedPercentage = allPuzzles.length > 0
               <Card>
                 <CardHeader>
                   <CardTitle>
-                    {language === 'en' ? 'Your completed puzzles' : 'ألألغاز المكتملة'}
+                    {t('yourCompletedPuzzles')}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   {(!statistics.completedPuzzleIds || statistics.completedPuzzleIds.length === 0) ? (
                     <p className="text-center py-4 text-gray-500">
-                      {language === 'en' ? 'No completed puzzles found' : 'لا توجد ألغاز مكتملة'}
+                      {t('noCompletedPuzzlesFound')}
                     </p>
                   ) : (
                     <div className="overflow-x-auto">
@@ -367,13 +329,13 @@ const playedPercentage = allPuzzles.length > 0
                         <thead>
                           <tr>
                             <th className="text-center py-2 px-3 border-b border-gray-200 dark:border-gray-700 pl-10">
-                              {language === 'en' ? 'Name' : 'اسم اللغز '}
+                              {t('name')}
                             </th>
                             <th className="text-center py-2 px-3 border-b border-gray-200 dark:border-gray-700">
-                              {language === 'en' ? 'Difficulty' : 'الصعوبة'}
+                              {t('difficulty')}
                             </th>
                             <th className="text-center py-2 px-3 border-b border-gray-200 dark:border-gray-700">
-                              {language === 'en' ? 'Time' : 'الوقت'}
+                              {t('time')}
                             </th>
                           </tr>
                         </thead>
@@ -454,7 +416,7 @@ const playedPercentage = allPuzzles.length > 0
             <div className="bg-white dark:bg-gray-900 rounded-xl shadow-lg p-4 sm:p-6 md:p-8 border border-gray-200 dark:border-gray-800 text-center relative w-full max-w-xs sm:max-w-sm md:max-w-md">
               <button
                 className="absolute top-2 right-2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 text-xl"
-                onClick={() => navigate('/')}
+                onClick={() => { playTouchSound();navigate('/')}}
                 aria-label="Close"
               >
                 &times;
@@ -466,7 +428,7 @@ const playedPercentage = allPuzzles.length > 0
               </h2>
               <button
                 className="mt-4 px-4 py-2 sm:px-6 primary-button w-full sm:w-auto text-sm sm:text-base hover:text-gold hover:bg-black"
-                onClick={() => navigate('/auth')}
+                onClick={() => { playTouchSound();navigate('/auth')}}
               >
                 {language === 'en' ? 'Sign In' : 'تسجيل الدخول'}
               </button>
@@ -498,12 +460,7 @@ const StatCard = ({ icon, title, value }: StatCardProps) => (
   </div>
 );
 
-const Statistics = () => {
-  return (
-    <GameProvider>
-      <StatisticsPage />
-    </GameProvider>
-  );
-};
+const Statistics = withTranslation(StatisticsPage);
 
-export default Statistics;
+// export default Statistics;
+export default withTranslation(Statistics);

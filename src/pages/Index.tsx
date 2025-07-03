@@ -22,6 +22,7 @@ import { useAuth } from '@/context/AuthContext';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '@/config/firebase';
 import AdBanner from "@/components/AdBanner";
+import withTranslation from '@/hoc/withTranslation';
 
 // Define categories with sample images for each
 const categories = [
@@ -81,7 +82,7 @@ const categories = [
   }
 ];
 
-const HomePage = () => {
+const HomePage = ({ t }: { t: (key: string) => string }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const { language, loadPuzzle } = useGame();
@@ -144,9 +145,7 @@ const puzzles = selectedCategoryData ? selectedCategoryData.getData().puzzles : 
             <span className="text-gold"> Puzzle</span>
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto animate-fade-in">
-            {language === 'en' 
-              ? 'Discover Lebanese currency through interactive sliding puzzles. Test your skills and learn about Lebanese banknotes and coins.' 
-              : 'اكتشف العملة اللبنانية من خلال ألغاز الانزلاق التفاعلية. اختبر مهاراتك وتعلم عن الأوراق النقدية والعملات المعدنية اللبنانية.'}
+            {t('homeIntro')}
           </p>
           </>)}
         </div>
@@ -160,7 +159,7 @@ const puzzles = selectedCategoryData ? selectedCategoryData.getData().puzzles : 
                   onClick={goBackToCategories}
                 >
                   <ArrowRight size={20} className="rotate-180" />
-                  <span>{language === 'en' ? 'Back to Categories' : 'العودة إلى الفئات'}</span>
+                  <span>{t('backToCategories')}</span>
                 </button></div>
                 <div className='flex-grow text-center'>
                 <h2 className="text-4xl font-bold">
@@ -177,10 +176,11 @@ const puzzles = selectedCategoryData ? selectedCategoryData.getData().puzzles : 
       className={`relative animate-slide-up opacity-0`}
       style={{ animationDelay: `${index * 0.15}s`, animationFillMode: 'forwards' }}
     >
+      
       {/* Puzzle Card (clickable) */}
       <div 
         className="cursor-pointer transition-all duration-300 transform hover:translate-y-[-8px]"
-        onClick={() => navigate('/game', { state: { puzzle } })}
+        onClick={() =>{ playTouchSound(); navigate('/game', { state: { puzzle } })}}
       >
         <InfoCard 
           info={{
@@ -201,7 +201,7 @@ const puzzles = selectedCategoryData ? selectedCategoryData.getData().puzzles : 
           ) : (
             <>
               <h2 className="text-2xl font-bold text-center mb-8">
-                {language === 'en' ? 'Select a Category' : 'اختر فئة'}
+                {t('selectCategory')}
               </h2>
               
               {isLoading ? (
@@ -245,12 +245,8 @@ const puzzles = selectedCategoryData ? selectedCategoryData.getData().puzzles : 
   );
 };
 
-const Index = () => {
-  return (
-    <GameProvider>
-      <HomePage />
-    </GameProvider>
-  );
+const Index = (props: any) => {
+  return <HomePage {...props} />;
 };
 
-export default Index;
+export default withTranslation(Index);
