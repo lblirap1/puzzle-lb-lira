@@ -143,7 +143,7 @@ const Auth = () => {
               </div>
             </CardContent>
             <CardFooter className="flex-col space-y-4">
-              <Button type="submit" className="w-full" disabled={loading}>
+              <Button type="submit" className="w-full" disabled={loading} onClick={playTouchSound}>
                 {loading ? 'Sending...' : 'Send Reset Link'}
               </Button>
               <Button
@@ -162,10 +162,17 @@ const Auth = () => {
         </Card>
       ) : (
         <Card className="w-full max-w-md shadow-lg">
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full ">
+          <Tabs
+  value={activeTab}
+  onValueChange={(val) => {
+    playTouchSound();
+    setActiveTab(val);
+  }}
+  className="w-full "
+>
             <TabsList className="grid w-full grid-cols-2 ">
-              <TabsTrigger value="signin" onClick={() => playTouchSound()}>Sign In</TabsTrigger>
-              <TabsTrigger value="signup" onClick={() => playTouchSound()}>Sign Up</TabsTrigger>
+              <TabsTrigger value="signin" >Sign In</TabsTrigger>
+              <TabsTrigger value="signup" >Sign Up</TabsTrigger>
             </TabsList>
             
             <TabsContent value="signin">
@@ -232,7 +239,12 @@ const Auth = () => {
                     </div>
                   </div>
                   
-                  <Button type="submit" className="primary-button w-full  hover:text-gold hover:bg-black" disabled={loading}>
+                  <Button
+                    type="submit"
+                    className="primary-button w-full  hover:text-gold hover:bg-black"
+                    disabled={loading}
+                    onClick={playTouchSound}
+                  >
                     {loading ? 'Signing In...' : 'Sign In'}
                   </Button>
                   
@@ -250,7 +262,7 @@ const Auth = () => {
                       <Button
                         type="button"
                         variant="outline"
-                        onClick={handleSignInWithGoogle}
+                        onClick={() => { playTouchSound(); handleSignInWithGoogle(); }}
                         className="flex items-center justify-center gap-4 w-full hover:border-gold hover:bg-black hover:text-gold"
                       >
                         <FcGoogle size={20} />
@@ -356,6 +368,8 @@ const Auth = () => {
                   <Button 
                     type="submit" 
                     className="primary-button w-full  hover:text-gold hover:bg-black" 
+                    onClick={
+                          playTouchSound }
                     disabled={loading || (password !== confirmPassword && !!confirmPassword)}
                   >
                     {loading ? 'Signing Up...' : 'Sign Up'}
@@ -373,7 +387,7 @@ const Auth = () => {
                       <Button
                         type="button"
                         variant="outline"
-                        onClick={handleSignInWithGoogle}
+                        onClick={() => { playTouchSound(); handleSignInWithGoogle(); }}
                         className="flex items-center justify-center gap-4 w-full hover:border-gold hover:bg-black hover:text-gold"
                         style={{ minWidth: 0 }}
                       >

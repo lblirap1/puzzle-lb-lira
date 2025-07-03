@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { useGame } from '@/context/GameContext';
+import { playTouchSound } from '@/utils/audioUtils';
 
 interface TutorialDialogProps {
   open: boolean;
@@ -76,7 +77,7 @@ const TutorialDialog = ({ open, onOpenChange }: TutorialDialogProps) => {
         <DialogFooter>
           <div className="w-full flex justify-center ">
             <Button className="primary-button hover:text-gold hover:bg-black "
-            onClick={() => onOpenChange(false)}><span>
+            onClick={() => { playTouchSound();onOpenChange(false)}}><span>
             {language === 'en' 
               ? 'Start Playing' 
               : 'ابدأ اللعب'}</span></Button>

@@ -177,10 +177,11 @@ const puzzles = selectedCategoryData ? selectedCategoryData.getData().puzzles : 
       className={`relative animate-slide-up opacity-0`}
       style={{ animationDelay: `${index * 0.15}s`, animationFillMode: 'forwards' }}
     >
+      
       {/* Puzzle Card (clickable) */}
       <div 
         className="cursor-pointer transition-all duration-300 transform hover:translate-y-[-8px]"
-        onClick={() => navigate('/game', { state: { puzzle } })}
+        onClick={() =>{ playTouchSound(); navigate('/game', { state: { puzzle } })}}
       >
         <InfoCard 
           info={{
@@ -246,11 +247,7 @@ const puzzles = selectedCategoryData ? selectedCategoryData.getData().puzzles : 
 };
 
 const Index = () => {
-  return (
-    <GameProvider>
-      <HomePage />
-    </GameProvider>
-  );
+  return <HomePage />;
 };
 
 export default Index;

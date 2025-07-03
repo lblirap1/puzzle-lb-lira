@@ -298,10 +298,10 @@ const playedPercentage = allPuzzles.length > 0
           dir={language === "ar" ? "rtl" : "ltr"}>
           <Tabs defaultValue="completed" className="w-full max-w-3xl mx-auto"   dir={language === "ar" ? "rtl" : "ltr"}>
             <TabsList className="grid w-full grid-cols-2 ">
-              <TabsTrigger value="saved" className="text-[16px] font-bold ">
+              <TabsTrigger value="saved" className="text-[16px] font-bold " onClick={playTouchSound}>
                 {language === 'en' ? 'Saved Games' : 'الألعاب المحفوظة'}
               </TabsTrigger>
-              <TabsTrigger value="completed" className="text-[16px] font-bold ">
+              <TabsTrigger value="completed" className="text-[16px] font-bold " onClick={playTouchSound}>
                 {language === 'en' ? 'Completed Games' : 'الألعاب المكتملة'}
               </TabsTrigger>
             </TabsList>
@@ -454,7 +454,7 @@ const playedPercentage = allPuzzles.length > 0
             <div className="bg-white dark:bg-gray-900 rounded-xl shadow-lg p-4 sm:p-6 md:p-8 border border-gray-200 dark:border-gray-800 text-center relative w-full max-w-xs sm:max-w-sm md:max-w-md">
               <button
                 className="absolute top-2 right-2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 text-xl"
-                onClick={() => navigate('/')}
+                onClick={() => { playTouchSound();navigate('/')}}
                 aria-label="Close"
               >
                 &times;
@@ -466,7 +466,7 @@ const playedPercentage = allPuzzles.length > 0
               </h2>
               <button
                 className="mt-4 px-4 py-2 sm:px-6 primary-button w-full sm:w-auto text-sm sm:text-base hover:text-gold hover:bg-black"
-                onClick={() => navigate('/auth')}
+                onClick={() => { playTouchSound();navigate('/auth')}}
               >
                 {language === 'en' ? 'Sign In' : 'تسجيل الدخول'}
               </button>
@@ -500,9 +500,9 @@ const StatCard = ({ icon, title, value }: StatCardProps) => (
 
 const Statistics = () => {
   return (
-    <GameProvider>
+    
       <StatisticsPage />
-    </GameProvider>
+    
   );
 };
 

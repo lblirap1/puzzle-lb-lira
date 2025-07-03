@@ -195,7 +195,7 @@ const GamePage = () => {
                 <div >
                     <button
                       className= "flex items-center space-x-2 text-primary hover:font-bold flex items-center space-x-2"
-                      onClick={() => navigate('/')}
+                      onClick={() => {playTouchSound(); navigate('/')}}
                     >
                       <ArrowLeft size={20} />
                       <span>{language === 'en' ? 'Back ' : 'العودة '}</span>
@@ -204,7 +204,7 @@ const GamePage = () => {
                   <Button 
                     variant="outline"
                     className="flex items-center space-x-2"
-                    onClick={handleResetGame}
+                    onClick={() => { playTouchSound(); handleResetGame(); }}
                   >
                     <RotateCcw size={18} />
                     <span>{language === 'en' ? 'Reset Puzzle' : 'إعادة ضبط اللغز'}</span>
@@ -214,7 +214,7 @@ const GamePage = () => {
                     size="icon"
                     variant="outline"
                     className="rounded-full bg-white/70 dark:bg-gray-800/70 hover:bg-white dark:hover:bg-gray-800"
-                    onClick={() => puzzleGridRef.current?.aiHelp()}
+                    onClick={() => { playTouchSound();puzzleGridRef.current?.aiHelp()}}
                     title={language === 'en' ? 'AI Help' : 'مساعدة الذكاء الاصطناعي'}
                   >
                     <Lightbulb className="h-5 w-5 text-amber-500" />
@@ -232,7 +232,7 @@ const GamePage = () => {
                 <Button 
                   variant="default"
                   className="flex items-center space-x-2 bg-primary hover:bg-white hover:text-black hover:font-heavy"
-                  onClick={handleStartGame}
+                  onClick={() => { playTouchSound(); handleStartGame(); }}
                 >
                   <Play size={18} fill='#ffd700' stroke='#ffd700'/>
                   <span>{language === 'en' ? 'Start Puzzle' : 'ابدأ اللعب'}</span>

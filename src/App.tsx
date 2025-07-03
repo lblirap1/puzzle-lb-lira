@@ -15,6 +15,13 @@ import NotFound from "./pages/NotFound";
 import { GameProvider } from "./context/GameContext";
 import { AuthProvider } from "./context/AuthContext";
 
+// Extend the Window interface to include gtag
+declare global {
+  interface Window {
+    gtag?: (...args: any[]) => void;
+  }
+}
+
 interface BackButtonCustomEvent extends CustomEvent {
   detail: {
     register: (priority: number, handler: () => boolean) => void;
@@ -108,6 +115,19 @@ const AppRouter = () => {
 
 const queryClient = new QueryClient();
 
+const GA_MEASUREMENT_ID = "G-XD745S0P3H"; // Replace with your ID
+
+function usePageViews() {
+  const location = useLocation();
+  useEffect(() => {
+    if (window.gtag) {
+      window.gtag('config', GA_MEASUREMENT_ID, {
+        page_path: location.pathname + location.search,
+      });
+    }
+  }, [location]);
+}
+
 const App = () => {
   const [showTutorial, setShowTutorial] = useState(false);
   
@@ -125,6 +145,8 @@ const App = () => {
   
   const TutorialDialog = lazy(() => import('./components/TutorialDialog'));
   
+  usePageViews();
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useGame } from '@/context/GameContext';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { playTouchSound } from '@/utils/audioUtils';
 
 export const getDifficultyLabel = (value: number, language: 'en' | 'ar' = 'en') => {
   switch (value) {
@@ -84,7 +85,7 @@ const DifficultySelector = () => {
                   ? "bg-secondary/80 font-medium"
                   : "bg-secondary/40 hover:bg-secondary/60"
               )}
-              onClick={() => setDifficulty(level.value)}
+              onClick={() => { playTouchSound();setDifficulty(level.value)}}
             >
               {/* <div className="font-bold text-lg mb-1">{level.number}</div> */}
               <div>{getDifficultyLabel(level.value, language)}</div>

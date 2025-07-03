@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { toast } from '@/components/ui/use-toast';
-import { playTouchSound, toggleBackgroundMusic } from '@/utils/audioUtils';
+import { playTouchSound, toggleBackgroundMusic,setSoundEnabled } from '@/utils/audioUtils';
 import { saveUserStatistics } from "@/services/statisticsService"; // adjust path as needed
 import { useAuth } from '@/context/AuthContext'; // or wherever your auth context is
 import allPuzzles from '@/data/allPuzzles';
@@ -116,7 +116,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const savedStats = localStorage.getItem('gameStatistics');
     return savedStats ? JSON.parse(savedStats) : defaultStatistics;
   });
-  const [soundEnabled, setSoundEnabled] = useState(() => {
+  const [soundEnabled, setSoundEnabledState] = useState(() => {
     const savedSetting = localStorage.getItem('soundEnabled');
     return savedSetting ? JSON.parse(savedSetting) : true;
   });
@@ -423,10 +423,13 @@ let completedDifficulties = { ...prevStats.completedPuzzleDifficulties };
     }
   };
 
-  const toggleSound = () => {
-    setSoundEnabled(prev => !prev);
-    playTouchSound();
-  };
+const toggleSound = () => {
+  setSoundEnabledState(prev => {
+    const newValue = !prev;
+    setSoundEnabled(newValue); // This is the imported function from audioUtils.ts
+    return newValue;
+  });
+};
 
   const toggleMusic = () => {
     const newValue = !musicEnabled;
