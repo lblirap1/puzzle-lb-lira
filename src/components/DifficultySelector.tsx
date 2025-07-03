@@ -10,7 +10,7 @@ export const getDifficultyLabel = (value: number, language: 'en' | 'ar' = 'en') 
     case 16: return language === 'en' ? 'Medium' : 'متوسط';
     case 25: return language === 'en' ? 'Hard' : 'صعب';
     case 36: return language === 'en' ? 'Expert' : 'خبير';
-    case 64: return language === 'en' ? 'Master' : 'محترف';
+    // case 64: return language === 'en' ? 'Master' : 'محترف';
     default: return value.toString();
   }
 };
@@ -24,7 +24,7 @@ const DifficultySelector = () => {
     { value: 16, gridSize: '4×4', number: '2' },
     { value: 25, gridSize: '5×5', number: '3' },
     { value: 36, gridSize: '6×6', number: '4' },
-    { value: 64, gridSize: '8×8', number: '5' },
+    // { value: 64, gridSize: '8×8', number: '5' },
     // { value: 81, label: language === 'en' ? 'Grandmaster' : 'أستاذ كبير', gridSize: '9×9', number: '6' },
   ];
 
@@ -72,7 +72,7 @@ const DifficultySelector = () => {
           />
         </div> */}
 
-        <div className="grid grid-cols-5 gap-2 px-4">
+        <div className="grid grid-cols-4 gap-2 px-4">
           {difficultyLevels.map((level) => (
             <Button
               key={level.value}
