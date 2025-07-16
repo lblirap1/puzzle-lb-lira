@@ -1077,7 +1077,7 @@ export const CoinsCData = {
   imageUrl: '/images/coins-C/1-L-olympics-2.png'
 },
 {
-  id: 'coinC-5',
+  id: 'coinC-4',
   name: '1 Livre (XIII Winter Olympics)',
   arName: '١ ليرة (الألعاب الأولمبية الشتوية الثالثة عشرة)',
   year: '1980',

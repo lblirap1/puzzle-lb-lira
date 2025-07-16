@@ -204,7 +204,7 @@ const GamePage = ({ t }: { t: (key: string) => string }) => {
                   </div>
                   <Button 
                     variant="outline"
-                    className="flex items-center space-x-2"
+                    className="rounded-full bg-white/70 dark:bg-gray-800/70 hover:bg-white dark:hover:bg-gray-800"
                     onClick={() => { playTouchSound(); handleResetGame(); }}
                   >
                     <RotateCcw size={18} />
@@ -222,7 +222,21 @@ const GamePage = ({ t }: { t: (key: string) => string }) => {
                   </Button>
                 </>
               )}
+              
             </div>
+             {/* Show the actual puzzle image */}
+             <div className="mt-6 flex justify-center gap-4">
+             {gameActive && !gameCompleted && (
+                <>
+  {currentPuzzle?.imageUrl && (
+    <div className="flex justify-center mb-4">
+      <img
+        src={currentPuzzle.imageUrl}
+        alt={currentPuzzle.name}
+        className="rounded-lg shadow-md max-h-64 object-contain"
+      />
+    </div>
+  )}</>)}</div>
           </div>
           {!gameActive && !gameCompleted && (
             <div className="lg:w-1/3 space-y-6">

@@ -11,7 +11,7 @@ export type PuzzlePiece = {
   id: number;
   currentPosition: number;
   originalPosition: number;
-  imgUrl: string;
+ imgUrl: string | null;
 }
 
 export type PuzzleInfo = {
@@ -188,8 +188,9 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setGameActive(false);
     setGameCompleted(false);
     setTimeElapsed(0);
-    generatePuzzlePieces(puzzle, difficulty);
     setDifficultyState(9); // Always reset to 3x3 when loading a new puzzle
+    generatePuzzlePieces(puzzle, 9);
+    
   };
 
   const setDifficulty = (level: number) => {
@@ -199,18 +200,19 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const generatePuzzlePieces = (puzzle: PuzzleInfo, difficultyLevel: number) => {
-    const pieces: PuzzlePiece[] = [];
-    for (let i = 0; i < difficultyLevel; i++) {
-      pieces.push({
-        id: i,
-        currentPosition: i,
-        originalPosition: i,
-        imgUrl: puzzle.imageUrl,
-      });
-    }
-    setPuzzlePieces(pieces);
-  };
+ const generatePuzzlePieces = (puzzle: PuzzleInfo, difficultyLevel: number) => {
+  const totalPieces = difficultyLevel ;
+  const pieces: PuzzlePiece[] = [];
+  for (let i = 0; i < totalPieces; i++) {
+    pieces.push({
+      id: i,
+      currentPosition: i,
+      originalPosition: i,
+      imgUrl: i === totalPieces - 1 ? null : puzzle.imageUrl, // last piece is blank
+    });
+  }
+  setPuzzlePieces(pieces);
+};
 
   const shufflePuzzle = () => {
     console.log("Shuffling puzzle pieces");
