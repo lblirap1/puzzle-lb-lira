@@ -68,7 +68,7 @@ const PuzzleGrid = forwardRef(({ size, aiHelpRef }: PuzzleGridProps, ref) => {
 
   useEffect(() => {
     if (currentPuzzle?.imageUrl) {
-      padImageToSquare(currentPuzzle.imageUrl, "#fff", currentPuzzle.name, "/images/IMG_bg.jpg").then(setSquareImageUrl); // todo add this "public/images/IMG_bg.jpg" after the currentpuzzle.name
+      padImageToSquare(currentPuzzle.imageUrl, "#fff", currentPuzzle.name, "/images/others/numbers.png").then(setSquareImageUrl); // todo add this "public/images/IMG_bg.jpg" after the currentpuzzle.name
     }
   }, [currentPuzzle]);
 
