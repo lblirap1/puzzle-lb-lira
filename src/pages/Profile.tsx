@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
+import { Switch } from "@/components/ui/switch";
 import { formatDistanceToNow } from "date-fns";
 import { ArrowLeft } from "lucide-react";
 import { useGame } from '@/context/GameContext';
@@ -19,14 +20,37 @@ import { Input } from "@/components/ui/input";
 import { playTouchSound } from '@/utils/audioUtils';
 import withTranslation from '@/hoc/withTranslation';
 
+
 const Profile = ({ t }: { t: (key: string) => string }) => {
   const { user, signInWithGoogle, logOut , resetPassword } = useAuth();
   const navigate = useNavigate();
   const { statistics, language } = useGame();
   const { toast } = useToast();
   const [userName, setUserName] = useState<string>("");
+  const [showAds, setShowAds] = useState<boolean>(true);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [newName, setNewName] = useState("");
+  const {  attemptDisableAds } = useAuth();
+
+// Load showAds from Firestore when user loads
+useEffect(() => {
+  const loadShowAds = async () => {
+    if (user?.uid) {
+      const userDoc = await getDoc(doc(db, "users", user.uid));
+      if (userDoc.exists()) {
+        setShowAds(userDoc.data().showAds !== false); // default true if not set
+      }
+    }
+  };
+  loadShowAds();
+}, [user]);
+
+// Function to update showAds in Firestore
+const handleToggleAds = async (value: boolean) => {
+  if (!user) return;
+  setShowAds(value);
+  await updateDoc(doc(db, "users", user.uid), { showAds: value });
+};
 
   useEffect(() => {
     if (!user) {
@@ -142,27 +166,38 @@ const handleChangeName = async () => {
           </CardHeader>
           <CardContent>
             <div className="space-y-8">
-              <div className="flex justify-between">
-                <p className="text-xl font-semibold">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <p className="text-xl font-semibold break-words">
                   {t('name')}: {userName || t('notSet')}
                 </p>
                 <Button
-                  onClick={() =>{playTouchSound(); setIsDialogOpen(true)}}
+                  onClick={() => { playTouchSound(); setIsDialogOpen(true); }}
                   className="primary-button w-full sm:w-auto hover:text-gold hover:bg-black"
                 >
                   {t('changeName')}
                 </Button>
               </div>
-              <div className="flex justify-between">
-                <p className="text-xl font-semibold">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <p className="text-xl font-semibold break-words">
                   {t('email')}: {user?.email}
                 </p>
                 <Button
-                  onClick={() =>{playTouchSound(); user?.email && resetPassword(user.email)}}
+                  onClick={() => { playTouchSound(); user?.email && resetPassword(user.email); }}
                   className="primary-button w-full sm:w-auto hover:text-gold hover:bg-black"
                 >
                   {t('resetPassword')}
                 </Button>
+              </div>
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <p className="text-xl font-semibold break-words">
+                 {t('Plan')}: {showAds ? t('free Plan') : t('Paid Plan')}
+  </p>
+  <div className="flex items-center gap-2">
+    <span>{t('showAds')}</span>
+    <button onClick={attemptDisableAds}>
+    {showAds ? "Disable Ads" : "Ads Disabled"}
+  </button>
+  </div>
               </div>
             </div>
             <Separator className="my-4" />

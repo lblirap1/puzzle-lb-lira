@@ -84,7 +84,11 @@
     "time": "Time",
     "delete": "Delete",
     "notFoundMessage": "Oops! Page not found",
-    "yourStatistics": "Your Statistics"
+    "yourStatistics": "Your Statistics",
+    "Plan": "Plan",
+    "freePlan": "Free Plan",
+    "PaidPlan": "Paid Plan",
+    "showAds": "Show Ads"
   },
   "ar": {
     "settings": "الإعدادات",
@@ -170,6 +174,10 @@
     "time": "الوقت",
     "delete": "حذف",
     "notFoundMessage": "عذراً! الصفحة غير موجودة",
-    "yourStatistics": "إحصائياتك"
+    "yourStatistics": "إحصائياتك",
+    "Plan": "الخطة",
+    "freePlan": "الخطة المجانية",
+    "PaidPlan": "الخطة المدفوعة",
+    "showAds": "عرض الإعلانات"
   }
 }

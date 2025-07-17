@@ -14,11 +14,15 @@ import {
 import { auth, googleProvider, facebookProvider, db } from '@/config/firebase';
 import { useNavigate } from 'react-router-dom';
 import { toast } from '@/components/ui/use-toast';
-import { doc, setDoc } from 'firebase/firestore';
+import { doc, setDoc ,getDoc, updateDoc } from 'firebase/firestore';
 
 type AuthContextType = {
   user: User | null;
   loading: boolean;
+  showAds: boolean;
+  hasPaid: boolean;
+  updateShowAds: (value: boolean) => void;
+   attemptDisableAds: () => void;
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (email: string, password: string, name: string) => Promise<void>;
   logOut: () => Promise<void>;
@@ -33,10 +37,42 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+  const [showAds, setShowAds] = useState(true);
+  const [hasPaid, setHasPaid] = useState(false);
+
+  const updateShowAds = async (value: boolean) => {
+  setShowAds(value);
+  if (user) {
+    try {
+      const userDocRef = doc(db, 'users', user.uid);
+      await updateDoc(userDocRef, { showAds: value });
+    } catch (error: any) {
+      console.error("Error updating showAds in Firestore:", error.message);
+      toast({
+        title: "Update Failed",
+        description: "Could not update ad settings.",
+        variant: "destructive"
+      });
+    }
+  }
+};
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       setUser(currentUser);
+      if (currentUser) {
+      const userDocRef = doc(db, 'users', currentUser.uid);
+      const userSnap = await getDoc(userDocRef);
+      if (userSnap.exists()) {
+  const data = userSnap.data();
+  if (data.showAds !== undefined) {
+    setShowAds(data.showAds);
+  }
+  if (data.hasPaid !== undefined) {
+    setHasPaid(data.hasPaid);
+  }
+}
+    }
       setLoading(false);
     });
 
@@ -61,6 +97,26 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const attemptDisableAds = async () => {
+  if (hasPaid) {
+    await updateShowAds(false);
+  } else {
+    toast({
+      title: "Remove Ads",
+      description: "You need to subscribe to remove ads.",
+      action: (
+        <button
+          className="underline text-primary"
+          onClick={() => navigate('/subscribe')}
+        >
+          Subscribe Now
+        </button>
+      ),
+    });
+  }
+};
+
+
   const signUp = async (email: string, password: string, name: string) => {
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
@@ -70,6 +126,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       await setDoc(doc(db, "users", user.uid), {
         name: name,
         email: user.email,
+        showAds: true, // default to true
+        hasPaid : false,
+
         createdAt: new Date().toISOString(),
         completedPuzzleAttempts: {},
         statistics: {
@@ -174,6 +233,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     <AuthContext.Provider value={{ 
       user, 
       loading, 
+      showAds,
+      hasPaid,
+      updateShowAds,
+      attemptDisableAds,
       signIn, 
       signUp, 
       logOut, 

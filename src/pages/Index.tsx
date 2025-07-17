@@ -23,6 +23,7 @@ import { doc, getDoc } from 'firebase/firestore';
 import { db } from '@/config/firebase';
 import AdBanner from "@/components/AdBanner";
 import withTranslation from '@/hoc/withTranslation';
+import showAds from '@/pages/Profile';
 
 // Define categories with sample images for each
 const categories = [
@@ -239,7 +240,7 @@ const puzzles = selectedCategoryData ? selectedCategoryData.getData().puzzles : 
             </>
           )}
         </div>
-        <AdBanner />
+        {showAds && <AdBanner />}
       </div>
     </div>
   );
