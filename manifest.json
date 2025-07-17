@@ -48,7 +48,7 @@
 "protocol_handlers": [
     {
         "protocol": "web+liralink",
-        "url": "https://lira-puzzle-adventure-main.vercel.app/"
+        "url": "https://lira-puzzle-adventure-main.vercel.app/?link=%s"
     }
 ]
 }
