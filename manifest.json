@@ -1,7 +1,7 @@
 {
 "name": "LB Lira Puzzle",
 "short_name": "LBLira",
-"start_url": "https://lira-puzzle-adventure-main.vercel.app/",
+"start_url": "/",
 "display": "standalone",
 "description": "A game that shows the beauty of The Lebanese Lira, a currency of a small country in the heart of the Mediterranean. Solve puzzles to explore its rich history and culture.",
 "lang": "en",
@@ -48,7 +48,7 @@
 "protocol_handlers": [
     {
         "protocol": "web+liralink",
-        "url": "https://lira-puzzle-adventure-main.vercel.app/?link=%s"
+        "url": "https://lira-puzzle.vercel.app/?link=%s"
     }
 ]
 }
