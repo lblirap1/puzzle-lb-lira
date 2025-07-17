@@ -182,7 +182,25 @@ const GamePage = ({ t }: { t: (key: string) => string }) => {
         )}
         <div className="flex flex-col lg:flex-row gap-8">
           <div className={gameActive ? "w-full" : "lg:w-2/3"}>
-          
+          <div className="mt-6 flex justify-center gap-4">
+              {gameActive && !gameCompleted && (
+                <>
+                
+                    <div className="flex justify-start ">
+                      <button
+                        className="flex align-item-center text-primary hover:font-bold"
+                        onClick={() => { playTouchSound(); navigate('/') }}
+                      >
+                        <ArrowLeft size={20} />
+                        <span>{t('back')}</span>
+                      </button>
+                    
+                  </div>
+                  
+                </>
+              )}
+              
+            </div>
             <div className="bg-white dark:bg-gray-900 rounded-xl shadow-lg overflow-hidden border border-gray-200 dark:border-gray-800">
               <AspectRatio ratio={1 / 1}>
                 {currentPuzzle && (
@@ -193,28 +211,20 @@ const GamePage = ({ t }: { t: (key: string) => string }) => {
             <div className="mt-6 flex justify-center gap-4">
               {gameActive && !gameCompleted && (
                 <>
-                <div >
-                    <button
-                      className= "flex items-center space-x-2 text-primary hover:font-bold flex items-center space-x-2"
-                      onClick={() => {playTouchSound(); navigate('/')}}
-                    >
-                      <ArrowLeft size={20} />
-                      <span>{t('back')}</span>
-                    </button>
-                  </div>
+               
                   <Button 
                     variant="outline"
-                    className="rounded-full bg-white/70 dark:bg-gray-800/70 hover:bg-white dark:hover:bg-gray-800"
-                    onClick={() => { playTouchSound(); handleResetGame(); }}
-                  >
-                    <RotateCcw size={18} />
+                    className="rounded-full bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-800"
+                   onClick={() => { playTouchSound(); handleResetGame(); }}
+                              >
+                              <RotateCcw size={18} color="#ffd700" />
                     <span>{t('resetPuzzle')}</span>
                   </Button>
                   {gameActive && <Timer className="animate-fade-in" />}
                   <Button
                     size="icon"
                     variant="outline"
-                    className="rounded-full bg-white/70 dark:bg-gray-800/70 hover:bg-white dark:hover:bg-gray-800"
+                    className="rounded-full bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-800"
                     onClick={() => { playTouchSound();puzzleGridRef.current?.aiHelp()}}
                     title={t('aiHelp')}
                   >
