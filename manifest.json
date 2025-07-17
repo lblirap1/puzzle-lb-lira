@@ -1,10 +1,10 @@
 {
 "name": "LB Lira Puzzle",
 "short_name": "LBLira",
-"start_url": "http://localhost:8081/",
+"start_url": "https://lira-puzzle-adventure-main.vercel.app/",
 "display": "standalone",
 "description": "A game that shows the beauty of The Lebanese Lira, a currency of a small country in the heart of the Mediterranean. Solve puzzles to explore its rich history and culture.",
-"lang": " The default language of The application is English, but It can be changed to Arabic",
+"lang": "en",
 "dir": "auto",
 "theme_color": "#000000",
 "background_color": "#000000",
@@ -34,22 +34,21 @@
 "related_applications": [
     {
         "platform":"windows",
-        "url": " https://lblira.com/en/"
+        "url": "https://lblira.com/en/"
     }
 ],
 "prefer_related_applications": false,
 "shortcuts": [
     {
         "name":"LB Lira Puzzle",
-        "url":"The url you would like to open when the user chooses this shortcut. This must be a URL local to your PWA. For example: If my start_url is /, this URL must be something like /shortcut",
+        "url":"/",
         "description":"This is a fast way to reach the game and enjoy it"
     }],
 "display_override": ["window-controls-overlay"],    
-"iarc_rating_id": "YOUR_IARC_ID_HERE",
 "protocol_handlers": [
     {
         "protocol": "web+liralink",
-        "url": "http://localhost:8081/"
+        "url": "https://lira-puzzle-adventure-main.vercel.app/"
     }
 ]
 }
