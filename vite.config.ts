@@ -16,6 +16,9 @@ export default defineConfig(({ mode }) => ({
     componentTagger(),
   ].filter(Boolean),
   build: {
+    rollupOptions: {
+        external: ["firebase-admin"],
+      },
     outDir: 'dist',
   },
   resolve: {
@@ -23,4 +26,9 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  define: {
+       __DEFINES__: JSON.stringify({
+         SOME_VALUE: "example",
+       }),
+     },
 }));

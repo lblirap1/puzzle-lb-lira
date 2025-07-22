@@ -25,7 +25,7 @@
 ],
 "screenshots": [
     {
-        "src": "public/og-image.png",
+        "src": "/og-image.png",
         "sizes": "2880x1800",
         "type": "image/png",
         "description": "A screenshot of the home page"
@@ -34,7 +34,7 @@
 "related_applications": [
     {
         "platform":"windows",
-        "url": "https://lblira.com/en/"
+        "url": "/en/"
     }
 ],
 "prefer_related_applications": false,
@@ -48,7 +48,7 @@
 "protocol_handlers": [
     {
         "protocol": "web+liralink",
-        "url": "https://lira-puzzle.vercel.app/?link=%s"
+        "url": "/?link=%s"
     }
 ]
 }

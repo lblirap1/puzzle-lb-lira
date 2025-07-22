@@ -14,7 +14,7 @@ import { playTouchSound } from '@/utils/audioUtils';
 import { useAuth } from "@/context/AuthContext";
 import { fetchUserStatistics, saveUserStatistics } from "@/services/statisticsService";
 import { doc, getDoc, setDoc } from "firebase/firestore";
-import { db } from '@/config/firebase';
+import {clientDB as db} from '@/config/firebase.client';
 import { solvePuzzle } from '@/utils/slidePuzzleSolver'; // import the solver
 import withTranslation from '@/hoc/withTranslation';
 

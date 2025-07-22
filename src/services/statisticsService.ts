@@ -1,4 +1,4 @@
-import { db } from "@/config/firebase";
+import {clientDB as db} from "@/config/firebase.client";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 
 export const fetchUserStatistics = async (userId: string) => {

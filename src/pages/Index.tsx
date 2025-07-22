@@ -20,7 +20,7 @@ import { BanknotesData } from '@/data/categories/banknotes';
 import { BanknotesCData } from '@/data/categories/banknotesC';
 import { useAuth } from '@/context/AuthContext';
 import { doc, getDoc } from 'firebase/firestore';
-import { db } from '@/config/firebase';
+import { clientDB as db } from '@/config/firebase';
 import AdBanner from "@/components/AdBanner";
 import withTranslation from '@/hoc/withTranslation';
 import showAds from '@/pages/Profile';

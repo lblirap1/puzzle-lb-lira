@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { collection, getDocs } from "firebase/firestore";
-import { db } from "@/config/firebase";
+import {clientDB as db} from "@/config/firebase.client";
 import allPuzzles from "@/data/allPuzzles";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 

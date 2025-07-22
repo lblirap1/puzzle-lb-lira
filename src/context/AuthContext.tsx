@@ -11,7 +11,7 @@ import {
   FacebookAuthProvider,
   updateProfile
 } from 'firebase/auth';
-import { auth, googleProvider, facebookProvider, db } from '@/config/firebase';
+import { auth, googleProvider, facebookProvider,  clientDB as db } from '@/config/firebase.client';
 import { useNavigate } from 'react-router-dom';
 import { toast } from '@/components/ui/use-toast';
 import { doc, setDoc ,getDoc, updateDoc } from 'firebase/firestore';
@@ -102,7 +102,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     await updateShowAds(false);
   } else {
     toast({
-      title: "Remove Ads",
+      title: "Remove Ads?",
       description: "You need to subscribe to remove ads.",
       action: (
         <button

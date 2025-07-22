@@ -11,8 +11,8 @@ import { formatDistanceToNow } from "date-fns";
 import { ArrowLeft } from "lucide-react";
 import { useGame } from '@/context/GameContext';
 import Navbar from '@/components/Navbar';
-import { doc, setDoc, getDoc, updateDoc } from "firebase/firestore";
-import { db } from "@/config/firebase";
+import { doc, setDoc, getDoc, updateDoc, onSnapshot } from "firebase/firestore";
+import { clientDB as db } from "@/config/firebase.client";
 import { updateProfile } from "firebase/auth";
 import { useToast } from "@/components/ui/use-toast";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
@@ -22,7 +22,7 @@ import withTranslation from '@/hoc/withTranslation';
 
 
 const Profile = ({ t }: { t: (key: string) => string }) => {
-  const { user, signInWithGoogle, logOut , resetPassword } = useAuth();
+  const { user, signInWithGoogle, logOut , resetPassword, updateShowAds } = useAuth();
   const navigate = useNavigate();
   const { statistics, language } = useGame();
   const { toast } = useToast();
@@ -136,7 +136,24 @@ const handleChangeName = async () => {
     }
   };
 
+  useEffect(() => {
+  if (user?.uid) {
+    const unsubscribe = onSnapshot(doc(db, "users", user.uid), (docSnapshot) => {
+      if (docSnapshot.exists()) {
+        setShowAds(docSnapshot.data().showAds !== false); // Update state in real-time
+      }
+    });
+
+    // Cleanup the listener on component unmount
+    return () => unsubscribe();
+  }
+}, [user]);
+
+
   
+
+ 
+
 
   return (
     <div className="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto" dir={language === 'ar' ? 'rtl' : 'ltr'}>
@@ -192,12 +209,20 @@ const handleChangeName = async () => {
                 <p className="text-xl font-semibold break-words">
                  {t('Plan')}: {showAds ? t('free Plan') : t('Paid Plan')}
   </p>
-  <div className="flex items-center gap-2">
-    <span>{t('showAds')}</span>
-    <button onClick={attemptDisableAds}>
-    {showAds ? "Disable Ads" : "Ads Disabled"}
-  </button>
-  </div>
+  <div className="flex items-center">
+  {showAds ? (
+    <button
+      onClick={() => attemptDisableAds()}
+      className="primary-button padding-top-1!important padding-bottom-1 w-full sm:w-auto hover:text-gold hover:bg-black"
+    >
+      Disable Ads
+    </button>
+  ) : (
+    <span className="text-lg font-semibold">Ads Disabled</span> // Render text instead of the button
+  )}
+</div>
+
+
               </div>
             </div>
             <Separator className="my-4" />
