@@ -111,7 +111,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     if (isPaymentModalOpen) {
       const paypalScript = document.createElement("script");
-      paypalScript.src = "https://www.paypal.com/sdk/js?client-id=AY3QouZ4fAAO14fAm9x6v6zT6iIVqm2gdJ1a5kOikfkFv49cVbhnrK-5EM-Oohn0vbCcOOH3Afll2N2Z&components=buttons,marks,funding-eligibility";
+      paypalScript.src = "https://www.paypal.com/sdk/js?client-id=AY3QouZ4fAAO14fAm9x6v6zT6iIVqm2gdJ1a5kOikfkFv49cVbhnrK-5EM-Oohn0vbCcOOH3Afll2N2Z&components=buttons,marks,funding-eligibility&currency=EUR";
       paypalScript.async = true;
       paypalScript.onload = () => {
         window.paypal.Buttons({
@@ -120,7 +120,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               purchase_units: [
                 {
                   amount: {
-                    value: "5.00", // Subscription price
+                    value: "5.00", // Price in Euros
                   },
                 },
               ],
@@ -155,8 +155,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       document.body.appendChild(paypalScript);
 
       return () => {
-        document.getElementById("paypal-button-container").innerHTML = "";
-      };
+  const paypalContainer = document.getElementById("paypal-button-container");
+  if (paypalContainer) {
+    paypalContainer.innerHTML = ""; // Clear PayPal button container
+  }
+};
+
     }
   }, [isPaymentModalOpen]);
  
@@ -304,21 +308,34 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     {/* Payment Modal */}
     {isPaymentModalOpen && (
-      <Dialog open={isPaymentModalOpen} onOpenChange={setIsPaymentModalOpen}>
-        <DialogContent className="max-w-md mx-auto">
-          <DialogHeader>
-            <DialogTitle>Subscribe to Remove Ads</DialogTitle>
-          </DialogHeader>
-          <div id="paypal-button-container" className="py-4"></div>
-          <DialogFooter>
-            <Button onClick={() => setIsPaymentModalOpen(false)} variant="outline"
-              className="primary-button text-black w-full sm:w-auto hover:text-gold hover:bg-black">
-              Cancel
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    )}
+  <Dialog open={isPaymentModalOpen} onOpenChange={setIsPaymentModalOpen}>
+    <DialogContent
+      className="max-w-md w-full bg-white p-6 rounded-md shadow-md max-h-[85vh] overflow-y-auto"
+    >
+      <DialogHeader>
+        <DialogTitle className="text-center font-bold text-lg">
+          Subscribe to Remove Ads
+        </DialogTitle>
+        <p className="text-gray-600 text-sm mt-1" id="modal-description">
+      You can pay with your card or PayPal account to remove ads and enjoy an ad-free experience.
+    </p>
+      </DialogHeader>
+      <div
+        id="paypal-button-container"
+        className="py-4 px-2 flex justify-center items-center"
+      ></div>
+      <DialogFooter>
+        <Button
+          onClick={() => setIsPaymentModalOpen(false)}
+          variant="outline"
+          className="primary-button text-black w-full hover:text-gold hover:bg-black"
+        >
+          Cancel
+        </Button>
+      </DialogFooter>
+    </DialogContent>
+  </Dialog>
+)}
   </AuthContext.Provider>
 );
 };
