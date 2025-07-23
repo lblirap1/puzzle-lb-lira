@@ -210,16 +210,16 @@ const handleChangeName = async () => {
                  {t('Plan')}: {showAds ? t('free Plan') : t('Paid Plan')}
   </p>
   <div className="flex items-center">
-  {showAds ? (
-    <button
-      onClick={() => attemptDisableAds()}
-      className="primary-button padding-top-1!important padding-bottom-1 w-full sm:w-auto hover:text-gold hover:bg-black"
-    >
-      Disable Ads
-    </button>
-  ) : (
-    <span className="text-lg font-semibold">Ads Disabled</span> // Render text instead of the button
-  )}
+ {showAds ? (
+  <button
+    onClick={() => attemptDisableAds()}
+    className="primary-button padding-top-1!important padding-bottom-1 w-full sm:w-auto hover:text-gold hover:bg-black"
+  >
+    {t('subscribeNow')}
+  </button>
+) : (
+  <span className="text-lg font-semibold">{t('adsDisabled')}</span> // Ensure this is in `translations.json`
+)}
 </div>
 
 

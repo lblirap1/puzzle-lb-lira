@@ -88,7 +88,15 @@
     "Plan": "Plan",
     "freePlan": "Free Plan",
     "PaidPlan": "Paid Plan",
-    "showAds": "Show Ads"
+    "showAds": "Show Ads",
+    "paymentSuccessful": "Payment Successful",
+    "paymentSuccessDescription": "Thank you for subscribing! Ads have been disabled.",
+    "paymentFailed": "Payment Failed",
+    "paymentFailedDescription": "There was an issue with processing your payment.",
+    "subscribeToRemoveAds": "Subscribe to Remove Ads",
+    "paymentInstructions": "You can pay with your card or PayPal account to remove ads and enjoy an ad-free experience.",
+    "cancel": "Cancel",
+    "subscribeNow": "Subscribe Now"
   },
   "ar": {
     "settings": "الإعدادات",
@@ -178,6 +186,14 @@
     "Plan": "الخطة",
     "freePlan": "الخطة المجانية",
     "PaidPlan": "الخطة المدفوعة",
-    "showAds": "عرض الإعلانات"
+    "showAds": "عرض الإعلانات",
+    "paymentSuccessful": "تمت عملية الدفع بنجاح",
+    "paymentSuccessDescription": "شكرًا لاشتراكك! تم تعطيل الإعلانات.",
+    "paymentFailed": "فشلت عملية الدفع",
+    "paymentFailedDescription": "حدثت مشكلة أثناء معالجة دفعتك.",
+    "subscribeToRemoveAds": "اشترك لإزالة الإعلانات",
+    "paymentInstructions": "يمكنك الدفع باستخدام بطاقتك أو حساب PayPal لإزالة الإعلانات والاستمتاع بتجربة خالية من الإعلانات.",
+    "cancel": "إلغاء",
+    "subscribeNow": "اشترك الآن"
   }
 }

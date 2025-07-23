@@ -15,7 +15,7 @@ import { toast } from '@/components/ui/use-toast';
 import { doc, setDoc ,getDoc, updateDoc } from 'firebase/firestore';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button"; // Ensure you have this ready
-
+import withTranslation from '@/hoc/withTranslation';
 
 type AuthContextType = {
   user: User | null;
@@ -34,7 +34,12 @@ type AuthContextType = {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const AuthProvider: React.FC<{ children: React.ReactNode; t?: (key: string) => string }> = ({ children, t = (key) =>  {
+    console.warn('Translation function not defined for:', key);
+    return key;
+  },// Add fallback for t if undefined
+
+ }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
@@ -42,14 +47,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [hasPaid, setHasPaid] = useState(false);
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false); // Modal visibility
 
-  const updateShowAds = async (value: boolean) => {
+  // Update "Show Ads" in Firestore
+  const updateShowAds = async (value) => {
   setShowAds(value);
   if (user) {
     try {
       const userDocRef = doc(db, 'users', user.uid);
       await updateDoc(userDocRef, { showAds: value });
-    } catch (error: any) {
-      console.error("Error updating showAds in Firestore:", error.message);
+    } catch (error) {
+      console.error("Error updating showAds in Firestore:", error);
       toast({
         title: "Update Failed",
         description: "Could not update ad settings.",
@@ -59,22 +65,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }
 };
 
+ // Firebase Auth State
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       setUser(currentUser);
+
       if (currentUser) {
-      const userDocRef = doc(db, 'users', currentUser.uid);
-      const userSnap = await getDoc(userDocRef);
-      if (userSnap.exists()) {
-  const data = userSnap.data();
-  if (data.showAds !== undefined) {
-    setShowAds(data.showAds);
-  }
-  if (data.hasPaid !== undefined) {
-    setHasPaid(data.hasPaid);
-  }
-}
-    }
+        const userDoc = await getDoc(doc(db, 'users', currentUser.uid));
+        if (userDoc.exists()) {
+          const data = userDoc.data();
+          setShowAds(data.showAds ?? true);
+          setHasPaid(data.hasPaid ?? false);
+        }
+      }
+
       setLoading(false);
     });
 
@@ -114,18 +118,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       paypalScript.src = "https://www.paypal.com/sdk/js?client-id=AY3QouZ4fAAO14fAm9x6v6zT6iIVqm2gdJ1a5kOikfkFv49cVbhnrK-5EM-Oohn0vbCcOOH3Afll2N2Z&components=buttons,marks,funding-eligibility&currency=EUR";
       paypalScript.async = true;
       paypalScript.onload = () => {
+         const paypalContainer = document.getElementById("paypal-button-container");
+        if (!paypalContainer) return;
         window.paypal.Buttons({
-          createOrder: (data, actions) => {
-            return actions.order.create({
+          createOrder: (data, actions) => 
+            actions.order.create({
               purchase_units: [
                 {
                   amount: {
                     value: "5.00", // Price in Euros
-                  },
-                },
+                  }
+                }
               ],
-            });
-          },
+            }),
+          
           onApprove: async (data, actions) => {
             const details = await actions.order.capture();
             console.log("Transaction details:", details); // Log payment success
@@ -137,31 +143,31 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
             // Show success message
             toast({
-              title: "Payment Successful",
-              description: "Thank you for subscribing! Ads have been disabled.",
-            });
+  title: t('paymentSuccessful'),
+  description: t('paymentSuccessDescription'),
+});
           },
           onError: (err) => {
             console.error("Payment error:", err);
-            toast({
-              title: "Payment Failed",
-              description: "There was an issue with processing your payment.",
-              variant: "destructive",
-            });
+           toast({
+  title: t('paymentFailed'),
+  description: t('paymentFailedDescription'),
+  variant: "destructive",
+});
           },
         }).render("#paypal-button-container"); // Render PayPal buttons
       };
 
       document.body.appendChild(paypalScript);
-
+}
       return () => {
   const paypalContainer = document.getElementById("paypal-button-container");
-  if (paypalContainer) {
+  if (paypalContainer) 
     paypalContainer.innerHTML = ""; // Clear PayPal button container
-  }
+  
 };
 
-    }
+    
   }, [isPaymentModalOpen]);
  
 
@@ -298,42 +304,42 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     {/* Render the rest of your application */}
     {children}
 
-    {/* Render Subscribe Button */}
+    {/* Render Subscribe Button
     <button
       className="underline text-primary"
       onClick={attemptDisableAds} // Open modal when "Subscribe" is clicked
     >
       Subscribe Now
-    </button>
+    </button> */}
 
     {/* Payment Modal */}
     {isPaymentModalOpen && (
   <Dialog open={isPaymentModalOpen} onOpenChange={setIsPaymentModalOpen}>
     <DialogContent
-      className="max-w-md w-full bg-white p-6 rounded-md shadow-md max-h-[85vh] overflow-y-auto"
-    >
-      <DialogHeader>
-        <DialogTitle className="text-center font-bold text-lg">
-          Subscribe to Remove Ads
-        </DialogTitle>
-        <p className="text-gray-600 text-sm mt-1" id="modal-description">
-      You can pay with your card or PayPal account to remove ads and enjoy an ad-free experience.
+  className="max-w-md w-full bg-white p-6 rounded-md shadow-md max-h-[85vh] overflow-y-auto"
+>
+  <DialogHeader>
+    <DialogTitle className="text-center font-bold text-lg">
+      {t('subscribeToRemoveAds')}
+    </DialogTitle>
+    <p className="text-gray-600 text-sm mt-1" id="modal-description">
+      {t('paymentInstructions')}
     </p>
-      </DialogHeader>
-      <div
-        id="paypal-button-container"
-        className="py-4 px-2 flex justify-center items-center"
-      ></div>
-      <DialogFooter>
-        <Button
-          onClick={() => setIsPaymentModalOpen(false)}
-          variant="outline"
-          className="primary-button text-black w-full hover:text-gold hover:bg-black"
-        >
-          Cancel
-        </Button>
-      </DialogFooter>
-    </DialogContent>
+  </DialogHeader>
+  <div
+    id="paypal-button-container"
+    className="py-4 px-2 flex justify-center items-center"
+  ></div>
+  <DialogFooter>
+    <Button
+      onClick={() => setIsPaymentModalOpen(false)}
+      variant="outline"
+      className="primary-button text-black w-full hover:text-gold hover:bg-black"
+    >
+      {t('cancel')}
+    </Button>
+  </DialogFooter>
+</DialogContent>
   </Dialog>
 )}
   </AuthContext.Provider>
@@ -347,3 +353,5 @@ export const useAuth = () => {
   }
   return context;
 };
+
+export default withTranslation(AuthProvider);
