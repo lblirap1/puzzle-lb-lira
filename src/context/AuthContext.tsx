@@ -7,14 +7,15 @@ import {
   User,
   sendPasswordResetEmail,
   signInWithPopup,
-  GoogleAuthProvider,
-  FacebookAuthProvider,
   updateProfile
 } from 'firebase/auth';
 import { auth, googleProvider, facebookProvider,  clientDB as db } from '@/config/firebase.client';
 import { useNavigate } from 'react-router-dom';
 import { toast } from '@/components/ui/use-toast';
 import { doc, setDoc ,getDoc, updateDoc } from 'firebase/firestore';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button"; // Ensure you have this ready
+
 
 type AuthContextType = {
   user: User | null;
@@ -39,6 +40,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const navigate = useNavigate();
   const [showAds, setShowAds] = useState(true);
   const [hasPaid, setHasPaid] = useState(false);
+  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false); // Modal visibility
 
   const updateShowAds = async (value: boolean) => {
   setShowAds(value);
@@ -101,20 +103,63 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   if (hasPaid) {
     await updateShowAds(false);
   } else {
-    toast({
-      title: "Remove Ads?",
-      description: "You need to subscribe to remove ads.",
-      action: (
-        <button
-          className="underline text-primary"
-          onClick={() => navigate('/subscribe')}
-        >
-          Subscribe Now
-        </button>
-      ),
-    });
-  }
-};
+    setIsPaymentModalOpen(true); // Open payment modal
+    }
+  };
+
+  // PayPal integration inside modal
+  useEffect(() => {
+    if (isPaymentModalOpen) {
+      const paypalScript = document.createElement("script");
+      paypalScript.src = "https://www.paypal.com/sdk/js?client-id=AY3QouZ4fAAO14fAm9x6v6zT6iIVqm2gdJ1a5kOikfkFv49cVbhnrK-5EM-Oohn0vbCcOOH3Afll2N2Z&components=buttons,marks,funding-eligibility";
+      paypalScript.async = true;
+      paypalScript.onload = () => {
+        window.paypal.Buttons({
+          createOrder: (data, actions) => {
+            return actions.order.create({
+              purchase_units: [
+                {
+                  amount: {
+                    value: "5.00", // Subscription price
+                  },
+                },
+              ],
+            });
+          },
+          onApprove: async (data, actions) => {
+            const details = await actions.order.capture();
+            console.log("Transaction details:", details); // Log payment success
+
+            // Update Firestore and local state to indicate payment success
+            await updateShowAds(false);
+            setHasPaid(true);
+            setIsPaymentModalOpen(false);
+
+            // Show success message
+            toast({
+              title: "Payment Successful",
+              description: "Thank you for subscribing! Ads have been disabled.",
+            });
+          },
+          onError: (err) => {
+            console.error("Payment error:", err);
+            toast({
+              title: "Payment Failed",
+              description: "There was an issue with processing your payment.",
+              variant: "destructive",
+            });
+          },
+        }).render("#paypal-button-container"); // Render PayPal buttons
+      };
+
+      document.body.appendChild(paypalScript);
+
+      return () => {
+        document.getElementById("paypal-button-container").innerHTML = "";
+      };
+    }
+  }, [isPaymentModalOpen]);
+ 
 
 
   const signUp = async (email: string, password: string, name: string) => {
@@ -230,23 +275,52 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <AuthContext.Provider value={{ 
-      user, 
-      loading, 
+  <AuthContext.Provider
+    value={{
+      user,
+      loading,
       showAds,
       hasPaid,
       updateShowAds,
       attemptDisableAds,
-      signIn, 
-      signUp, 
-      logOut, 
-      resetPassword, 
-      signInWithGoogle, 
-      signInWithFacebook 
-    }}>
-      {children}
-    </AuthContext.Provider>
-  );
+      signIn,
+      signUp,
+      logOut,
+      resetPassword,
+      signInWithGoogle,
+      signInWithFacebook,
+    }}
+  >
+    {/* Render the rest of your application */}
+    {children}
+
+    {/* Render Subscribe Button */}
+    <button
+      className="underline text-primary"
+      onClick={attemptDisableAds} // Open modal when "Subscribe" is clicked
+    >
+      Subscribe Now
+    </button>
+
+    {/* Payment Modal */}
+    {isPaymentModalOpen && (
+      <Dialog open={isPaymentModalOpen} onOpenChange={setIsPaymentModalOpen}>
+        <DialogContent className="max-w-md mx-auto">
+          <DialogHeader>
+            <DialogTitle>Subscribe to Remove Ads</DialogTitle>
+          </DialogHeader>
+          <div id="paypal-button-container" className="py-4"></div>
+          <DialogFooter>
+            <Button onClick={() => setIsPaymentModalOpen(false)} variant="outline"
+              className="primary-button text-black w-full sm:w-auto hover:text-gold hover:bg-black">
+              Cancel
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    )}
+  </AuthContext.Provider>
+);
 };
 
 export const useAuth = () => {
