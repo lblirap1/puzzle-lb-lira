@@ -121,16 +121,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode; t?: (key: strin
          const paypalContainer = document.getElementById("paypal-button-container");
         if (!paypalContainer) return;
         window.paypal.Buttons({
-          createOrder: (data, actions) => 
-            actions.order.create({
-              purchase_units: [
-                {
-                  amount: {
-                    value: "5.00", // Price in Euros
-                  }
-                }
-              ],
-            }),
+          createOrder: (data, actions) => {
+          return actions.order.create({
+            purchase_units: [
+              {
+                amount: {
+                  value: "5.00", // Price in Euros
+                },
+              },
+            ],
+            application_context: {
+              shipping_preference: "NO_SHIPPING", // Excludes shipping address during the payment
+            },
+          });
+        },
           
           onApprove: async (data, actions) => {
             const details = await actions.order.capture();

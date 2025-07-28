@@ -20,7 +20,7 @@ import { BanknotesData } from '@/data/categories/banknotes';
 import { BanknotesCData } from '@/data/categories/banknotesC';
 import { useAuth } from '@/context/AuthContext';
 import { doc, getDoc } from 'firebase/firestore';
-import { clientDB as db } from '@/config/firebase';
+import { clientDB as db } from '@/config/firebase.client';
 import AdBanner from "@/components/AdBanner";
 import withTranslation from '@/hoc/withTranslation';
 import showAds from '@/pages/Profile';
@@ -240,7 +240,7 @@ const puzzles = selectedCategoryData ? selectedCategoryData.getData().puzzles : 
             </>
           )}
         </div>
-        {showAds && <AdBanner />}
+        {/* {showAds && <AdBanner />} */}
       </div>
     </div>
   );
