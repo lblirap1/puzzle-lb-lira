@@ -18,7 +18,7 @@ import { AuthProvider } from "./context/AuthContext";
 // Extend the Window interface to include gtag
 declare global {
   interface Window {
-    gtag?: (...args: any[]) => void;
+  gtag?: (...args: any[]) => void;
   }
 }
 
